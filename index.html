@@ -1,155 +1,86 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Landbiz - Buy & Sell Land in Kenya</title>
 <style>
-body{font-family:Arial,sans-serif;margin:0;background:#f4f6f4}
+body{font-family:Arial,sans-serif;margin:0;background:#f3f4f6}
 header{background:#14532d;color:#fff;padding:22px;text-align:center}
-.wrap{max-width:700px;margin:auto;padding:15px}
-input,select,button{width:100%;padding:13px;margin:6px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box}
+.wrap{max-width:700px;margin:auto;padding:16px}
+input,select,button{width:100%;padding:13px;margin:6px 0;box-sizing:border-box;border:1px solid #ccc;border-radius:8px;font-size:16px}
 button{background:#16a34a;color:#fff;border:0;font-weight:bold}
-.card{background:#fff;padding:16px;margin:12px 0;border-radius:14px;box-shadow:0 2px 8px #0002}
+.card{background:#fff;padding:16px;margin:12px 0;border-radius:12px}
+.card img{width:100%;border-radius:10px;max-height:320px;object-fit:cover}
 .price{color:#16a34a;font-size:20px;font-weight:bold}
 .chat{background:#25d366}
 .feature{background:#f59e0b}
-.admin{position:fixed;right:16px;bottom:16px;width:auto;border-radius:30px;padding:14px 18px;background:#25d366;box-shadow:0 3px 10px #0004}
 </style></head><body>
 <header><h1>🌿 Landbiz</h1><p>Buy & Sell Land in Kenya</p></header>
 <div class="wrap">
-<input id="search" placeholder="Search town, county..." oninput="show()">
-<select id="countyFilter" onchange="show()"><option value="">All Counties - Kenya Nzima</option></select>
-<div id="list"></div>
- <section id="supabase-listings" style="padding:20px;font-family:Arial,sans-serif">
-  <h2>Mashamba Mapya</h2>
-  <div id="listings-box">Inapakia...</div>
-</section>
- <script>
-document.addEventListener("DOMContentLoaded", () => {
-  const btn = [...document.querySelectorAll("button")]
-    .find(b => b.textContent.trim() === "Post My Land");
-  if (!btn) return;
-
-  btn.addEventListener("click", async (e) => {
-    e.preventDefault();
-    e.stopImmediatePropagation();
-
-    const val = (start) => {
-      const el = [...document.querySelectorAll("input")]
-        .find(i => (i.placeholder || "").startsWith(start));
-      return el ? el.value.trim() : "";
-    };
-
-    const selects = document.querySelectorAll("select");
-    const title = val("Title");
-    const town = val("Town");
-    const sizeText = val("Size");
-    const price = Number(val("Price").replace(/[^0-9]/g, ""));
-    const phone = val("Phone");
-    const county = selects[1] ? selects[1].value : "";
-    const deed = selects[2] ? selects[2].value : "";
-    const size = parseFloat(sizeText) || 1;
-
-    if (!title || !county || !price || !phone) {
-      alert("Jaza Title, County, Price na Phone kwanza.");
-      return;
-    }
-
-    btn.disabled = true;
-    btn.textContent = "Inatuma...";
-
-    try {
-      const res = await fetch(SUPABASE_URL + "/rest/v1/listings", {
-        method: "POST",
-        headers: {
-          "apikey": SUPABASE_KEY,
-          "Content-Type": "application/json",
-          "Prefer": "return=minimal"
-        },
-        body: JSON.stringify({
-          title: title,
-          county: county,
-          town: town,
-          price: price,
-          size: size,
-          size_unit: sizeText.toLowerCase().includes("50") ? "plot" : "acre",
-          description: sizeText + " • " + deed,
-          seller_phone: phone,
-          status: "pending"
-        })
-      });
-
-      if (!res.ok) throw new Error(await res.text());
-      alert("Asante! Shamba lako limetumwa. Litaonekana baada ya kukaguliwa.");
-    } catch (err) {
-      alert("Imeshindikana kutuma. Jaribu tena.");
-    }
-
-    btn.disabled = false;
-    btn.textContent = "Post My Land";
-  }, true);
-});
-                         </script>
-
-<script>
-const SUPABASE_URL = "https://rtiqcrlufxfxxrbhxtrr.supabase.co";
-const SUPABASE_KEY = "sb_publishable_4wDOMw2Q4CT84pVXtXc78g_oAQv33Vz";
-
-fetch(SUPABASE_URL + "/rest/v1/listings?select=*&status=eq.approved&order=created_at.desc", {
-  headers: { "apikey": SUPABASE_KEY }
-})
-.then(r => r.json())
-.then(data => {
-  const box = document.getElementById("listings-box");
-  if (!Array.isArray(data) || data.length === 0) {
-    box.innerHTML = "Hakuna mashamba bado.";
-    return;
-  }
-  box.innerHTML = data.map(x => `
-    <div style="border:1px solid #ddd;border-radius:12px;padding:16px;margin:12px 0">
-      <h3>${x.title}</h3>
-      <p>${x.town || ""}, ${x.county}</p>
-      <p><b>KSh ${Number(x.price).toLocaleString()}</b></p>
-      <p>${x.size} ${x.size_unit}</p>
-      <p>${x.description || ""}</p>
-    </div>
-  `).join("");
-})
-.catch(() => {
-  document.getElementById("listings-box").innerHTML = "Imeshindwa kupakia mashamba.";
-});
-</script>
+<input id="search" placeholder="Search town, county...">
+<select id="countyFilter"><option value="">All Counties</option></select>
+<h2>Mashamba</h2>
+<div id="list">Inapakia...</div>
 <h2>Sell Your Land</h2>
-<input id="title" placeholder="Title e.g. 1 Acre - Nakuru">
+<input id="title" placeholder="Title e.g. 1 Acre - Kisumu">
 <select id="county"></select>
 <input id="town" placeholder="Town / Area">
-<input id="size" placeholder="Size e.g. 1 Acre or 50x100">
+<input id="size" placeholder="Size e.g. 1 Acre">
 <input id="price" type="number" placeholder="Price KSh">
-<select id="deed"><option>Title Deed Ready</option><option>Title Deed Processing</option><option>Allotment Letter</option></select>
+<select id="deed"><option>Title Deed Ready</option><option>Title Deed Processing</option><option>No Title Deed Yet</option></select>
 <input id="phone" placeholder="Phone / WhatsApp e.g. 0712345678">
-<button onclick="postLand()">Post My Land</button>
-<button class="feature" onclick="window.open('https://wa.me/254708267308?text=Habari%2C%20nataka%20Featured%20KSh%20500%2Fwiki%20kwa%20shamba%20langu')">⭐ Feature My Land - KSh 500/week</button>
+<label>Picha ya shamba:</label>
+<input id="photo" type="file" accept="image/*">
+<button id="postBtn">Post My Land</button>
 </div>
-<button class="admin" onclick="window.open('https://wa.me/254708267308?text=Habari%20Landbiz%2C%20naomba%20msaada')">💬 Chat Landbiz</button>
 <script>
-const counties=["Baringo","Bomet","Bungoma","Busia","Elgeyo-Marakwet","Embu","Garissa","Homa Bay","Isiolo","Kajiado","Kakamega","Kericho","Kiambu","Kilifi","Kirinyaga","Kisii","Kisumu","Kitui","Kwale","Laikipia","Lamu","Machakos","Makueni","Mandera","Marsabit","Meru","Migori","Mombasa","Muranga","Nairobi","Nakuru","Nandi","Narok","Nyamira","Nyandarua","Nyeri","Samburu","Siaya","Taita-Taveta","Tana River","Tharaka-Nithi","Trans Nzoia","Turkana","Uasin Gishu","Vihiga","Wajir","West Pokot"];
+const SUPABASE_URL="https://rtiqcrlufxfxxrbhxtrr.supabase.co";
+const SUPABASE_KEY="sb_publishable_4wDOMw2Q4CT84pVXtXc78g_oAQv33Vz";
+const counties=["Baringo","Bomet","Bungoma","Busia","Elgeyo-Marakwet","Embu","Garissa","Homa Bay","Isiolo","Kajiado","Kakamega","Kericho","Kiambu","Kilifi","Kirinyaga","Kisii","Kisumu","Kitui","Kwale","Laikipia","Lamu","Machakos","Makueni","Mandera","Marsabit","Meru","Migori","Mombasa","Murang'a","Nairobi","Nakuru","Nandi","Narok","Nyamira","Nyandarua","Nyeri","Samburu","Siaya","Taita-Taveta","Tana River","Tharaka-Nithi","Trans Nzoia","Turkana","Uasin Gishu","Vihiga","Wajir","West Pokot"];
 counties.forEach(c=>{
- countyFilter.innerHTML+=`<option>${c}</option>`;
- county.innerHTML+=`<option ${c=="Nakuru"?"selected":""}>${c}</option>`;
+countyFilter.innerHTML+=`<option>${c}</option>`;
+county.innerHTML+=`<option ${c=="Kisumu"?"selected":""}>${c}</option>`;
 });
-let lands=JSON.parse(localStorage.getItem("landbiz")||"null")||[
-{title:"1 Acre - Nakuru",county:"Nakuru",town:"Njoro",size:"1 Acre",price:2500000,deed:"Title Deed Ready",phone:"0708267308"},
-{title:"50x100 Plot - Kajiado",county:"Kajiado",town:"Kitengela",size:"50x100",price:1200000,deed:"Title Deed Ready",phone:"0708267308"}];
-function wa(p,t){p=p.replace(/\D/g,"");if(p[0]=="0")p="254"+p.slice(1);return "https://wa.me/"+p+"?text="+encodeURIComponent(t)}
+let lands=[];
+function wa(p,t){p=(p||"").replace(/\D/g,"");if(p[0]=="0")p="254"+p.slice(1);return "https://wa.me/"+p+"?text="+encodeURIComponent("Habari, naulizia shamba: "+t);}
 function show(){
- let q=search.value.toLowerCase(),c=countyFilter.value;
- list.innerHTML=lands.filter(x=>(!c||x.county==c)&&JSON.stringify(x).toLowerCase().includes(q))
- .map(x=>`<div class="card"><h3>${x.title}</h3><p>📍 ${x.town}, ${x.county} County</p><p>📐 ${x.size} • ${x.deed}</p><p class="price">KSh ${Number(x.price).toLocaleString()}</p><button class="chat" onclick="window.open('${wa(x.phone,"Habari, nimeona shamba lako Landbiz: "+x.title+" - "+x.town+", "+x.county+". Bado liko?")}')">💬 Chat na Muuzaji</button></div>`).join("")||"<p>Hakuna shamba hapo bado.</p>";
+let q=search.value.toLowerCase(),c=countyFilter.value;
+let f=lands.filter(x=>(!c||x.county==c)&&(!q||(x.title+" "+x.town+" "+x.county).toLowerCase().includes(q)));
+list.innerHTML=f.length?f.map(x=>`<div class="card">
+${x.image_url?`<img src="${x.image_url}">`:""}
+<h3>${x.title}</h3>
+<p>📍 ${x.town||""}, ${x.county}</p>
+<p class="price">KSh ${Number(x.price).toLocaleString()}</p>
+<p>${x.size} ${x.size_unit||""}</p>
+<p>${x.description||""}</p>
+<button class="chat" onclick="window.open('${wa(x.seller_phone,x.title)}')">💬 Chat na Muuzaji</button>
+</div>`).join(""):"Hakuna mashamba bado.";
 }
-function postLand(){
- if(!title.value||!town.value||!price.value||!phone.value)return alert("Jaza title, town, price na phone");
- lands.unshift({title:title.value,county:county.value,town:town.value,size:size.value,price:price.value,deed:deed.value,phone:phone.value});
- localStorage.setItem("landbiz",JSON.stringify(lands));show();alert("Shamba limewekwa!");
+search.oninput=show;countyFilter.onchange=show;
+fetch(SUPABASE_URL+"/rest/v1/listings?select=*&status=eq.approved&order=created_at.desc",{headers:{apikey:SUPABASE_KEY}})
+.then(r=>r.json()).then(d=>{lands=Array.isArray(d)?d:[];show();})
+.catch(()=>list.innerHTML="Imeshindikana kupakia.");
+postBtn.onclick=async()=>{
+if(!title.value||!town.value||!price.value||!phone.value){alert("Jaza Title, Town, Price na Phone");return;}
+postBtn.disabled=true;postBtn.textContent="Inatuma...";
+try{
+let image_url=null;
+if(photo.files[0]){
+let f=photo.files[0],name=Date.now()+"-"+f.name.replace(/\s/g,"_");
+let up=await fetch(SUPABASE_URL+"/storage/v1/object/listing-images/"+name,{method:"POST",headers:{apikey:SUPABASE_KEY,"Content-Type":f.type},body:f});
+if(!up.ok)throw new Error(await up.text());
+image_url=SUPABASE_URL+"/storage/v1/object/public/listing-images/"+name;
 }
-show();
+let sizeText=size.value||"1";
+let res=await fetch(SUPABASE_URL+"/rest/v1/listings",{method:"POST",headers:{apikey:SUPABASE_KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({
+title:title.value.trim(),county:county.value,town:town.value.trim(),
+price:Number(price.value),size:parseFloat(sizeText)||1,
+size_unit:sizeText.toLowerCase().includes("acre")?"acre":"plot",
+description:sizeText+" • "+deed.value,
+seller_phone:phone.value.trim(),image_url:image_url,status:"pending"})});
+if(!res.ok)throw new Error(await res.text());
+alert("Asante! Shamba lako limetumwa. Litaonekana baada ya kukaguliwa.");
+}catch(e){alert("Imeshindikana kutuma. Jaribu tena.");}
+postBtn.disabled=false;postBtn.textContent="Post My Land";
+};
 </script></body></html>

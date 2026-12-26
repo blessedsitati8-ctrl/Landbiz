@@ -63,3 +63,6 @@ agentReg=async()=>{let n=prompt("Jina lako kamili:");if(!n)return;let p=prompt("
 ab.style.cssText="position:fixed;right:12px;bottom:12px;z-index:99;padding:0;background:none;box-shadow:none;margin:0";
 ab.innerHTML="<button class=g style='border-radius:30px;padding:14px 20px;box-shadow:0 4px 14px #0006' onclick='agentReg()'>💼 Kuwa Agent 50%</button>";
 </script>
+<script>
+agentReg=async()=>{let n=prompt("Jina lako kamili:");if(!n)return;let p=prompt("Namba yako ya M-Pesa:");if(!p)return;let c=prompt("County yako:","Kisumu");let s=prompt("Mitandao yako:","");let code="AG"+p.replace(/\D/g,"").slice(-4);let r=await fetch(U+"/rest/v1/land_requests",{method:"POST",headers:H,body:JSON.stringify({county:c,wanted:"AGENT "+code+": "+n+" | "+s,phone:p})});if(r.ok)alert("✅ Karibu Agent "+n+"!\nCode yako: "+code+"\nLink yako:\nhttps://landbizke.vercel.app/?agent="+code);else alert("Imekataa: "+await r.text())};
+</script>

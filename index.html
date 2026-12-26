@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landbiz - Buy & Sell Land in Kenya</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f4f7f4;color:#123}
+header{background:#0a7a33;color:white;padding:18px;text-align:center}
+h1{margin:0;font-size:34px}
+.wrap{max-width:900px;margin:auto;padding:15px}
+input,select,button{width:100%;padding:13px;margin:6px 0;border-radius:10px;border:1px solid #ccc;font-size:16px;box-sizing:border-box}
+button{background:#0a7a33;color:white;border:0;font-weight:bold;cursor:pointer}
+.card{background:white;border-radius:15px;padding:15px;margin:12px 0;box-shadow:0 2px 8px #0002}
+.price{color:#0a7a33;font-size:22px;font-weight:bold}
+.badge{background:#dff5e5;padding:4px 10px;border-radius:20px;font-size:13px}
+a{color:#0a7a33;font-weight:bold;text-decoration:none}
+</style>
+</head>
+<body>
+<header>
+<h1>🌿 Landbiz</h1>
+<p>Buy & Sell Land in Kenya</p>
+</header>
+
+<div class="wrap">
+<input id="search" placeholder="Search town, county, size..." oninput="show()">
+<select id="countyFilter" onchange="show()">
+<option value="">All Counties - Kenya Nzima</option>
+<option>Nairobi</option><option>Nakuru</option><option>Kajiado</option>
+<option>Kisumu</option><option>Mombasa</option><option>Uasin Gishu</option>
+<option>Kiambu</option><option>Machakos</option><option>Narok</option>
+</select>
+
+<div id="list"></div>
+
+<h2>Sell Your Land</h2>
+<input id="title" placeholder="Title e.g. 1 Acre - Nakuru">
+<select id="county">
+<option>Nairobi</option><option selected>Nakuru</option><option>Kajiado</option>
+<option>Kisumu</option><option>Mombasa</option><option>Uasin Gishu</option>
+<option>Kiambu</option><option>Machakos</option><option>Narok</option>
+</select>
+<input id="town" placeholder="Town / Area">
+<input id="size" placeholder="Size e.g. 1 Acre or 50x100">
+<input id="price" type="number" placeholder="Price KSh">
+<select id="deed"><option>Title Deed Ready</option><option>Title Deed Pending</option></select>
+<input id="phone" placeholder="Phone / WhatsApp e.g. 0712345678">
+<button onclick="postLand()">Post My Land</button>
+</div>
+
+<script>
+let lands = JSON.parse(localStorage.getItem("landbiz") || "null") || [
+{title:"1 Acre - Nakuru",county:"Nakuru",town:"Nakuru Town",size:"1 Acre",price:1500000,deed:"Title Deed Ready",phone:"0712345678"},
+{title:"50x100 Plot - Kajiado",county:"Kajiado",town:"Kajiado Town",size:"50x100",price:850000,deed:"Title Deed Ready",phone:"0712345678"}
+];
+function save(){localStorage.setItem("landbiz",JSON.stringify(lands))}
+function show(){
+  let q=document.getElementById("search").value.toLowerCase();
+  let c=document.getElementById("countyFilter").value;
+  document.getElementById("list").innerHTML = lands
+  .filter(x=>(!c||x.county==c) && JSON.stringify(x).toLowerCase().includes(q))
+  .map(x=>`<div class="card">
+    <span class="badge">${x.county}</span>
+    <h3>${x.title}</h3>
+    <p>📍 ${x.town}, ${x.county} County<br>📐 ${x.size}<br>📄 ${x.deed}</p>
+    <p class="price">KSh ${Number(x.price).toLocaleString()}</p>
+    <a href="https://wa.me/254${x.phone.slice(1)}" target="_blank">💬 WhatsApp Seller</a>
+    &nbsp; <a href="tel:${x.phone}">📞 Call</a>
+  </div>`).join("") || "<p>No land found.</p>";
+}
+function postLand(){
+  let land={title:title.value,county:county.value,town:town.value,size:size.value,price:price.value,deed:deed.value,phone:phone.value};
+  if(!land.title||!land.price||!land.phone){alert("Jaza title, bei na namba ya simu");return}
+  lands.unshift(land);save();show();
+  alert("Shamba lako limewekwa Landbiz!");
+}
+show();
+</script>
+</body>
+</html>

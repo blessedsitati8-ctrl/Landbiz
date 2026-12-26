@@ -59,3 +59,7 @@ AG=new URLSearchParams(location.search).get("agent")||localStorage.getItem("agen
 let ab=document.createElement("div");ab.className="card";ab.innerHTML="<h3>💼 Kuwa Agent - Work From Home</h3><p>Tangaza mashamba kwa TikTok, Facebook na WhatsApp yako. Mteja akilipa kupitia link yako, unakula <b>50%</b>. Malipo M-Pesa kila wiki.</p><button class=g onclick='agentReg()'>Jiandikishe kama Agent</button>";document.body.appendChild(ab);
 agentReg=async()=>{let n=prompt("Jina lako kamili:");if(!n)return;let p=prompt("Namba yako ya M-Pesa:");if(!p)return;let c=prompt("County yako:","Kisumu");let s=prompt("Mitandao yako (TikTok/Facebook/WhatsApp):","");let code="AG"+p.replace(/\D/g,"").slice(-4);let r=await fetch(U+"/rest/v1/land_requests",{method:"POST",headers:H,body:JSON.stringify({code:code,county:c,wanted:"AGENT: "+n+" | "+s,phone:p})});if(r.ok)alert("✅ Karibu Agent "+n+"!\nCode yako: "+code+"\nLink yako:\nhttps://landbizke.vercel.app/?agent="+code);else alert("Imekataa, jaribu tena")};
 </script>
+<script>
+ab.style.cssText="position:fixed;right:12px;bottom:12px;z-index:99;padding:0;background:none;box-shadow:none;margin:0";
+ab.innerHTML="<button class=g style='border-radius:30px;padding:14px 20px;box-shadow:0 4px 14px #0006' onclick='agentReg()'>💼 Kuwa Agent 50%</button>";
+</script>

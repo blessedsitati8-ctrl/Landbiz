@@ -24,6 +24,72 @@ button{background:#16a34a;color:#fff;border:0;font-weight:bold}
   <h2>Mashamba Mapya</h2>
   <div id="listings-box">Inapakia...</div>
 </section>
+ <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const btn = [...document.querySelectorAll("button")]
+    .find(b => b.textContent.trim() === "Post My Land");
+  if (!btn) return;
+
+  btn.addEventListener("click", async (e) => {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+
+    const val = (start) => {
+      const el = [...document.querySelectorAll("input")]
+        .find(i => (i.placeholder || "").startsWith(start));
+      return el ? el.value.trim() : "";
+    };
+
+    const selects = document.querySelectorAll("select");
+    const title = val("Title");
+    const town = val("Town");
+    const sizeText = val("Size");
+    const price = Number(val("Price").replace(/[^0-9]/g, ""));
+    const phone = val("Phone");
+    const county = selects[1] ? selects[1].value : "";
+    const deed = selects[2] ? selects[2].value : "";
+    const size = parseFloat(sizeText) || 1;
+
+    if (!title || !county || !price || !phone) {
+      alert("Jaza Title, County, Price na Phone kwanza.");
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "Inatuma...";
+
+    try {
+      const res = await fetch(SUPABASE_URL + "/rest/v1/listings", {
+        method: "POST",
+        headers: {
+          "apikey": SUPABASE_KEY,
+          "Content-Type": "application/json",
+          "Prefer": "return=minimal"
+        },
+        body: JSON.stringify({
+          title: title,
+          county: county,
+          town: town,
+          price: price,
+          size: size,
+          size_unit: sizeText.toLowerCase().includes("50") ? "plot" : "acre",
+          description: sizeText + " • " + deed,
+          seller_phone: phone,
+          status: "pending"
+        })
+      });
+
+      if (!res.ok) throw new Error(await res.text());
+      alert("Asante! Shamba lako limetumwa. Litaonekana baada ya kukaguliwa.");
+    } catch (err) {
+      alert("Imeshindikana kutuma. Jaribu tena.");
+    }
+
+    btn.disabled = false;
+    btn.textContent = "Post My Land";
+  }, true);
+});
+                         </script>
 
 <script>
 const SUPABASE_URL = "https://rtiqcrlufxfxxrbhxtrr.supabase.co";

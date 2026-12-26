@@ -91,7 +91,7 @@ const SUPABASE_URL="https://rtiqcrlufxfxxrbhxtrr.supabase.co";
 const SUPABASE_KEY="sb_publishable_4wDOMw2Q4CT84pVXtXc78g_oAQv33Vz";
 const H={apikey:SUPABASE_KEY,"Content-Type":"application/json"};
 const counties=["Baringo","Bomet","Bungoma","Busia","Elgeyo-Marakwet","Embu","Garissa","Homa Bay","Isiolo","Kajiado","Kakamega","Kericho","Kiambu","Kilifi","Kirinyaga","Kisii","Kisumu","Kitui","Kwale","Laikipia","Lamu","Machakos","Makueni","Mandera","Marsabit","Meru","Migori","Mombasa","Murang'a","Nairobi","Nakuru","Nandi","Narok","Nyamira","Nyandarua","Nyeri","Samburu","Siaya","Taita-Taveta","Tana River","Tharaka-Nithi","Trans Nzoia","Turkana","Uasin Gishu","Vihiga","Wajir","West Pokot"];
-counties.forEach(c=>{countyFilter.innerHTML+=`<option>${c}</option>`;[county,wantCounty,swCounty].forEach(s=>s.innerHTML+=`<option ${c=="Kisumu"?"selected":""}>${c}</option>`);});
+x.forEach(c=>{countyFilter.innerHTML+=`<option>${c}</option>`;[county,wantCounty,swCounty].forEach(s=>s.innerHTML+=`<option ${c=="Kisumu"?"selected":""}>${c}</option>`);});
 function tab(t){["Buy","Sell","Swap"].forEach(x=>{document.getElementById("sec"+x).classList.toggle("on",x.toLowerCase()==t);document.getElementById("tab"+x).classList.toggle("on",x.toLowerCase()==t);});}
 let lands=[];
 let buyerCode=localStorage.getItem("buyerCode")||("B"+Math.floor(1000+Math.random()*9000));

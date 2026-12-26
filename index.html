@@ -35,10 +35,8 @@ a{color:#0a7a33;font-weight:bold;text-decoration:none}
 <h2>Sell Your Land</h2>
 <input id="title" placeholder="Title e.g. 1 Acre - Nakuru">
 <select id="county">
-<option>Nairobi</option><option selected>Nakuru</option><option>Kajiado</option>
-<option>Kisumu</option><option>Mombasa</option><option>Uasin Gishu</option>
-<option>Kiambu</option><option>Machakos</option><option>Narok</option>
-</select>
+<option>Nairobi</option><option selected>Nakuru</option><option>Kajiado</option><option>Kakamega</option><option>Kericho</option><option>Kiambu</option><option>Kilifi</option><option>Kirinyaga</option><option>Kisii</option><option>Kisumu</option><option>Kitui</option><option>Kwale</option><option>Laikipia</option><option>Lamu</option><option>Machakos</option><option>Makueni</option><option>Mandera</option><option>Marsabit</option><option>Meru</option><option>Migori</option><option>Migori</option><option>Mombasa</option><option>Muranga</option><option>Nandi</option><option>Narok</option><option>Nyamira</option><option>Nyandarua</option><option>Nyeri</option><option>Samburu</option><option>Siaya</option><option>Taita-Taveta</option><option>Tana River</option><option>Tharaka-Nithi</option><option>Trans Nzoia</option><option>Turkana</option><option>Uasin Gishu</option><option>Vihiga</option><option>Wajir</option><option>West Pokot</option></select>
+
 <input id="town" placeholder="Town / Area">
 <input id="size" placeholder="Size e.g. 1 Acre or 50x100">
 <input id="price" type="number" placeholder="Price KSh">
@@ -46,7 +44,6 @@ a{color:#0a7a33;font-weight:bold;text-decoration:none}
 <input id="phone" placeholder="Phone / WhatsApp e.g. 0712345678">
 <button onclick="postLand()">Post My Land</button>
 </div>
-
 <script>
 let lands = JSON.parse(localStorage.getItem("landbiz") || "null") || [
 {title:"1 Acre - Nakuru",county:"Nakuru",town:"Nakuru Town",size:"1 Acre",price:1500000,deed:"Title Deed Ready",phone:"0712345678"},

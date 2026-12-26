@@ -57,10 +57,10 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 6px;b
 <div class="w">
 <a class="ch" href="https://whatsapp.com/channel/0029Vb9VUDl1Hsq6bNzqVy3l">📢 WhatsApp Channel</a>
 <div class="tabs"><button id="tB" class="on" onclick="tab('B')">🛒 Nunua</button><button id="tS" onclick="tab('S')">🏷️ Uza</button><button id="tW" onclick="tab('W')">🔄 Swap</button></div>
-<button class="agentBtn" onclick="tab('Mgmt');role('Agent')">💼 KUWA AGENT - Anza Kula 50% 🔥</button>
+<button class="agentBtn" onclick="openAgent()">💼 KUWA AGENT - Anza Kula 50% 🔥</button>
 
-<section id="sMgmt"><div class="card"><h2>👥 Management</h2>
-<div class="tabs">
+<section id="sMgmt"><div class="card"><h2 id="mgmtTitle">👥 Management</h2>
+<div class="tabs" id="roleTabs">
 <button id="rAdmin" onclick="role('Admin')">🔐 Admin</button>
 <button id="rManager" onclick="role('Manager')">👑 Manager</button>
 <button id="rLeader" onclick="role('Leader')">⭐ Leader</button>
@@ -75,11 +75,13 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 6px;b
 <div class="role" id="roleLeader"><h3>⭐ Team Leader</h3>
 <input id="llogin" placeholder="Code AG1234 au namba">
 <button class="gold" onclick="agentDash(llogin.value)">📊 Ingia</button></div>
-<div class="role" id="roleAgent"><h3>💼 Agent</h3>
+<div class="role" id="roleAgent"><h3>💼 Kuwa Agent</h3>
+<p>Jaza details zako, upate code na link yako ya kula 50%.</p>
 <input id="an" placeholder="Jina kamili"><input id="ap" placeholder="Namba ya M-Pesa"><select id="acounty"></select>
 <select id="asocial"><option value="">Unatumia mtandao gani?</option><option>TikTok</option><option>Facebook</option><option>WhatsApp</option><option>Instagram</option><option>YouTube</option></select>
 <input id="arec" placeholder="Code ya aliyekurecruit (kama ipo)">
-<button onclick="reg()">Jiandikishe</button><div id="ares"></div><hr>
+<button onclick="reg()">✅ Jiandikishe</button><div id="ares"></div><hr>
+<p>Tayari ni Agent?</p>
 <input id="alogin" placeholder="Code AG1234 au namba">
 <button onclick="agentDash(alogin.value)">📊 Ingia</button></div>
 </div></section>
@@ -195,8 +197,9 @@ setLoc(lat,lng);
 }
 mapSearch.addEventListener("keydown",e=>{if(e.key=="Enter"){e.preventDefault();searchLoc()}});
 function tab(t){["B","S","W","Mgmt","Dash","Pol"].forEach(x=>{let s=$("s"+x);if(s)s.classList.toggle("on",x==t);let b=$("t"+x);if(b)b.classList.toggle("on",x==t)});if(t=="S")setTimeout(initMap,200)}
-function go(t){menu.style.display="none";tab(t)}
+function go(t){menu.style.display="none";roleTabs.style.display="flex";mgmtTitle.textContent="👥 Management";tab(t)}
 function role(r){["Admin","Manager","Leader","Agent"].forEach(x=>{$("role"+x).classList.toggle("on",x==r);$("r"+x).classList.toggle("on",x==r)})}
+function openAgent(){tab('Mgmt');roleTabs.style.display='none';mgmtTitle.textContent="💼 Kuwa Agent";role('Agent')}
 async function staffGate(){
 if(sessionStorage.getItem("staff"))return menu.style.display="block";
 let v=prompt("Staff code:");if(!v)return;v=v.trim();
@@ -210,10 +213,16 @@ const myLink=code=>"https://landbizke.vercel.app/?agent="+code;
 const linkBox=code=>"<div class=card>🔗 <b>Link yako ya sales:</b><br>"+myLink(code)+"<br><button onclick=\"navigator.clipboard.writeText('"+myLink(code)+"');alert('Link imecopy ✅')\">📋 Copy Link Yangu</button></div>";
 
 async function reg(){
-if(!an.value||!ap.value)return alert("Jaza jina na namba");
+if(!an.value||!ap.value)return alert("Jaza jina na namba yako");
+if(!acounty.value)return alert("Chagua county yako");
+ares.innerHTML="<div class=card>⏳ Inajiandikisha...</div>";
 let code="AG"+ap.value.replace(/\D/g,"").slice(-4);
 let r=await fetch(U+"/rest/v1/listings",{method:"POST",headers:{...H,Prefer:"return=minimal"},body:JSON.stringify({title:"AGENT "+code,county:acounty.value,town:"-",size:0,price:0,description:JSON.stringify({social:asocial.value,recruiter:arec.value.trim().toUpperCase(),role:"agent"}),seller_name:an.value,seller_phone:ap.value,seller_code:code,listing_type:"agent",status:"agent"})});
-ares.innerHTML="<div class=card>"+(r.ok?"✅ Karibu "+an.value+"!<br><b>Code yako: "+code+"</b>":"Imekataa: "+await r.text())+"</div>"+(r.ok?linkBox(code):"");
+if(r.ok){
+ares.innerHTML="<div class=card>✅ Karibu <b>"+an.value+"</b>!<br>📍 "+acounty.value+"<br>📞 "+ap.value+"<br><b>Code yako: "+code+"</b></div>"+linkBox(code);
+}else{
+ares.innerHTML="<div class=card>❌ Imekataa, jaribu tena.<br>"+await r.text()+"</div>";
+}
 }
 async function appointManager(){
 let n=$("mgrName").value,p=$("mgrPhone").value,c=$("mgrCounty").value;
@@ -367,4 +376,5 @@ async function adminDash(){
 if(adm.value.trim()!="Admin27")return ar.innerHTML="❌";
 renderDash(true,"ADMIN");
 }
+role('Agent');
 </script></body></html>

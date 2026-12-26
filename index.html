@@ -20,6 +20,39 @@ button{background:#16a34a;color:#fff;border:0;font-weight:bold}
 <input id="search" placeholder="Search town, county..." oninput="show()">
 <select id="countyFilter" onchange="show()"><option value="">All Counties - Kenya Nzima</option></select>
 <div id="list"></div>
+ <section id="supabase-listings" style="padding:20px;font-family:Arial,sans-serif">
+  <h2>Mashamba Mapya</h2>
+  <div id="listings-box">Inapakia...</div>
+</section>
+
+<script>
+const SUPABASE_URL = "https://rtiqcrlufxfxxrbhxtrr.supabase.co";
+const SUPABASE_KEY = "sb_publishable_4wDOMw2Q4CT84pVXtXc78g_oAQv33Vz";
+
+fetch(SUPABASE_URL + "/rest/v1/listings?select=*&status=eq.approved&order=created_at.desc", {
+  headers: { "apikey": SUPABASE_KEY }
+})
+.then(r => r.json())
+.then(data => {
+  const box = document.getElementById("listings-box");
+  if (!Array.isArray(data) || data.length === 0) {
+    box.innerHTML = "Hakuna mashamba bado.";
+    return;
+  }
+  box.innerHTML = data.map(x => `
+    <div style="border:1px solid #ddd;border-radius:12px;padding:16px;margin:12px 0">
+      <h3>${x.title}</h3>
+      <p>${x.town || ""}, ${x.county}</p>
+      <p><b>KSh ${Number(x.price).toLocaleString()}</b></p>
+      <p>${x.size} ${x.size_unit}</p>
+      <p>${x.description || ""}</p>
+    </div>
+  `).join("");
+})
+.catch(() => {
+  document.getElementById("listings-box").innerHTML = "Imeshindwa kupakia mashamba.";
+});
+</script>
 <h2>Sell Your Land</h2>
 <input id="title" placeholder="Title e.g. 1 Acre - Nakuru">
 <select id="county"></select>

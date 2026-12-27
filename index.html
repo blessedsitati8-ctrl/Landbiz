@@ -359,3 +359,27 @@ s.pros(me.seller_code).map(function(r){
 return "<div class=card>"+r.wanted+"<br>"+(sl.some(function(x){return x.seller_phone==r.phone})?"📞 "+r.phone:"🔒 Namba mpaka alipe")+"</div>"}).join("");
 };
                                              </script>
+<script>
+// 👑 Manager aingie na code MG6343
+managerDash=async function(){
+var v=document.getElementById("mph").value.trim().toUpperCase();
+var n=v.replace(/\D/g,"").slice(-9);
+var d=await getAll();
+var m=d.all.find(function(x){
+return x.listing_type=="manager"&&
+(x.seller_code==v||x.seller_phone.replace(/\D/g,"").slice(-9)==n)});
+if(!m)return document.getElementById("mdash").innerHTML="❌ Code au namba si sahihi";
+localStorage.setItem("mkubwa","manager");
+renderDash(m.seller_code);
+};
+var oldCodeLogin=codeLogin;
+codeLogin=async function(){
+var c=document.getElementById("myCode").value.trim().toUpperCase();
+if(c.startsWith("MG")){
+var d=await getAll();
+var m=d.all.find(function(x){return x.listing_type=="manager"&&x.seller_code==c});
+if(m){localStorage.setItem("mkubwa","manager");return renderDash(m.seller_code)}
+}
+oldCodeLogin();
+};
+</script>

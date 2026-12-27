@@ -168,4 +168,28 @@ const U="https://rtiqcrlufxfxxrbhxtrr.supabase.co",K="sb_publishable_4wDOMw2Q4CT
 const $=id=>document.getElementById(id);
 let AG=new URLSearchParams(location.search).get("agent")||localStorage.getItem("agent")||"";
 if(AG){AG=AG.toUpperCase();localStorage.setItem("agent",AG)}
-const counties=[["Mombasa","Mombasa",-4.05,39.6667],["Kwale","Kwale",-4.1833,39.45],["Kilifi","Kilifi",-3.6333,39.85],["Tana River","Hola",-1.5,40.0333],["Lamu","Lamu",-2.2667,40.9],["Taita-Taveta","Voi",-3.3833,38.5667],["Garissa","Garissa",-0.45,39.65],["Wajir","Wajir",1.75,40.0667],["Mandera","Mandera",3.9167,41.85],["Marsabit","Marsabit",2.3333,37.9833],["Isiolo","Isiolo",0.35,37.5833],["Meru","Meru",0.05,37.65],["Tharaka-Nithi","Chuka",-0.3333,37.65],["Embu","Embu",-0.5333,37.45],["Kitui","Kitui",-1.3667,38.0167],["Machakos","Machakos",-1.5167,37.2667],["Makueni","Wote",-1.7833,37.6333],["Nyandarua","Ol Kalou",-0.2667,36.3833],["Nyeri","Nyeri",-0.4167,36.95],["Kirinyaga","Kerugoya",-0.5,37.2833],["Murang'a","Murang'a",-0.7167,37.15],["Kiambu","Kiambu",-1.1667,36.8333],["Turkana","Lodwar",3.1167,35.6],["West Pokot","Kapenguria",1.2333,35.1167],["Samburu","Maralal",1.1,36.7],["Trans Nzoia","Kitale",1.0167,35.0],["Uasin Gishu","Eldoret",0.5167,35.2833],["Elgeyo-Marakwet","Iten",0.6667,35.5],["Nandi","Kapsabet",0.2,35.1167],["Baringo","Kabarnet",0.4833,35.7333],["Laikipia","Nanyuki",0.0167,37.0667],["Nakuru","Nakuru",-0.2833,36.0667],["Narok","Narok",-1.0833,35.8667],["Kajiado","Kajiado",-1.85,36.7833],["Kericho","Kericho",-0.3667,35.2833],["Bomet","Bomet",-0.7833,35.35],["Kakamega","Kakamega",0.2833,34.75],["Vihiga","Mbale",0.0833,34.7167],["Bungoma","Bungoma Town",0.5635,34.5606],["Busia","Busia",0.4667,34.1167],["Siaya","Siaya",0.0667,34.2833],["Kisumu","Kis
+const counties=[["Mombasa","Mombasa",-4.05,39.6667],["Kwale","Kwale",-4.1833,39.45],["Kilifi","Kilifi",-3.6333,39.85],["Tana River","Hola",-1.5,40.0333],["Lamu","Lamu",-2.2667,40.9],["Taita-Taveta","Voi",-3.3833,38.5667],["Garissa","Garissa",-0.45,39.65],["Wajir","Wajir",1.75,40.0667],["Mandera","Mandera",3.9167,41.85],["Marsabit","Marsabit",2.3333,37.9833],["Isiolo","Isiolo",0.35,37.5833],["Meru","Meru",0.05,37.65],["Tharaka-Nithi","Chuka",-0.3333,37.65],["Embu","Embu",-0.5333,37.45],["Kitui","Kitui",-1.3667,38.0167],["Machakos","Machakos",-1.5167,37.2667],["Makueni","Wote",-1.7833,37.6333],["Nyandarua","Ol Kalou",-0.2667,36.3833],["Nyeri","Nyeri",-0.4167,36.95],["Kirinyaga","Kerugoya",-0.5,37.2833],["Murang'a","Murang'a",-0.7167,37.15],["Kiambu","Kiambu",-1.1667,36.8333],["Turkana","Lodwar",3.1167,35.6],["West Pokot","Kapenguria",1.2333,35.1167],["Samburu","Maralal",1.1,36.7],["Trans Nzoia","Kitale",1.0167,35.0],["Uasin Gishu","Eldoret",0.5167,35.2833],["Elgeyo-Marakwet","Iten",0.6667,35.5],["Nandi","Kapsabet",0.2,35.1167],["Baringo","Kabarnet",0.4833,35.7333],["Laikipia","Nanyuki",0.0167,37.0667],["Nakuru","Nakuru",-0.2833,36.0667],["Narok","Narok",-1.0833,35.8667],["Kajiado","Kajiado",-1.85,36.7833],["Kericho","Kericho",-0.3667,35.2833],["Bomet","Bomet",-0.7833,35.35],["Kakamega","Kakamega",0.2833,34.75],["Vihiga","Mbale",0.0833,34.7167],["Bungoma","Bungoma Town",0.5635,34.5606],["Busia","Busia",0.4667,34.1167],["Siaya","Siaya",0.0667,34.2833],["Kisumu","Kisumu",-0.1,34.75],["Homa Bay","Homa Bay",-0.5167,34.45],["Migori","Migori",-1.0667,34.4667],["Kisii","Kisii",-0.6833,34.7667],["Nyamira","Nyamira",-0.5667,34.9333],["Nairobi","Nairobi",-1.2833,36.8167]];
+["cf","co","wc","swco","acounty","mgrCounty"].forEach(id=>{
+let s=$(id);
+if(id!="cf")s.add(new Option("Chagua County",""));
+counties.forEach(c=>s.add(new Option(c[0],c[0])));
+s.value="";
+});
+$("arec").value=AG;
+function feeOf(size,desc){
+let t=((desc||"")+"").toLowerCase(),s=parseFloat(size)||0;
+let row=(t.includes("50x100")||s<=0.125)?0:s<=0.25?1:s<=0.5?2:s<=0.75?3:s<=1?4:s<=5?5:s<=10?6:7;
+let col=t.includes("karibu")?1:t.includes("town")?2:0;
+return [[600,800,1000],[800,1000,1500],[1000,1500,2000],[1200,1800,2500],[1500,2000,3000],[2500,3500,5000],[4000,6000,8000],[6000,9000,12000]][row][col];
+}
+function track(what){
+fetch(U+"/rest/v1/listings",{method:"POST",headers:{...H,Prefer:"return=minimal"},body:JSON.stringify({title:"CLICK "+what,county:"-",town:"-",size:0,price:0,description:AG,seller_code:AG||"-",listing_type:"click",status:"click"})}).catch(()=>{});
+}
+let map,marker;
+function distKm(a,b,c,d){let R=6371,x=(c-a)*Math.PI/180,y=(d-b)*Math.PI/180;let h=Math.sin(x/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+function setLoc(lat,lng){
+let near=counties.map(t=>[t[1],t[0],distKm(lat,lng,t[2],t[3])]).sort((a,b)=>a[2]-b[2])[0];
+$("loc").value=near[2]<=2?"Town":near[2]<=5?"Karibu na Town":"Mashambani";
+$("tw").value=near[0];$("co").value=near[1];
+$("locInfo").innerHTML="📍 "+near[0]+", "+near[1]+" - "+near[2].toFixed(1)+" km • <b>"+$("loc").value+"</b>";
+if(marker)marker.setLatLng([lat,lng

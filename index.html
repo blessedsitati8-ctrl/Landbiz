@@ -311,3 +311,51 @@ st.textContent="@media print{body{display:none}}";
 document.head.appendChild(st);
 })();
 </script>
+<script>
+// 🔐 Shughuli Zote: Admin na Manager pekee
+(function(){
+setInterval(function(){
+var a=document.getElementById("adm"),m=document.getElementById("mph");
+var ruhusa=(a&&a.value=="Admin27")||(m&&m.value.trim().length>=9);
+document.querySelectorAll("button").forEach(function(b){
+if(b.textContent.includes("Ona Shughuli Zote"))
+b.style.display=ruhusa?"block":"none";
+});
+},500);
+})();
+</script>
+<script>
+// ⭐ Leader aone agents wake, Agent aone clicks za link yake
+agentDash=async function(v){
+v=(v||"").trim();tab("Dash");
+var box=document.getElementById("dashBox");
+box.innerHTML="⏳ Inapakia...";
+var d=await getAll(),s=stats(d.all,d.rq);
+var me=d.all.find(function(x){
+return (x.listing_type=="agent"||x.listing_type=="manager")&&
+(x.seller_code==v.toUpperCase()||x.seller_phone==v)});
+if(!me)return box.innerHTML="<div class=card>❌ Code haikupatikana</div>";
+var k=s.clients(me.seller_code),sl=s.sal(me.seller_code);
+var tot=sl.reduce(function(a,y){return a+Number(y.price)},0);
+var myAgents=s.rec(me.seller_code);
+var myClicks=s.clicks.filter(function(x){return x.seller_code==me.seller_code});
+box.innerHTML=linkBox(me.seller_code)+
+"<div class=card><h3>"+(k>=20?"⭐ TEAM LEADER ":"💼 ")+me.seller_name+" ("+me.seller_code+")</h3>"+
+"<div class=bar><div style='width:"+Math.min(k/20*100,100)+"%'>"+k+"/20</div></div>"+
+"<p>👆 Clicks: "+myClicks.length+"<br>👥 Agents wangu: "+myAgents.length+
+"<br>🙋 Prospects: "+s.pros(me.seller_code).length+
+"<br>🔓 Connections: "+sl.length+"<br>💰 Unakula: <b>KSh "+(tot/2).toLocaleString()+"</b></p></div>"+
+"<h3>👥 Agents Wangu na Maendeleo Yao ("+myAgents.length+")</h3>"+
+(myAgents.length?myAgents.map(function(x){
+var kk=s.clients(x.seller_code),ss=s.sal(x.seller_code);
+return "<div class=card><b>"+(kk>=20?"⭐ ":"")+x.seller_name+"</b> ("+x.seller_code+") 📍 "+x.county+
+"<br>👥 Clients: "+kk+"/20 • 👆 Clicks: "+s.clicks.filter(function(c){return c.seller_code==x.seller_code}).length+
+" • 🔓 Connections: "+ss.length+"</div>"}).join(""):"<div class=card>Bado hakuna agent chini yako. Share link yako.</div>")+
+"<h3>👆 Walioingia Link Yangu ("+myClicks.length+")</h3>"+
+(myClicks.length?myClicks.map(function(x){
+return "<div class=card>👆 "+x.title.replace("CLICK ","")+"<br>"+new Date(x.created_at).toLocaleString()+"</div>"}).join(""):"<div class=card>Bado hakuna click. Share link yako.</div>")+
+"<h3>🙋 Prospects Wangu</h3>"+
+s.pros(me.seller_code).map(function(r){
+return "<div class=card>"+r.wanted+"<br>"+(sl.some(function(x){return x.seller_phone==r.phone})?"📞 "+r.phone:"🔒 Namba mpaka alipe")+"</div>"}).join("");
+};
+                                             </script>

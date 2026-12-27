@@ -273,3 +273,17 @@ c.parentNode.insertBefore(b,c);
 });
 })();
 </script>
+<script>
+// ⬅ Back ya simu isifunge website
+(function(){
+var oldTab=tab;
+tab=function(t){
+oldTab(t);
+if(history.state!=t)history.pushState(t,"","#"+t);
+};
+history.replaceState("B","","#B");
+window.onpopstate=function(e){
+oldTab(e.state||"B");
+};
+})();
+</script>

@@ -383,3 +383,25 @@ if(m){localStorage.setItem("mkubwa","manager");return renderDash(m.seller_code)}
 oldCodeLogin();
 };
 </script>
+<script>
+// ⌨️ Kushusha keyboard isifunge website
+(function(){
+var typing=false;
+document.addEventListener("focusin",function(e){
+if(e.target.tagName=="INPUT"||e.target.tagName=="SELECT"){
+typing=true;
+history.pushState(history.state,"",location.hash);
+}});
+document.addEventListener("focusout",function(){typing=false});
+var oldPop=window.onpopstate;
+window.onpopstate=function(e){
+if(typing){
+typing=false;
+if(document.activeElement)document.activeElement.blur();
+history.pushState(e.state,"",location.hash);
+return;
+}
+if(oldPop)oldPop(e);
+};
+})();
+</script>

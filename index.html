@@ -287,3 +287,27 @@ oldTab(e.state||"B");
 };
 })();
 </script>
+<script>
+// 🚫 Zuia screenshot/copy, isipokuwa Admin na Manager
+(function(){
+function mkubwa(){
+var a=document.getElementById("adm"),m=document.getElementById("mph");
+return (a&&a.value=="Admin27")||(m&&m.value.trim().length>=9);
+}
+var o=document.createElement("div");
+o.style.cssText="display:none;position:fixed;inset:0;background:#14532d;color:#fff;z-index:999;text-align:center;padding-top:40%;font-size:22px;font-weight:700";
+o.textContent="🌿 Landbiz - Screenshot Hairuhusiwi";
+document.body.appendChild(o);
+function ficha(){if(!mkubwa())o.style.display="block"}
+function onyesha(){o.style.display="none"}
+document.addEventListener("visibilitychange",function(){document.hidden?ficha():setTimeout(onyesha,800)});
+window.addEventListener("blur",ficha);
+window.addEventListener("focus",function(){setTimeout(onyesha,800)});
+document.addEventListener("keyup",function(e){if(e.key=="PrintScreen"){ficha();setTimeout(onyesha,1500)}});
+document.addEventListener("contextmenu",function(e){if(!mkubwa())e.preventDefault()});
+document.addEventListener("copy",function(e){if(!mkubwa())e.preventDefault()});
+var st=document.createElement("style");
+st.textContent="@media print{body{display:none}}";
+document.head.appendChild(st);
+})();
+</script>

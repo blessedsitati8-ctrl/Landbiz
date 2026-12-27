@@ -405,3 +405,82 @@ if(oldPop)oldPop(e);
 };
 })();
 </script>
+<script>
+// 🔒 Namba ionekane kwa Agent baada ya kulipa tu
+(function(){
+var paid=[];
+async function refresh(){
+try{
+var d=await getAll();
+paid=d.all.filter(function(x){return x.listing_type=="sale"})
+.map(function(x){return x.seller_phone});
+}catch(e){}
+}
+refresh();setInterval(refresh,5000);
+setInterval(function(){
+var a=document.getElementById("adm"),m=document.getElementById("mph");
+var mkubwa=(a&&a.value=="Admin27")||
+(m&&m.value.trim().length>=4)||
+localStorage.getItem("mkubwa")=="manager";
+if(mkubwa)return;
+document.querySelectorAll("#dashBox .card").forEach(function(c){
+c.querySelectorAll("a[href^='tel:'],a[href*='wa.me']").forEach(function(x){
+var p=(x.href.match(/0\d{9}/)||[])[0];
+if(p&&!paid.includes(p))x.style.display="none";
+});
+if(c.dataset.ficha)return;
+var t=c.innerHTML,p=(t.match(/0\d{9}/)||[])[0];
+if(p&&!paid.includes(p)){
+c.dataset.ficha=1;
+c.innerHTML=t.split(p).join("🔒 Namba baada ya kulipa");
+}
+});
+},800);
+})();
+</script>
+<script>
+// 👆 Click mtu aonyeshe more details
+(function(){
+setInterval(function(){
+document.querySelectorAll("#dashBox .card").forEach(function(c){
+if(c.dataset.more)return;c.dataset.more=1;
+c.style.cursor="pointer";
+c.onclick=function(e){
+if(e.target.tagName=="A"||e.target.tagName=="BUTTON"||e.target.tagName=="INPUT")return;
+var d=c.querySelector(".more");
+if(d)return d.style.display=d.style.display=="none"?"block":"none";
+d=document.createElement("div");d.className="more";
+d.style.cssText="background:#f0fdf4;padding:12px;border-radius:12px;margin-top:10px";
+var t=c.textContent,p=(t.match(/0\d{9}/)||[])[0];
+d.innerHTML="<b>📋 More Details</b><br>"+c.innerHTML+
+(p?"<br><a href='tel:"+p+"' style='display:block;background:#14532d;color:#fff;text-align:center;padding:12px;border-radius:12px;font-weight:700;text-decoration:none;margin:6px 0'>📞 Mpigie "+p+"</a>"+
+"<a href='https://wa.me/254"+p.slice(1)+"' style='display:block;background:#25D366;color:#fff;text-align:center;padding:12px;border-radius:12px;font-weight:700;text-decoration:none'>💬 WhatsApp</a>":"");
+c.appendChild(d);
+};
+});
+},800);
+})();
+</script>
+<script>
+// 👆 Click mtu aonyeshe more details
+(function(){
+setInterval(function(){
+document.querySelectorAll("#dashBox .card").forEach(function(c){
+if(c.dataset.more)return;c.dataset.more=1;
+c.style.cursor="pointer";
+c.onclick=function(e){
+if(e.target.tagName=="A"||e.target.tagName=="BUTTON"||e.target.tagName=="INPUT")return;
+var d=c.querySelector(".more");
+if(d)return d.style.display=d.style.display=="none"?"block":"none";
+d=document.createElement("div");d.className="more";
+d.style.cssText="background:#f0fdf4;padding:12px;border-radius:12px;margin-top:10px";
+var t=c.textContent,p=(t.match(/0\d{9}/)||[])[0];
+d.innerHTML="<b>📋 More Details</b><br>"+c.innerHTML+
+(p?"<br><a href='tel:"+p+"' style='display:block;background:#14532d;color:#fff;text-align:center;padding:12px;border-radius:12px;font-weight:700;text-decoration:none;margin:6px 0'>📞 Mpigie "+p+"</a>"+
+"<a href='https://wa.me/254"+p.slice(1)+"' style='display:block;background:#25D366;color:#fff;text-align:center;padding:12px;border-radius:12px;font-weight:700;text-decoration:none'>💬 WhatsApp</a>":"");
+c.appendChild(d);
+};
+});
+},800);
+})();
+ </script>

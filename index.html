@@ -257,3 +257,19 @@ async function managerDash(){let{all}=await getAll();let m=all.find(x=>x.listing
 if(!m||m.seller_phone!=$("mph").value.trim())return $("mdash").innerHTML="❌";renderDash(m.seller_code)}
 function adminDash(){if($("adm").value.trim()!="Admin27")return alert("❌ Admin code siyo");renderDash("ADMIN")}
 </script></body></html>
+<script>
+(function(){
+var cards=document.querySelectorAll("#sMgmt .card, #sDash .card");
+[0,4].forEach(function(i){
+var c=cards[i];if(!c)return;c.style.display="none";
+var b=document.createElement("button");b.className="dark";
+b.textContent="🔐 Admin Pekee";
+b.onclick=function(){
+if(prompt("Weka Admin code")=="Admin27"){
+c.style.display="block";b.style.display="none";
+var a=document.getElementById("adm");if(a)a.value="Admin27";
+}else alert("❌ Si wewe")};
+c.parentNode.insertBefore(b,c);
+});
+})();
+</script>

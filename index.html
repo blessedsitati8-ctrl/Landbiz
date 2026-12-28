@@ -12,60 +12,60 @@
     body{font-family:system-ui,Arial,sans-serif;margin:0;background:#f4f6f2;color:#17251b}
     header{background:linear-gradient(125deg,#14532d,#16a34a,#15803d,#22c55e);background-size:280% 280%;animation:hdrFlow 12s ease infinite;color:#fff;padding:26px;text-align:center;position:relative;border-radius:0 0 26px 26px;overflow:hidden}
     header::before{content:"";position:absolute;inset:-40%;background:repeating-linear-gradient(110deg,transparent 0 42px,#ffffff18 42px 62px,transparent 62px 120px);animation:raysMove 14s linear infinite;pointer-events:none}
-    header h1,header p,#burger,#bellBtn,#soundBtn{position:relative;z-index:2}
-    header h1{margin:0;font-size:34px;animation:logoPulse 3.2s ease-in-out infinite}
+    header h1,header p,#burger,#bellBtn,#soundBtn{position:relative;z-index:5}
+    header h1{margin:0;font-size:34px}
     @keyframes hdrFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
     @keyframes raysMove{0%{transform:translateX(-15%)}100%{transform:translateX(15%)}}
-    @keyframes logoPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
-    #burger{position:absolute;left:14px;top:14px;width:44px;height:44px;background:#ffffff33;color:#fff;font-size:22px;padding:0;border-radius:14px}
-    #bellBtn{position:absolute;right:64px;top:14px;width:44px;height:44px;background:#ffffff33;color:#fff;font-size:20px;padding:0;border-radius:14px}
-    #soundBtn{position:absolute;right:14px;top:14px;width:44px;height:44px;background:#ffffff33;color:#fff;font-size:18px;padding:0;border-radius:14px}
+    #burger{position:absolute;left:14px;top:14px;width:44px;height:44px;background:#ffffff33;color:#fff;font-size:22px;padding:0;border-radius:14px;border:0;cursor:pointer}
+    #bellBtn{position:absolute;right:64px;top:14px;width:44px;height:44px;background:#ffffff33;color:#fff;font-size:20px;padding:0;border-radius:14px;border:0;cursor:pointer}
+    #soundBtn{position:absolute;right:14px;top:14px;width:44px;height:44px;background:#ffffff33;color:#fff;font-size:18px;padding:0;border-radius:14px;border:0;cursor:pointer}
     #bellDot{position:absolute;top:6px;right:7px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#ef4444;color:#fff;font-size:11px;line-height:16px;font-weight:800;display:none}
     .ticker{background:#14532d;color:#dcfce7;overflow:hidden;white-space:nowrap;border-radius:14px;margin:10px 0;padding:9px 0;font-size:14px;font-weight:600}
     .tickerTrack{display:inline-block;padding-left:100%;animation:tickerScroll 26s linear infinite}
     @keyframes tickerScroll{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
-    #menu{display:none;position:fixed;inset:0;background:#0008;z-index:999}
-    #menu .box{background:#fff;width:82%;max-width:320px;height:100%;padding:20px;border-radius:0 24px 24px 0}
+    #menu{display:none;position:fixed;inset:0;background:#0009;z-index:9999}
+    #menu .box{background:#fff;width:82%;max-width:320px;height:100%;padding:20px;border-radius:0 24px 24px 0;overflow-y:auto}
     #menu button{background:#f0fdf4;color:#14532d;text-align:left;margin:6px 0}
     #menu .x{background:#fef2f2;color:#dc2626;text-align:center}
     .w{max-width:700px;margin:auto;padding:14px}
     input,select,button,textarea{width:100%;padding:14px;margin:5px 0;border:1px solid #dde5dd;border-radius:14px;font-size:16px;background:#fff}
-    button{background:#16a34a;color:#fff;border:0;font-weight:700;cursor:pointer;transition:transform .14s ease,box-shadow .25s ease}
-    button:active{transform:scale(.96)}
-    .back{background:#17251b}.dark{background:#17251b}.purple{background:#7c3aed}.gold{background:#d97706}
+    button{background:#16a34a;color:#fff;border:0;font-weight:700;cursor:pointer}
+    button:active{transform:scale(.97)}
+    .back,.dark{background:#17251b}.purple{background:#7c3aed}.gold{background:#d97706}.blue{background:#2563eb}
     .tabs{display:flex;gap:6px;background:#fff;padding:6px;border-radius:18px;margin:12px 0}
     .tabs button{background:transparent;color:#475569;flex:1;width:auto;margin:0}
     .tabs .on{background:#14532d;color:#fff}
     .ch{display:block;background:#25D366;color:#fff;text-align:center;padding:15px;border-radius:16px;font-weight:700;text-decoration:none}
-    .agentBtn{background:linear-gradient(135deg,#f59e0b,#16a34a);font-size:18px;padding:17px;animation:b 1.3s infinite}
-    @keyframes b{50%{opacity:.82;transform:scale(1.015)}}
-    .card{background:#fff;padding:18px;margin:12px 0;border-radius:20px;box-shadow:0 3px 14px #0001;opacity:1;transform:none}
+    .agentBtn{background:linear-gradient(135deg,#f59e0b,#16a34a);font-size:18px;padding:17px}
+    .card{background:#fff;padding:18px;margin:12px 0;border-radius:20px;box-shadow:0 3px 14px #0001}
     .card img,.card video{width:100%;border-radius:14px;max-height:320px;object-fit:cover;background:#0f172a;margin:8px 0}
     .pr{color:#16a34a;font-size:21px;font-weight:800}
     .badgeLive{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;margin:2px;background:#fef3c7;color:#b45309}
-    .phoneBlink{display:inline-block;background:#fef2f2;color:#991b1b;padding:6px 10px;border-radius:10px;font-weight:800}
-    .phonePaid{display:inline-block;background:#dcfce7;color:#14532d;padding:6px 10px;border-radius:10px;font-weight:800}
-    .shimmer{height:150px;border-radius:18px;background:linear-gradient(90deg,#e5ebe5 25%,#f7faf7 50%,#e5ebe5 75%);background-size:200% 100%;animation:shimmerMove 1.4s infinite;margin:10px 0}
-    @keyframes shimmerMove{0%{background-position:200% 0}100%{background-position:-200% 0}}
+    .phoneBlink{display:inline-block;background:#fef2f2;color:#991b1b;padding:6px 10px;border-radius:10px;font-weight:800;margin:4px 0}
+    .phonePaid{display:inline-block;background:#dcfce7;color:#14532d;padding:6px 10px;border-radius:10px;font-weight:800;margin:4px 0}
     .tm{border:1px solid #bbf7d0;background:#f0fdf4;padding:12px;border-radius:14px}
     section{display:none}
     .want{background:#fff7ed;border:1px solid #fed7aa;padding:18px;border-radius:20px}
     .want button{background:#ea580c}
-    .stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:10px 0}
+    .stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:10px 0}
     .stat div{background:#fff;padding:14px;border-radius:16px;text-align:center;box-shadow:0 2px 8px #0001}
-    .stat b{font-size:20px;display:block;color:#14532d}
+    .stat b{font-size:22px;display:block;color:#14532d}
+    .bar{background:#e7ede7;border-radius:20px;height:24px;overflow:hidden;margin:6px 0}
+    .bar div{background:#16a34a;height:100%;color:#fff;font-size:12px;line-height:24px;font-weight:700;text-align:center;border-radius:20px;min-width:48px}
     #map{height:260px;border-radius:16px}
     h2{color:#14532d}
     .ag{width:auto}
     #helpFab{position:fixed;right:16px;bottom:18px;width:56px;height:56px;border-radius:999px;background:#14532d;color:#fff;font-size:24px;z-index:88;box-shadow:0 8px 20px #0004;padding:0}
-    .toastBox{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:1200;display:flex;flex-direction:column;gap:8px;max-width:92vw}
+    .toastBox{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:12000;display:flex;flex-direction:column;gap:8px;max-width:92vw}
     .toastItem{background:#14532d;color:#fff;padding:11px 16px;border-radius:14px;font-weight:700;box-shadow:0 8px 24px #0004}
-    .modalBackdrop{display:none;position:fixed;inset:0;background:#0009;z-index:1300;align-items:center;justify-content:center;padding:16px}
+    .modalBackdrop{display:none;position:fixed;inset:0;background:#0009;z-index:13000;align-items:center;justify-content:center;padding:16px}
     .modalCard{background:#fff;max-width:440px;width:100%;padding:22px;border-radius:22px;text-align:center;box-shadow:0 16px 40px #0005}
-    .notifDrawer{display:none;position:fixed;inset:0;background:#0007;z-index:1100}
+    .notifDrawer{display:none;position:fixed;inset:0;background:#0008;z-index:11000}
     .notifPanel{background:#fff;max-width:520px;width:94%;max-height:85vh;overflow:auto;margin:40px auto;padding:18px;border-radius:22px}
     .featBox{background:#f8fafc;border:1px solid #cbd5e1;padding:12px;border-radius:14px;margin:8px 0}
     .prospectRow{border:1px solid #e2e8f0;background:#f8fafc;padding:12px;border-radius:14px;margin:8px 0}
+    .btnRow{display:flex;gap:8px;flex-wrap:wrap}
+    .btnRow button{flex:1;min-width:140px}
   </style>
 </head>
 <body>
@@ -81,9 +81,9 @@
 
 <div id="menu" onclick="if(event.target===this)closeMenu()">
   <div class="box">
-    <h3>🌿 Landbiz</h3>
-    <button type="button" onclick="go('B')">🛒 Mashamba</button>
-    <button type="button" onclick="go('S')">🏷️ Uza Shamba</button>
+    <h3>🌿 Landbiz Menu</h3>
+    <button type="button" onclick="go('B')">🛒 Mashamba (Buy)</button>
+    <button type="button" onclick="go('S')">🏷️ Uza Shamba (Sell)</button>
     <button type="button" onclick="go('W')">🔄 Swap</button>
     <button type="button" onclick="go('Mgmt')">👥 Management</button>
     <button type="button" onclick="go('Dash')">📊 Dashboard</button>
@@ -103,33 +103,39 @@
 
   <div class="card">
     <h3>🔑 Ingia na Code Yako</h3>
-    <input id="myCode" placeholder="W1234 / LB1234 / AG1234">
+    <input id="myCode" placeholder="W1234 / LB1234 / AG1234 / MG1234">
     <button type="button" onclick="codeLogin()">Ingia / Check Shamba</button>
     <div id="codeRes"></div>
   </div>
 
+  <!-- MANAGEMENT -->
   <section id="sMgmt">
     <button class="back" type="button" onclick="tab('B')">⬅ Rudi Nyuma</button>
     <h2>👥 Management</h2>
+
     <div class="card">
       <h3>🔐 Admin</h3>
       <input id="adm" type="password" placeholder="Admin code">
-      <button class="dark" type="button" onclick="adminDash()">📊 Dashboard ya Admin</button>
+      <button class="dark" type="button" onclick="adminDash()">📊 Fungua Dashboard ya Admin</button>
       <h3>👑 Teua Manager kwa Agents</h3>
       <select id="mgrPick"><option value="">⏳ Inapakia agents...</option></select>
       <button class="purple" type="button" onclick="appointManager()">👑 Teua Huyo Manager</button>
+      <div id="mgrListBox"></div>
     </div>
+
     <div class="card">
       <h3>👑 Manager Ingia</h3>
       <input id="mph" placeholder="Namba ya Manager">
       <button class="purple" type="button" onclick="managerDash()">📊 Dashboard ya Manager</button>
       <div id="mdash"></div>
     </div>
+
     <div class="card">
       <h3>⭐ Team Leader Ingia</h3>
       <input id="llogin" placeholder="Code AG1234 au namba">
       <button class="gold" type="button" onclick="agentDash($('llogin').value)">📊 Ingia</button>
     </div>
+
     <div class="card" id="agentCard">
       <h3>💼 Kuwa Agent</h3>
       <input id="an" placeholder="Jina kamili">
@@ -145,28 +151,57 @@
       <p>Tayari ni Agent?</p>
       <input id="alogin" placeholder="Code AG1234 au namba">
       <button type="button" onclick="agentDash($('alogin').value)">📊 Ingia</button>
+      <div id="agentDashBox"></div>
     </div>
+
     <div class="card">
-      <h3>🙋 Prospects / Wanunuzi (Muhtasari)</h3>
-      <div id="mgmtProspects">Inapakia prospects...</div>
+      <h3>🙋 List ya Wanunuzi / Prospects</h3>
+      <div id="mgmtProspects">Inapakia wanunuzi...</div>
     </div>
   </section>
 
+  <!-- DASHBOARD -->
   <section id="sDash">
     <button class="back" type="button" onclick="tab('B')">⬅ Rudi Nyuma</button>
-    <h2>📊 Dashboard</h2>
+    <h2>📊 Dashboard & Progress</h2>
     <div class="card">
-      <h3>🔐 Ingia kama Admin</h3>
+      <h3>🔐 Ingia kama Admin (kwa udhibiti kamili)</h3>
       <input id="adm2" type="password" placeholder="Admin code">
       <button class="dark" type="button" onclick="$('adm').value=$('adm2').value;adminDash()">📊 Fungua Dashboard</button>
     </div>
-    <div id="dashBox"></div>
+
+    <div id="dashBox">
+      <div class="stat">
+        <div><b id="stLands">0</b>Mashamba</div>
+        <div><b id="stProspects">0</b>Prospects</div>
+        <div><b id="stAgents">0</b>Agents</div>
+        <div><b id="stManagers">0</b>Managers</div>
+        <div><b id="stSales">0</b>Sales/Malipo</div>
+        <div><b id="stClicks">0</b>Clicks</div>
+      </div>
+      <div class="card">
+        <h3>📈 Progress</h3>
+        <p>Mashamba vs Lengo (100)</p>
+        <div class="bar"><div id="barLands" style="width:10%">0%</div></div>
+        <p>Prospects vs Lengo (100)</p>
+        <div class="bar"><div id="barProspects" style="width:10%">0%</div></div>
+        <p>Agents vs Lengo (50)</p>
+        <div class="bar"><div id="barAgents" style="width:10%">0%</div></div>
+      </div>
+    </div>
+
     <div class="card">
-      <h3>🙋 Prospects / Wanunuzi Wote</h3>
-      <div id="dashProspects">Inapakia prospects...</div>
+      <h3>🙋 Wanunuzi / Prospects Wote</h3>
+      <div id="dashProspects">Inapakia wanunuzi...</div>
+    </div>
+
+    <div class="card">
+      <h3>💼 Agents & Managers</h3>
+      <div id="dashAgents">Inapakia agents...</div>
     </div>
   </section>
 
+  <!-- POLICY -->
   <section id="sPol">
     <button class="back" type="button" onclick="tab('B')">⬅ Rudi Nyuma</button>
     <div class="card">
@@ -178,6 +213,7 @@
     </div>
   </section>
 
+  <!-- BUY / LISTINGS -->
   <section id="sB" style="display:block">
     <input id="q" placeholder="🔍 Search town au county" oninput="renderListings()">
     <select id="cf" onchange="renderListings()"><option value="">All Counties</option></select>
@@ -195,7 +231,8 @@
       <option value="1000000">Chini ya 1M</option><option value="2000000">Chini ya 2M</option><option value="5000000">Chini ya 5M</option>
     </select>
     <h2>Mashamba ya Kuuza</h2>
-    <div id="list"><div class="shimmer"></div><div class="shimmer"></div></div>
+    <div id="list"><div class="card">⏳ Inapakia mashamba...</div></div>
+
     <div class="want">
       <h2>🙋 Hujapata unalotaka?</h2>
       <select id="wc"></select>
@@ -214,6 +251,7 @@
     </div>
   </section>
 
+  <!-- SELL -->
   <section id="sS">
     <button class="back" type="button" onclick="tab('B')">⬅ Rudi Nyuma</button>
     <h2>Muuzaji Ingia</h2>
@@ -239,13 +277,13 @@
           <option value="No">No</option><option value="Yes">Yes</option>
         </select>
       </label>
-      <input id="houseDesc" style="display:none" placeholder="Eleza nyumba: vyumba vingapi, ya mawe/matope, hali yake">
+      <input id="houseDesc" style="display:none" placeholder="Eleza nyumba">
       <label><b>Kuna miti ndani ya shamba?</b>
         <select id="hasTrees" onchange="$('treesDesc').style.display=this.value==='Yes'?'block':'none'">
           <option value="No">No</option><option value="Yes">Yes</option>
         </select>
       </label>
-      <input id="treesDesc" style="display:none" placeholder="Eleza miti: aina, ya matunda/mbao, mingapi">
+      <input id="treesDesc" style="display:none" placeholder="Eleza miti">
     </div>
     <input id="ph" placeholder="Namba yako">
     Picha: <input id="photo" type="file" accept="image/*">
@@ -254,6 +292,7 @@
     <button id="postB" type="button" onclick="postSell()">Post Shamba</button>
   </section>
 
+  <!-- SWAP -->
   <section id="sW">
     <button class="back" type="button" onclick="tab('B')">⬅ Rudi Nyuma</button>
     <h2>🔄 Swap</h2>
@@ -272,16 +311,23 @@
   </section>
 </div>
 
+<!-- NOTIFICATIONS DRAWER -->
 <div id="notifDrawer" class="notifDrawer" onclick="if(event.target===this)closeNotifDrawer()">
   <div class="notifPanel">
     <div style="display:flex;justify-content:space-between;align-items:center">
       <h2 style="margin:0">🔔 Notifications</h2>
       <button class="back" type="button" style="width:auto;padding:8px 14px" onclick="closeNotifDrawer()">✖</button>
     </div>
-    <div id="notifItems">Hakuna taarifa mpya.</div>
+    <div id="notifItems" style="margin-top:12px">
+      <div class="card">
+        <b>Hakuna ujumbe mpya kwa sasa.</b><br>
+        Chagua shamba au mnunuzi, tutakufahamisha pindi litakapopatikana.
+      </div>
+    </div>
   </div>
 </div>
 
+<!-- CONGRATS MODAL -->
 <div id="congratsModal" class="modalBackdrop" onclick="if(event.target===this)this.style.display='none'">
   <div class="modalCard">
     <div style="font-size:28px">🎉✨🌿🎊</div>
@@ -300,22 +346,53 @@ const K = "sb_publishable_4wDOMw2Q4CT84pVXtXc78g_oAQv33Vz";
 const H = { apikey: K, "Content-Type": "application/json" };
 const $ = id => document.getElementById(id);
 
+let AG = (new URLSearchParams(location.search).get("agent") || localStorage.getItem("agent") || "").toUpperCase();
+if (AG) localStorage.setItem("agent", AG);
+
 let soundOn = true;
 let dashCode = "";
-let lands = [];
-let swaps = [];
-let prospects = [];
-let agentsList = [];
+let lands = [], swaps = [], prospects = [], agentsList = [], managersList = [], clicksCount = 0;
 let map, marker;
 
-function escHtml(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
-function toast(msg){const b=$("toastBox");if(!b)return;const d=document.createElement("div");d.className="toastItem";d.textContent=msg;b.appendChild(d);setTimeout(()=>d.remove(),3200)}
-function showCongrats(t,m){$("congratsTitle").textContent=t;$("congratsMsg").textContent=m;$("congratsModal").style.display="flex"}
-function openMenu(){$("menu").style.display="block"}
-function closeMenu(){$("menu").style.display="none"}
-function openNotifDrawer(){$("notifDrawer").style.display="block"}
-function closeNotifDrawer(){$("notifDrawer").style.display="none"}
-function toggleSound(){soundOn=!soundOn;$("soundBtn").textContent=soundOn?"🔊":"🔇";toast(soundOn?"Sauti imewashwa":"Sauti imezimwa")}
+function escHtml(v){ return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+function toast(msg){ const b=$("toastBox"); if(!b) return; const d=document.createElement("div"); d.className="toastItem"; d.textContent=msg; b.appendChild(d); setTimeout(()=>d.remove(),3200); }
+function showCongrats(t,m){ $("congratsTitle").textContent=t; $("congratsMsg").textContent=m; $("congratsModal").style.display="flex"; }
+function copyText(txt, msg){
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(()=>toast(msg||"✅ Imecopyiwa")).catch(()=>prompt("Copy link hii:", txt));
+  } else {
+    prompt("Copy link hii:", txt);
+  }
+}
+
+function landShareLink(code){
+  const base = location.origin && location.origin.startsWith("http") ? location.origin : "https://landbizke.vercel.app";
+  const agPart = AG ? `&agent=${encodeURIComponent(AG)}` : "";
+  return `${base}/api/share?code=${encodeURIComponent(code)}${agPart}`;
+}
+function agentShareLink(code){
+  const base = location.origin && location.origin.startsWith("http") ? location.origin : "https://landbizke.vercel.app";
+  return `${base}/?agent=${encodeURIComponent(code)}`;
+}
+
+function openMenu(){ $("menu").style.display="block"; }
+function closeMenu(){ $("menu").style.display="none"; }
+function toggleSound(){ soundOn=!soundOn; $("soundBtn").textContent=soundOn?"🔊":"🔇"; toast(soundOn?"Sauti imewashwa":"Sauti imezimwa"); }
+
+function openNotifDrawer(){
+  const box = $("notifItems");
+  const recent = prospects.slice(0,5);
+  if (!recent.length && !lands.length) {
+    box.innerHTML = `<div class="card"><b>Hakuna ujumbe mpya kwa sasa.</b><br>Chagua shamba au mnunuzi, tutakufahamisha pindi litakapopatikana.</div>`;
+  } else {
+    box.innerHTML = `<div class="card"><b>Karibu kwenye taarifa za Landbiz</b><br>Mashamba: ${lands.length} • Wanunuzi: ${prospects.length}</div>` +
+      (recent.length
+        ? recent.map(p=>`<div class="prospectRow">🙋 Mteja mpya <b>${escHtml(p.code)}</b> (${escHtml(p.county)}) — ${escHtml(p.wanted)}</div>`).join("")
+        : `<div class="card">Hakuna ujumbe wa wanunuzi kwa sasa. Chagua shamba au mnunuzi, tutakufahamisha pindi litakapopatikana.</div>`);
+  }
+  $("notifDrawer").style.display="block";
+}
+function closeNotifDrawer(){ $("notifDrawer").style.display="none"; }
 
 function tab(t){
   ["B","S","W","Mgmt","Dash","Pol"].forEach(x=>{
@@ -324,8 +401,8 @@ function tab(t){
   });
   closeMenu();
   window.scrollTo(0,0);
-  if(t==="S" && typeof initMap==="function") setTimeout(initMap,200);
-  if(t==="Mgmt" || t==="Dash"){ loadAgents(); loadProspects(); }
+  if(t==="S") setTimeout(initMap,200);
+  if(t==="Mgmt" || t==="Dash"){ updateDashboardUI(); loadAll(); }
 }
 function go(t){ closeMenu(); tab(t); }
 function openAgent(){ tab("Mgmt"); setTimeout(()=>{ const el=$("agentCard"); if(el) el.scrollIntoView({behavior:"smooth"}); },200); }
@@ -334,10 +411,7 @@ function openAgent(){ tab("Mgmt"); setTimeout(()=>{ const el=$("agentCard"); if(
 function paidStore(){ try{ return JSON.parse(localStorage.getItem("landbiz_paid_v1")||"{}"); }catch(e){ return {}; } }
 function usedReceipts(){ try{ return JSON.parse(localStorage.getItem("landbiz_used_mpesa_v1")||"{}"); }catch(e){ return {}; } }
 function isUnlocked(key){ return !!paidStore()[String(key).toUpperCase()]; }
-function extractMpesaCode(t){
-  const m=String(t||"").toUpperCase().match(/\b(?=[A-Z0-9]*[A-Z])(?=[A-Z0-9]*\d)[A-Z0-9]{10}\b/);
-  return m?m[0]:null;
-}
+function extractMpesaCode(t){ const m=String(t||"").toUpperCase().match(/\b(?=[A-Z0-9]*[A-Z])(?=[A-Z0-9]*\d)[A-Z0-9]{10}\b/); return m?m[0]:null; }
 function verifyAndUnlock(key, label){
   if(isUnlocked(key)) return true;
   const raw = prompt("Weka M-Pesa Transaction Code (mf. QK78ABC123) ili kufungua "+label+":");
@@ -350,9 +424,16 @@ function verifyAndUnlock(key, label){
   const p = paidStore(); p[String(key).toUpperCase()] = code;
   localStorage.setItem("landbiz_paid_v1", JSON.stringify(p));
   toast("✅ Imefunguliwa kwa receipt "+code);
-  renderListings();
-  renderProspects();
+  renderListings(); renderProspects(); updateDashboardUI();
   return true;
+}
+
+function track(w){
+  clicksCount++;
+  fetch(U+"/rest/v1/listings",{
+    method:"POST", headers:{...H,Prefer:"return=minimal"},
+    body:JSON.stringify({title:"CLICK "+w,county:"-",town:"-",size:0,price:0,description:AG,seller_code:AG||"-",listing_type:"click",status:"approved"})
+  }).catch(()=>{});
 }
 
 const C = "Mombasa,Kwale,Kilifi,Tana River,Lamu,Taita-Taveta,Garissa,Wajir,Mandera,Marsabit,Isiolo,Meru,Tharaka-Nithi,Embu,Kitui,Machakos,Makueni,Nyandarua,Nyeri,Kirinyaga,Murang'a,Kiambu,Turkana,West Pokot,Samburu,Trans Nzoia,Uasin Gishu,Elgeyo-Marakwet,Nandi,Baringo,Laikipia,Nakuru,Narok,Kajiado,Kericho,Bomet,Kakamega,Vihiga,Bungoma,Busia,Siaya,Kisumu,Homa Bay,Migori,Kisii,Nyamira,Nairobi".split(",");
@@ -365,6 +446,7 @@ const SZ = [[0.125,"Plot 50x100"],[0.25,"1/4 Acre"],[0.5,"1/2 Acre"],[0.75,"3/4 
 ["sz","swsz"].forEach(id=>{ const s=$(id); if(!s) return; s.add(new Option("Chagua Size","")); SZ.forEach(z=>s.add(new Option(z[1],z[0]))); });
 [300000,450000,650000,850000,1000000,1500000,2000000,3000000,5000000,8000000,12000000].forEach(p=>$("prc").add(new Option("KSh "+p.toLocaleString(),p)));
 $("prc").insertBefore(new Option("Chagua Bei",""),$("prc").firstChild); $("prc").value="";
+$("arec").value = AG;
 
 function initMap(){
   if(typeof L==="undefined" || !$("map")) return;
@@ -385,23 +467,72 @@ async function searchLoc(){
 
 function extractVideoUrl(row){
   if(row.video_url) return row.video_url;
-  const txt = String(row.description||"");
-  const m = txt.match(/https?:\/\/\S+\.(?:mp4|webm|mov)(?:\?\S*)?/i);
+  const m = String(row.description||"").match(/https?:\/\/\S+\.(?:mp4|webm|mov)(?:\?\S*)?/i);
   return m ? m[0] : "";
 }
 
-async function loadListings(){
+async function loadAll(){
+  await Promise.all([loadListingsAndMeta(), loadProspects()]);
+  updateDashboardUI();
+}
+
+async function loadListingsAndMeta(){
   try{
-    const r = await fetch(U+"/rest/v1/listings?select=*&order=created_at.desc&limit=100",{headers:H});
+    const r = await fetch(U+"/rest/v1/listings?select=*&order=created_at.desc&limit=200",{headers:H});
     const rows = await r.json();
     const arr = Array.isArray(rows) ? rows : [];
-    lands = arr.filter(x => x.listing_type !== "agent" && x.listing_type !== "click" && x.listing_type !== "manager" && x.listing_type !== "swap");
+    lands = arr.filter(x => !["agent","click","manager","swap"].includes(x.listing_type));
     swaps = arr.filter(x => x.listing_type === "swap");
+    agentsList = arr.filter(x => x.listing_type === "agent");
+    managersList = arr.filter(x => x.listing_type === "manager");
+    clicksCount = arr.filter(x => x.listing_type === "click").length;
+
+    $("mgrPick").innerHTML = `<option value="">Chagua Agent wa kuwa Manager</option>` +
+      agentsList.map((x,i)=>`<option value="${i}">${escHtml(x.seller_name)} (${escHtml(x.seller_code)}) - ${escHtml(x.county)}</option>`).join("");
+    $("mgrListBox").innerHTML = managersList.length
+      ? managersList.map(m=>`<div class="prospectRow">👑 <b>${escHtml(m.seller_name)}</b> (${escHtml(m.seller_code)}) — ${escHtml(m.county)}</div>`).join("")
+      : `<p>Hakuna manager aliyeteuliwa bado.</p>`;
+    $("dashAgents").innerHTML = (agentsList.length || managersList.length)
+      ? managersList.map(m=>`<div class="prospectRow">👑 Manager: <b>${escHtml(m.seller_name)}</b> (${escHtml(m.seller_code)})</div>`).join("") +
+        agentsList.map(a=>`<div class="prospectRow">💼 Agent: <b>${escHtml(a.seller_name)}</b> (${escHtml(a.seller_code)}) — ${escHtml(a.county)} <button type="button" class="blue" onclick="copyText('${escHtml(agentShareLink(a.seller_code))}','✅ Link ya Agent imecopyiwa')">📋 Copy Link ya Agent</button></div>`).join("")
+      : `<p>Hakuna agents bado.</p>`;
+
     renderListings();
     renderSwaps();
   }catch(e){
     $("list").innerHTML = `<div class="card">⚠️ Imeshindikana kupakia mashamba. Jaribu tena.</div>`;
   }
+}
+
+async function loadProspects(){
+  try{
+    const r = await fetch(U+"/rest/v1/land_requests?select=*&order=created_at.desc&limit=100",{headers:H});
+    const d = await r.json();
+    prospects = Array.isArray(d) ? d : [];
+    renderProspects();
+    const dot = $("bellDot");
+    if(dot){ dot.textContent = prospects.length; dot.style.display = prospects.length ? "inline-block" : "none"; }
+  }catch(e){
+    $("mgmtProspects").innerHTML = "⚠️ Imeshindikana kupakia wanunuzi.";
+    $("dashProspects").innerHTML = "⚠️ Imeshindikana kupakia wanunuzi.";
+  }
+}
+
+function updateDashboardUI(){
+  const salesCount = Object.keys(paidStore()).length;
+  $("stLands").textContent = lands.length;
+  $("stProspects").textContent = prospects.length;
+  $("stAgents").textContent = agentsList.length;
+  $("stManagers").textContent = managersList.length;
+  $("stSales").textContent = salesCount;
+  $("stClicks").textContent = clicksCount;
+
+  const pLands = Math.min(100, Math.round((lands.length/100)*100));
+  const pPros = Math.min(100, Math.round((prospects.length/100)*100));
+  const pAgents = Math.min(100, Math.round((agentsList.length/50)*100));
+  $("barLands").style.width = Math.max(10,pLands)+"%"; $("barLands").textContent = pLands+"%";
+  $("barProspects").style.width = Math.max(10,pPros)+"%"; $("barProspects").textContent = pPros+"%";
+  $("barAgents").style.width = Math.max(10,pAgents)+"%"; $("barAgents").textContent = pAgents+"%";
 }
 
 function renderListings(){
@@ -432,6 +563,7 @@ function renderListings(){
     const key = "LAND_"+(x.seller_code||x.id||i);
     const unlocked = isUnlocked(key);
     const vid = extractVideoUrl(x);
+    const slink = landShareLink(x.seller_code||x.id||i);
     return `
       <div class="card" id="land-${escHtml(x.seller_code||x.id||i)}">
         <span class="badgeLive">🔥 ${escHtml(x.status||"LIVE")}</span>
@@ -447,7 +579,10 @@ function renderListings(){
             : `<span class="phoneBlink">🔒 Namba imefungwa (Lipia M-Pesa)</span>
                <button type="button" onclick="verifyAndUnlock('${escHtml(key)}','namba ya muuzaji')">🔓 Fungua Namba kwa M-Pesa</button>`
           }
+        </div>
+        <div class="btnRow">
           <button type="button" class="gold" onclick="prospect(${i})">🙋 Nataka Shamba Hili</button>
+          <button type="button" class="blue" onclick="track('copy-land');copyText('${escHtml(slink)}','✅ Link ya shamba imecopyiwa')">📋 Copy Link ya Shamba</button>
         </div>
       </div>`;
   }).join("");
@@ -463,22 +598,10 @@ function renderSwaps(){
     </div>`).join("");
 }
 
-async function loadProspects(){
-  try{
-    const r = await fetch(U+"/rest/v1/land_requests?select=*&order=created_at.desc&limit=100",{headers:H});
-    const d = await r.json();
-    prospects = Array.isArray(d) ? d : [];
-    renderProspects();
-  }catch(e){
-    $("mgmtProspects").innerHTML = "⚠️ Imeshindikana kupakia prospects.";
-    $("dashProspects").innerHTML = "⚠️ Imeshindikana kupakia prospects.";
-  }
-}
-
 function renderProspects(){
   if(!prospects.length){
-    $("mgmtProspects").innerHTML = "Hakuna prospects bado.";
-    $("dashProspects").innerHTML = "Hakuna prospects bado.";
+    $("mgmtProspects").innerHTML = "Hakuna wanunuzi bado.";
+    $("dashProspects").innerHTML = "Hakuna wanunuzi bado.";
     return;
   }
   const html = prospects.map(p=>{
@@ -490,8 +613,8 @@ function renderProspects(){
         <span>${escHtml(p.wanted||"")}</span><br>
         ${unlocked
           ? `<span class="phonePaid">📞 ${escHtml(p.phone||"-")}</span>`
-          : `<span class="phoneBlink">🔒 Namba ya prospect imefichwa</span>
-             <button type="button" onclick="verifyAndUnlock('${escHtml(key)}','namba ya prospect')">🔓 Fungua Namba</button>`
+          : `<span class="phoneBlink">🔒 Namba ya mnunuzi imefichwa</span>
+             <button type="button" onclick="verifyAndUnlock('${escHtml(key)}','namba ya mnunuzi')">🔓 Fungua Namba</button>`
         }
       </div>`;
   }).join("");
@@ -499,17 +622,8 @@ function renderProspects(){
   $("dashProspects").innerHTML = html;
 }
 
-async function loadAgents(){
-  try{
-    const r = await fetch(U+"/rest/v1/listings?select=*&listing_type=eq.agent&order=created_at.desc",{headers:H});
-    const d = await r.json();
-    agentsList = Array.isArray(d) ? d : [];
-    $("mgrPick").innerHTML = `<option value="">Chagua Agent wa kuwa Manager</option>` +
-      agentsList.map((x,i)=>`<option value="${i}">${escHtml(x.seller_name)} (${escHtml(x.seller_code)}) - ${escHtml(x.county)}</option>`).join("");
-  }catch(e){}
-}
-
 async function reg(){
+  track("kuwa-agent");
   if(!$("an").value || !$("ap").value || !$("acounty").value) return alert("Jaza jina, namba, county");
   $("ares").innerHTML = "⏳...";
   const codes = ["AG"+$("ap").value.replace(/\D/g,"").slice(-4), "AG"+Math.floor(1000+Math.random()*9000)];
@@ -522,7 +636,13 @@ async function reg(){
         seller_name:$("an").value, seller_phone:$("ap").value, seller_code:code, listing_type:"agent", status:"approved"
       })
     });
-    if(r.ok){ loadAgents(); showCongrats("Karibu Agent!","Code yako ni "+code); $("ares").innerHTML="✅ Karibu "+escHtml($("an").value)+"<br>Code: <b>"+escHtml(code)+"</b>"; return; }
+    if(r.ok){
+      const alink = agentShareLink(code);
+      showCongrats("Karibu Agent!","Code yako ni "+code);
+      $("ares").innerHTML = `✅ Karibu ${escHtml($("an").value)}<br>Code: <b>${escHtml(code)}</b><button type="button" class="blue" onclick="copyText('${escHtml(alink)}','✅ Link yako imecopyiwa')">📋 Copy Link Yako</button>`;
+      loadAll();
+      return;
+    }
   }
   $("ares").innerHTML = "❌ Imekataa";
 }
@@ -536,32 +656,35 @@ async function appointManager(){
     body:JSON.stringify({title:"MANAGER "+code,county:a.county,town:"-",size:0,price:0,description:"{}",seller_name:a.seller_name,seller_phone:a.seller_phone,seller_code:code,listing_type:"manager",status:"approved"})
   });
   alert(r.ok ? "✅ Manager ni "+a.seller_name+" ("+code+")" : "Imekataa");
+  loadAll();
 }
 
 async function adminDash(){
   if($("adm").value.trim()!=="Admin27") return alert("Admin code si sahihi");
   dashCode = "ADMIN";
-  await Promise.all([loadListings(), loadProspects(), loadAgents()]);
-  $("dashBox").innerHTML = `
-    <div class="stat">
-      <div><b>${lands.length}</b>Mashamba</div>
-      <div><b>${prospects.length}</b>Prospects</div>
-      <div><b>${agentsList.length}</b>Agents</div>
-      <div><b>${swaps.length}</b>Swaps</div>
-    </div>`;
+  await loadAll();
+  tab("Dash");
+  toast("✅ Admin Dashboard imefunguliwa");
 }
 
 async function managerDash(){
   const ph = ($("mph").value||"").trim();
   if(!ph) return alert("Weka namba ya Manager");
-  $("mdash").innerHTML = `✅ Manager ${escHtml(ph)} — Agents: ${agentsList.length}, Prospects: ${prospects.length}`;
+  $("mdash").innerHTML = `✅ Manager ${escHtml(ph)} — Mashamba: ${lands.length}, Agents: ${agentsList.length}, Prospects: ${prospects.length}`;
 }
 
 async function agentDash(val){
   const q = String(val||"").trim().toUpperCase();
   if(!q) return alert("Weka Code AG1234 au namba");
   const found = agentsList.find(a => String(a.seller_code).toUpperCase()===q || String(a.seller_phone).includes(q));
-  alert(found ? `✅ Agent: ${found.seller_name} (${found.seller_code})` : "Agent hakupatikana");
+  if(!found) return alert("Agent hakupatikana");
+  const alink = agentShareLink(found.seller_code);
+  $("agentDashBox").innerHTML = `
+    <div class="card">
+      <b>✅ Agent: ${escHtml(found.seller_name)} (${escHtml(found.seller_code)})</b><br>
+      County: ${escHtml(found.county)}
+      <button type="button" class="blue" onclick="copyText('${escHtml(alink)}','✅ Link yako imecopyiwa')">📋 Copy Link Yako</button>
+    </div>`;
 }
 
 async function want(){
@@ -569,21 +692,22 @@ async function want(){
   const code = "W"+Math.floor(1000+Math.random()*9000);
   const r = await fetch(U+"/rest/v1/land_requests",{
     method:"POST", headers:{...H,Prefer:"return=minimal"},
-    body:JSON.stringify({wanted:$("wt").value+" • "+$("wloc").value+" • "+$("wbudget").value,phone:$("wp").value,county:$("wc").value,code})
+    body:JSON.stringify({wanted:(AG?"["+AG+"] ":"")+$("wt").value+" • "+$("wloc").value+" • "+$("wbudget").value,phone:$("wp").value,county:$("wc").value,code})
   });
-  if(r.ok){ showCongrats("Imejiandikisha!","CODE YAKO: "+code); loadProspects(); } else alert("Imeshindikana");
+  if(r.ok){ showCongrats("Imejiandikisha!","CODE YAKO: "+code); loadAll(); } else alert("Imeshindikana");
 }
 
 async function prospect(i){
+  track("nalitaka");
   const item = lands[i]; if(!item) return;
   const p = prompt("Namba yako kwa: "+item.title); if(!p) return;
   const code = "W"+Math.floor(1000+Math.random()*9000);
   const r = await fetch(U+"/rest/v1/land_requests",{
     method:"POST", headers:{...H,Prefer:"return=minimal"},
-    body:JSON.stringify({wanted:"Anataka: "+item.title,phone:p,county:item.county,code})
+    body:JSON.stringify({wanted:(AG?"["+AG+"] ":"")+"Anataka: "+item.title,phone:p,county:item.county,code})
   });
   alert(r.ok ? "✅ Code yako: "+code : "Imeshindikana");
-  loadProspects();
+  loadAll();
 }
 
 async function check(){
@@ -598,8 +722,10 @@ async function codeLogin(){
   if(!c) return alert("Weka code");
   const l = lands.find(x => String(x.seller_code).toUpperCase()===c);
   const p = prospects.find(x => String(x.code).toUpperCase()===c);
-  if(l) $("codeRes").innerHTML = `✅ Shamba: <b>${escHtml(l.title)}</b> (${escHtml(l.county)})`;
+  const a = agentsList.find(x => String(x.seller_code).toUpperCase()===c);
+  if(l) $("codeRes").innerHTML = `✅ Shamba: <b>${escHtml(l.title)}</b> (${escHtml(l.county)}) <button type="button" class="blue" onclick="copyText('${escHtml(landShareLink(l.seller_code))}','✅ Link imecopyiwa')">📋 Copy Link</button>`;
   else if(p) $("codeRes").innerHTML = `✅ Request: <b>${escHtml(p.wanted)}</b> (${escHtml(p.county)})`;
+  else if(a) $("codeRes").innerHTML = `✅ Agent: <b>${escHtml(a.seller_name)}</b> <button type="button" class="blue" onclick="copyText('${escHtml(agentShareLink(a.seller_code))}','✅ Link imecopyiwa')">📋 Copy Link</button>`;
   else $("codeRes").innerHTML = `⚠️ Code ${escHtml(c)} haikupatikana.`;
 }
 
@@ -632,7 +758,7 @@ async function postSell(){
       listing_type:"sale", status:"approved"
     })
   });
-  if(r.ok){ showCongrats("Imewekwa!","Code yako ni "+code); loadListings(); tab("B"); }
+  if(r.ok){ showCongrats("Imewekwa!","Code yako ni "+code); loadAll(); tab("B"); }
   else alert("Imeshindikana kupost");
 }
 
@@ -649,13 +775,11 @@ async function postSwap(){
       seller_phone:$("swph").value, seller_code:code, listing_type:"swap", status:"approved"
     })
   });
-  if(r.ok){ showCongrats("Swap Imewekwa!","Code: "+code); loadListings(); }
+  if(r.ok){ showCongrats("Swap Imewekwa!","Code: "+code); loadAll(); }
   else alert("Imeshindikana");
 }
 
-loadListings();
-loadProspects();
-loadAgents();
+loadAll();
 </script>
 </body>
 </html>

@@ -510,4 +510,151 @@ d.innerHTML="🆓 <b>Kuandikisha shamba la kuswap ni BURE.</b><br>"+
 s.insertBefore(d,s.children[1]);
 })();
 </script>
+<script>
+// Buyers under "Pata Mteja Hapa" (#sS), auto-matching notification, direct view & auto-chat
+(function(){
+  // 1) Container for notification link under "Pata Shamba Hapa" (#sB) and buyers list under "Pata Mteja Hapa" (#sS)
+  var sB = document.getElementById("sB");
+  var sS = document.getElementById("sS");
+  var matchBox = document.createElement("div");
+  matchBox.id = "matchNotice";
+  matchBox.style.cssText = "display:none;background:#fef3c7;border:2px solid #f59e0b;padding:12px;border-radius:14px;margin:10px 0";
+  if (sB) sB.insertBefore(matchBox, sB.firstChild);
+
+  var buyerBox = document.createElement("div");
+  buyerBox.id = "buyersListBox";
+  buyerBox.innerHTML = "<h2>🙋 Wanunuzi Wanaotafuta Mashamba</h2><div id='buyersList'>Inapakia...</div>";
+  if (sS) sS.insertBefore(buyerBox, sS.children[2] || null);
+
+  // Helper: extract clean size label (e.g., "1 Acre") from listing
+  function sizeLabel(x){
+    var m = (x.description || "").split("•")[0].trim();
+    if (m) return m;
+    var f = (typeof SZ !== "undefined" ? SZ : []).find(function(z){ return Math.abs(z[0] - x.size) < 0.01; });
+    return f ? f[1] : (x.size + " Acre");
+  }
+
+  // Helper: parse budget number from buyer's wanted string ("Chini ya 2M" -> 2000000)
+  function parseBudget(txt){
+    var t = (txt || "").toUpperCase();
+    var m = t.match(/CHINI YA\s*([0-9.]+)\s*([KM])?/);
+    if (!m) return Infinity;
+    var v = parseFloat(m[1]);
+    if (m[2] === "M") v *= 1000000;
+    else if (m[2] === "K") v *= 1000;
+    return v;
+  }
+
+  // 2) Load buyers (land_requests) and show under "Pata Mteja Hapa" (#sS)
+  async function loadBuyersAndMatches(){
+    try {
+      var res = await fetch(U + "/rest/v1/land_requests?select=*&order=created_at.desc", { headers: H });
+      var rqs = await res.json();
+      if (!Array.isArray(rqs)) rqs = [];
+
+      var bl = document.getElementById("buyersList");
+      if (bl) {
+        bl.innerHTML = rqs.length
+          ? rqs.map(function(r){
+              return "<div class='card'>" +
+                "<b>📍 " + (r.county || "-") + "</b>" +
+                (r.code ? " <span class='fee'>" + r.code + "</span>" : "") +
+                "<br>" + (r.wanted || "-") +
+                "<br>📞 " + (r.phone || "-") +
+                "</div>";
+            }).join("")
+          : "<div class='card'>Hakuna mteja bado</div>";
+      }
+
+      // 3) Automatic matching against lands for sale (area, budget, size)
+      var sellLands = (Array.isArray(lands) ? lands : []).map(function(x, i){ return { x: x, i: i }; })
+        .filter(function(o){ return o.x.listing_type === "sell"; });
+
+      var savedCode = (localStorage.getItem("lastWantCode") || "").toUpperCase();
+      var myRqs = savedCode
+        ? rqs.filter(function(r){ return (r.code || "").toUpperCase() === savedCode; })
+        : rqs;
+
+      var matches = [];
+      myRqs.forEach(function(r){
+        var w = (r.wanted || "").toLowerCase();
+        var maxB = parseBudget(r.wanted);
+        sellLands.forEach(function(o){
+          var x = o.x;
+          var areaOk = !r.county || (x.county || "").toLowerCase() === r.county.toLowerCase();
+          var budgetOk = (Number(x.price) || 0) <= maxB;
+          var szLbl = sizeLabel(x).toLowerCase();
+          var sizeOk = !w || w.indexOf(szLbl) !== -1 || w.indexOf("anataka") !== -1;
+          if (areaOk && budgetOk && sizeOk && !matches.some(function(m){ return m.i === o.i; })) {
+            matches.push(o);
+          }
+        });
+      });
+
+      if (matches.length) {
+        matchBox.style.display = "block";
+        matchBox.innerHTML = matches.map(function(o){
+          var x = o.x;
+          var text = sizeLabel(x) + " - " + Number(x.price || 0).toLocaleString() + " - " + (x.town || x.county || "");
+          return "<a href='#' data-idx='" + o.i + "' style='display:block;color:#14532d;font-weight:700;text-decoration:underline;padding:6px 0'>" + text + "</a>";
+        }).join("");
+
+        matchBox.querySelectorAll("a[data-idx]").forEach(function(a){
+          a.onclick = function(e){
+            e.preventDefault();
+            var idx = parseInt(a.getAttribute("data-idx"), 10);
+            openMatchedLand(idx);
+          };
+        });
+      } else {
+        matchBox.style.display = "none";
+      }
+    } catch (err) {}
+  }
+
+  // 4) Open directly to that land's photo/details, auto-send message to seller, and open chat
+  async function openMatchedLand(i){
+    var x = lands[i];
+    if (!x) return;
+    tab("B");
+    setTimeout(async function(){
+      var cb = document.getElementById("cb" + i);
+      if (cb) {
+        var cardEl = cb.closest(".card");
+        if (cardEl) {
+          cardEl.style.border = "3px solid #f59e0b";
+          cardEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        cb.style.display = "block";
+      }
+      // Auto-send message once per land click
+      try {
+        await fetch(U + "/rest/v1/messages", {
+          method: "POST",
+          headers: { ...H, Prefer: "return=minimal" },
+          body: JSON.stringify({
+            listing_id: x.id,
+            buyer_code: bc,
+            sender: "buyer",
+            message: "Nataka hili shamba, tunaweza connect tuongee?"
+          })
+        });
+      } catch (e) {}
+      if (typeof msgs === "function") msgs(i);
+    }, 200);
+  }
+
+  // Save buyer's latest want code if they register using want()
+  if (typeof want === "function") {
+    var origWant = want;
+    want = async function(){
+      await origWant();
+      setTimeout(loadBuyersAndMatches, 800);
+    };
+  }
+
+  loadBuyersAndMatches();
+  setInterval(loadBuyersAndMatches, 15000);
+})();
+</script>
 </body></html>

@@ -7,23 +7,25 @@
   <style>
     *{box-sizing:border-box}
     body{font-family:system-ui,Arial,sans-serif;margin:0;background:#f4f6f2;color:#17251b}
+    button,a,[onclick]{touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer}
     header{background:#14532d;color:#fff;padding:22px;text-align:center;position:relative;border-radius:0 0 22px 22px}
     header h1{margin:0;font-size:30px}
-    #burger{position:absolute;left:12px;top:12px;width:44px;height:44px;background:#ffffff33;color:#fff;font-size:22px;border:0;border-radius:12px;cursor:pointer}
-    #bellBtn{position:absolute;right:12px;top:12px;width:44px;height:44px;background:#ffffff33;color:#fff;font-size:20px;border:0;border-radius:12px;cursor:pointer}
-    #menu{display:none;position:fixed;inset:0;background:#0008;z-index:999}
-    #menu .box{background:#fff;width:80%;max-width:300px;height:100%;padding:18px;border-radius:0 20px 20px 0}
-    #menu button{width:100%;margin:6px 0;padding:12px;text-align:left;background:#f0fdf4;color:#14532d;border:0;border-radius:12px;font-weight:700;cursor:pointer}
+    #burger{position:absolute;left:12px;top:12px;width:44px;height:44px;background:#ffffff33;color:#fff;font-size:22px;border:0;border-radius:12px}
+    #bellBtn{position:absolute;right:12px;top:12px;width:44px;height:44px;background:#ffffff33;color:#fff;font-size:20px;border:0;border-radius:12px}
+    #menu{display:none;position:fixed;inset:0;z-index:999}
+    #menu .backdrop{position:absolute;inset:0;background:#0008}
+    #menu .box{position:relative;z-index:2;background:#fff;width:80%;max-width:300px;height:100%;padding:18px;border-radius:0 20px 20px 0}
+    #menu button{width:100%;margin:6px 0;padding:12px;text-align:left;background:#f0fdf4;color:#14532d;border:0;border-radius:12px;font-weight:700}
     #menu .x{background:#fef2f2;color:#dc2626;text-align:center}
     .w{max-width:700px;margin:auto;padding:14px}
     .tabs{display:flex;gap:6px;background:#fff;padding:6px;border-radius:16px;margin:12px 0}
-    .tabs button{flex:1;padding:12px;border:0;border-radius:12px;background:transparent;font-weight:700;cursor:pointer}
+    .tabs button{flex:1;padding:12px;border:0;border-radius:12px;background:transparent;font-weight:700}
     .tabs .on{background:#14532d;color:#fff}
     .card{background:#fff;padding:16px;margin:12px 0;border-radius:18px;box-shadow:0 2px 10px #0001}
     .card img,.card video{width:100%;max-height:300px;object-fit:cover;border-radius:12px;margin:8px 0;background:#0f172a}
     input,select,button{width:100%;padding:12px;margin:5px 0;border:1px solid #d5dfd5;border-radius:12px;font-size:15px}
-    button{background:#16a34a;color:#fff;border:0;font-weight:700;cursor:pointer}
-    .dark{background:#17251b}.purple{background:#7c3aed}.blue{background:#2563eb}.gold{background:#d97706}
+    button{background:#16a34a;color:#fff;border:0;font-weight:700}
+    .dark{background:#17251b}.purple{background:#7c3aed}.blue{background:#2563eb}
     section{display:none}
     .stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
     .stat div{background:#fff;padding:12px;border-radius:14px;text-align:center}
@@ -43,10 +45,10 @@
   <p>Nunua • Uza • Swap Mashamba Kenya</p>
 </header>
 
-<div id="menu" onclick="if(event.target===this)closeMenu()">
+<div id="menu">
+  <div class="backdrop" onclick="closeMenu()"></div>
   <div class="box">
     <h3>Menu</h3>
-    <button type="button" onclick="go('B')">🛒 Mashamba</button>
     <button type="button" onclick="go('Mgmt')">👥 Management</button>
     <button type="button" onclick="go('Dash')">📊 Dashboard</button>
     <button type="button" onclick="go('Pol')">📜 Policy</button>
@@ -56,10 +58,10 @@
 
 <div class="w">
   <div class="tabs">
-    <button id="tB" class="on" type="button" onclick="tab('B')">🛒 Mashamba</button>
-    <button id="tMgmt" type="button" onclick="tab('Mgmt')">👥 Management</button>
-    <button id="tDash" type="button" onclick="tab('Dash')">📊 Dashboard</button>
-    <button id="tPol" type="button" onclick="tab('Pol')">📜 Policy</button>
+    <button id="tB" class="on" type="button" onclick="showTab('B')">🛒 Mashamba</button>
+    <button id="tMgmt" type="button" onclick="showTab('Mgmt')">👥 Management</button>
+    <button id="tDash" type="button" onclick="showTab('Dash')">📊 Dashboard</button>
+    <button id="tPol" type="button" onclick="showTab('Pol')">📜 Policy</button>
   </div>
 
   <section id="sB" style="display:block">
@@ -113,7 +115,7 @@
   </section>
 </div>
 
-<div id="notifBox" onclick="if(event.target===this)closeNotif()">
+<div id="notifBox">
   <div class="panel">
     <h3>🔔 Notifications</h3>
     <div id="notifList"></div>
@@ -130,13 +132,15 @@ function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,m=>({"&":"&amp;",
 function openMenu(){$("menu").style.display="block"}
 function closeMenu(){$("menu").style.display="none"}
 function closeNotif(){$("notifBox").style.display="none"}
-function go(t){closeMenu();tab(t)}
-function tab(t){
+function showTab(t){
   ["B","Mgmt","Dash","Pol"].forEach(x=>{
     if($("s"+x)) $("s"+x).style.display=(x===t?"block":"none");
     if($("t"+x)) $("t"+x).className=(x===t?"on":"");
   });
+  closeMenu();
+  window.scrollTo(0,0);
 }
+function go(t){closeMenu();showTab(t)}
 function openNotif(){
   $("notifList").innerHTML = prospects.length
     ? prospects.slice(0,5).map(p=>`<div class="row">🙋 ${esc(p.code||"-")} • ${esc(p.county||"")} — ${esc(p.wanted||"")}</div>`).join("")
@@ -146,8 +150,8 @@ function openNotif(){
 function paidMap(){try{return JSON.parse(localStorage.getItem("lb_paid")||"{}")}catch(e){return{}}}
 function usedMpesa(){try{return JSON.parse(localStorage.getItem("lb_mpesa")||"{}")}catch(e){return{}}}
 function unlock(key){
-  const raw = prompt("Weka M-Pesa code (mf. QK78ABC123):");
-  const code = String(raw||"").toUpperCase().match(/\b(?=[A-Z0-9]*[A-Z])(?=[A-Z0-9]*\d)[A-Z0-9]{10}\b/);
+  const raw=prompt("Weka M-Pesa code (mf. QK78ABC123):");
+  const code=String(raw||"").toUpperCase().match(/\b(?=[A-Z0-9]*[A-Z])(?=[A-Z0-9]*\d)[A-Z0-9]{10}\b/);
   if(!code) return alert("Code ya M-Pesa si sahihi.");
   const u=usedMpesa(); if(u[code[0]]) return alert("Code tayari imetumika.");
   u[code[0]]=key; localStorage.setItem("lb_mpesa",JSON.stringify(u));
@@ -155,11 +159,11 @@ function unlock(key){
   renderLands(); renderProspects();
 }
 function copyLink(code){
-  const link = `${location.origin}/api/share?code=${encodeURIComponent(code)}`;
+  const link=`${location.origin}/api/share?code=${encodeURIComponent(code)}`;
   navigator.clipboard?.writeText(link);
   alert("Link imecopyiwa:\n"+link);
 }
-function canSeePhone(key){ return isAdmin || isMgr || !!paidMap()[key]; }
+function canSeePhone(key){return isAdmin||isMgr||!!paidMap()[key]}
 function getVideo(x){
   if(x.video_url) return x.video_url;
   const m=String(x.description||"").match(/https?:\/\/\S+\.(?:mp4|webm|mov)/i);
@@ -209,7 +213,7 @@ async function loadData(){
 }
 function loginAdmin(){
   if($("adm").value.trim()!=="Admin27") return alert("Admin code si sahihi");
-  isAdmin=true; renderLands(); renderProspects(); tab("Dash");
+  isAdmin=true; renderLands(); renderProspects(); showTab("Dash");
 }
 function loginMgr(){
   const ph=$("mph").value.replace(/\D/g,"");

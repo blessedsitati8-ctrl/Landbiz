@@ -484,3 +484,39 @@ c.appendChild(d);
 },800);
 })();
  </script>
+<script>
+// 🔗 Agent acopy link ya shamba, prospect aje kwake
+(function(){
+var myCode=localStorage.getItem("myCode")||ref||"";
+setInterval(function(){
+document.querySelectorAll("#sBuy .card").forEach(function(c){
+if(c.dataset.link||!c.textContent.includes("KSh"))return;
+c.dataset.link=1;
+var title=c.querySelector("h3,b")?c.querySelector("h3,b").textContent.trim():"";
+if(!title)return;
+var b=document.createElement("button");
+b.className="gold";b.textContent="🔗 Copy Link ya Shamba Hili";
+b.onclick=async function(){
+var code=myCode||prompt("Weka code yako ya Agent, mfano AG1234");
+if(!code)return;
+code=code.trim().toUpperCase();
+localStorage.setItem("myCode",code);myCode=code;
+var link=location.origin+"/?a="+code+"&shamba="+encodeURIComponent(title);
+try{await navigator.clipboard.writeText(link);alert("✅ Link imecopyiwa:\n"+link)}
+catch(e){prompt("Copy link hii:",link)}
+};
+c.appendChild(b);
+});
+},800);
+// Mtu akifungua link ya shamba, lionyeshe kwanza
+var shamba=new URLSearchParams(location.search).get("shamba");
+if(shamba)setTimeout(function(){
+document.querySelectorAll("#sBuy .card").forEach(function(c){
+if(c.textContent.includes(shamba)){
+c.style.border="3px solid #f59e0b";
+c.scrollIntoView({behavior:"smooth"});
+}
+});
+},1500);
+})();
+</script>

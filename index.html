@@ -171,10 +171,13 @@ async function send(i){let v=$("i"+i).value.trim();if(!v)return;if(blocked(v))re
 await fetch(U+"/rest/v1/messages",{method:"POST",headers:{...H,Prefer:"return=minimal"},body:JSON.stringify({listing_id:lands[i].id,buyer_code:bc,sender:"buyer",message:v})});$("i"+i).value="";msgs(i)}
 async function unlock(i){if(!$("a"+i).checked)return alert("Tiki Nakubali");
 if(await verify($("f"+i).files[0],lands[i].title,feeOf(lands[i].size,lands[i].description)))alert("✅ Namba: "+lands[i].seller_phone)}
-function card(o){let x=o.x,i=o.i,f=feeOf(x.size,x.description);
-return `<div class="card">${x.image_url?`<img src="${x.image_url}" alt="${x.title}">`:""}<h3>${x.title}</h3><p>📍 ${x.town||""}, ${x.county}</p><p class="pr">${x.listing_type=="swap"?"🔄 "+(x.swap_wanted||""):"KSh "+Number(x.price).toLocaleString()}</p><p>${x.description||""}</p><span class="fee">🔓 Connection KSh ${f.toLocaleString()}</span>
-<button onclick="prospect(${i})">🙋 Nalitaka</button><button onclick="document.getElementById('cb${i}').style.display='block';msgs(${i})">💬 Chat Bure</button><div class="hid" id="cb${i}"><div id="m${i}"></div><input id="i${i}" placeholder="Ujumbe"><button onclick="send(${i})">Tuma</button><button onclick="msgs(${i})">🔄 Refresh</button></div>
-<button onclick="track('unlock');document.getElementById('u${i}').style.display='block'">🔓 Fungua Namba KSh ${f.toLocaleString()}</button>
+function card(o){let x=o.x,i=o.i,f=feeOf(x.size,x.description),lcode=(x.seller_code||("L"+(x.id||i))).toUpperCase();
+return `<div class="card" id="land-${lcode}" style="cursor:pointer" onclick="if(event.target.tagName!='BUTTON'&&event.target.tagName!='INPUT'&&event.target.tagName!='LABEL')openLandDetails(${i})">${x.image_url?`<img src="${x.image_url}" alt="${x.title}">`:""}<h3>${x.title}</h3><p>📍 ${x.town||""}, ${x.county} • <span class="fee">${lcode}</span></p><p class="pr">${x.listing_type=="swap"?"🔄 "+(x.swap_wanted||""):"KSh "+Number(x.price).toLocaleString()}</p><p>${x.description||""}</p><span class="fee">🔓 Connection KSh ${f.toLocaleString()}</span>
+<div class="hid" id="det${i}">${x.image_url?`<img src="${x.image_url}" alt="${x.title}" style="max-height:420px;margin:8px 0">`:""}<p><b>Code:</b> ${lcode}<br><b>Area:</b> ${x.town||""}, ${x.county}<br><b>Details:</b> ${x.description||""}<br><b>Price:</b> ${x.listing_type=="swap"?"🔄 "+(x.swap_wanted||""):"KSh "+Number(x.price).toLocaleString()}</p></div>
+<button class="gold" onclick="event.stopPropagation();copyLandLink('${lcode}')">🔗 Copy Link</button>
+<button onclick="event.stopPropagation();track('unlock');document.getElementById('u${i}').style.display='block'">🔗 Connect (KSh ${f.toLocaleString()})</button>
+<button onclick="event.stopPropagation();document.getElementById('cb${i}').style.display='block';msgs(${i})">💬 Chat Bure</button>
+<div class="hid" id="cb${i}"><div id="m${i}"></div><input id="i${i}" placeholder="Ujumbe"><button onclick="send(${i})">Tuma</button><button onclick="msgs(${i})">🔄 Refresh</button></div>
 <div class="hid" id="u${i}"><div class="tm">⚖️ Connection tu. <label><input class="ag" type="checkbox" id="a${i}"><b>Nakubali</b></label></div>
 <p>Lipa <b>KSh ${f.toLocaleString()}</b> M-Pesa <b>0708267308</b></p><input id="f${i}" type="file" accept="image/*"><button onclick="unlock(${i})">Thibitisha</button></div></div>`}
 const demo=C.map((c,i)=>{let z=SZ[i%8],l=["Town","Karibu na Town","Mashambani"][i%3];
@@ -555,12 +558,19 @@ s.insertBefore(d,s.children[1]);
       var bl = document.getElementById("buyersList");
       if (bl) {
         bl.innerHTML = rqs.length
-          ? rqs.map(function(r){
-              return "<div class='card'>" +
-                "<b>📍 " + (r.county || "-") + "</b>" +
-                (r.code ? " <span class='fee'>" + r.code + "</span>" : "") +
-                "<br>" + (r.wanted || "-") +
-                "<br>📞 " + (r.phone || "-") +
+          ? rqs.map(function(r, ri){
+              var wText = (r.wanted || "-").replace(/^\[[A-Z0-9]+\]\s*/i, "");
+              var bCode = (r.code || ("W" + ri)).toUpperCase();
+              return "<div class='card' id='land-" + bCode + "'>" +
+                "<b>📍 " + (r.county || "-") + "</b> • <span class='fee'>" + bCode + "</span>" +
+                "<br>" + wText +
+                "<br><button class='gold' onclick=\"copyLandLink('" + bCode + "')\">🔗 Copy Link</button>" +
+                "<button onclick=\"document.getElementById('cbReq" + ri + "').style.display='block'\">🔗 Connect</button>" +
+                "<div class='hid' id='cbReq" + ri + "'>" +
+                "<p>Lipa connection fee M-Pesa <b>0708267308</b> ili kupata namba ya mteja.</p>" +
+                "<input id='fReq" + ri + "' type='file' accept='image/*'>" +
+                "<button onclick=\"alert('Asante! Tutathibitisha malipo yako na kukuunganisha na mteja.')\">Thibitisha Malipo</button>" +
+                "</div>" +
                 "</div>";
             }).join("")
           : "<div class='card'>Hakuna mteja bado</div>";
@@ -656,5 +666,43 @@ s.insertBefore(d,s.children[1]);
   loadBuyersAndMatches();
   setInterval(loadBuyersAndMatches, 15000);
 })();
+</script>
+<script>
+// Direct land card details, Copy Link, and #land-CODE deep linking
+function openLandDetails(i){
+  var d=document.getElementById("det"+i);
+  if(d)d.style.display=(d.style.display=="block"?"none":"block");
+}
+async function copyLandLink(code){
+  var link="https://landbizke.vercel.app/#land-"+encodeURIComponent(code);
+  try{await navigator.clipboard.writeText(link);alert("✅ Link imecopyiwa:\n"+link)}
+  catch(e){prompt("Copy link hii:",link)}
+}
+function checkLandHash(){
+  var h=(location.hash||"").trim();
+  if(!h.startsWith("#land-"))return;
+  var targetId=h.slice(1);
+  tab("B");
+  var tries=0;
+  var timer=setInterval(function(){
+    tries++;
+    var el=document.getElementById(targetId);
+    if(!el){
+      tab("S");
+      el=document.getElementById(targetId);
+    }
+    if(el){
+      clearInterval(timer);
+      el.style.border="3px solid #f59e0b";
+      el.scrollIntoView({behavior:"smooth",block:"center"});
+      var det=el.querySelector("[id^='det']");
+      if(det)det.style.display="block";
+    }else if(tries>20){
+      clearInterval(timer);
+    }
+  },400);
+}
+window.addEventListener("load",checkLandHash);
+window.addEventListener("hashchange",checkLandHash);
 </script>
 </body></html>

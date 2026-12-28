@@ -532,3 +532,17 @@ var s=document.getElementById("sSell");
 s.insertBefore(d,s.children[1]);
 })();
 </script>
+<script>
+// 🔄 Swap: kuandikisha bure, kuconnect ndiyo pesa
+(function(){
+var d=document.createElement("div");
+d.style.cssText="background:#dcfce7;border:2px solid #16a34a;padding:14px;border-radius:14px;margin:10px 0;font-weight:600";
+d.innerHTML="🆓 <b>Kuandikisha shamba la kuswap ni BURE.</b><br>"+
+"Mtu wa kuswap naye akipatikana, kuconnect ndiyo unalipa, "+
+"<b>kama vile mnunuzi analipa connection.</b>";
+document.querySelectorAll("section,div").forEach(function(s){
+if(s.id&&s.id.toLowerCase().includes("swap")&&!s.dataset.swapNote){
+s.dataset.swapNote=1;s.insertBefore(d,s.children[1]);
+}});
+})();
+</script>

@@ -82,7 +82,7 @@ section{display:none}.want{background:#fff7ed;border:1px solid #fed7aa;padding:1
 <select id="sz"></select><select id="prc"></select>
 <select id="deed"><option>Title Deed Ready</option><option>Title Deed Processing</option><option>No Title Deed Yet</option></select>
 <input id="ph" placeholder="Namba yako">Picha:<input id="photo" type="file" accept="image/*">
-Screenshot malipo 0708267308:<input id="pay" type="file" accept="image/*">
+
 <div class="tm">⚖️ Connection tu, fanya land search. <label><input class="ag" type="checkbox" id="agS"><b>Nakubali</b></label></div>
 <button id="postB" onclick="postSell()">Post Shamba</button></section><section id="sW"><button class="back" onclick="tab('B')">⬅ Rudi Nyuma</button><h2>🔄 Swap</h2><div id="slist"></div>
 <select id="swco"></select><input id="swtw" placeholder="Town">
@@ -90,7 +90,7 @@ Screenshot malipo 0708267308:<input id="pay" type="file" accept="image/*">
 <select id="swsz"></select>
 <select id="sww"><option value="">Nataka Kubadilisha Na...</option><option>Plot 50x100</option><option>1/4 Acre</option><option>1/2 Acre</option><option>1 Acre</option><option>2-5 Acres</option><option>Gari</option><option>Nyumba</option></select>
 <input id="swph" placeholder="Namba yako">Picha:<input id="swphoto" type="file" accept="image/*">
-Screenshot malipo:<input id="swpay" type="file" accept="image/*">
+
 <div class="tm">⚖️ Connection tu. <label><input class="ag" type="checkbox" id="agW"><b>Nakubali</b></label></div>
 <button id="swB" onclick="postSwap()">Post Swap</button></section>
 </div>
@@ -140,7 +140,7 @@ alert(r.ok?"✅ Manager ni "+a.seller_name+" ("+code+")":"Imekataa")}
 async function want(){if(!$("wc").value||!$("wt").value||!$("wp").value)return alert("Chagua county, size, namba");
 let code="W"+Math.floor(1000+Math.random()*9000);
 let r=await fetch(U+"/rest/v1/land_requests",{method:"POST",headers:{...H,Prefer:"return=minimal"},body:JSON.stringify({wanted:(AG?"["+AG+"] ":"")+$("wt").value+" • "+$("wloc").value+" • "+$("wbudget").value,phone:$("wp").value,county:$("wc").value,code})});
-alert(r.ok?"✅ CODE YAKO: "+code:"Imeshindikana")}
+if(r.ok)localStorage.setItem("lastWantCode",code);alert(r.ok?"✅ CODE YAKO: "+code:"Imeshindikana")}
 async function prospect(i){track("nalitaka");let p=prompt("Namba yako: "+lands[i].title);if(!p)return;
 let code="W"+Math.floor(1000+Math.random()*9000);
 let r=await fetch(U+"/rest/v1/land_requests",{method:"POST",headers:{...H,Prefer:"return=minimal"},body:JSON.stringify({wanted:(AG?"["+AG+"] ":"")+"Anataka: "+lands[i].title,phone:p,county:lands[i].county,code})});
@@ -153,11 +153,19 @@ $("cr").innerHTML=m.length?"🎉 Shamba limepatikana! "+m.length+" ya "+d[0].cou
 :"⏳ Bado halijapatikana. "+d[0].county+": "+d[0].wanted}
 async function codeLogin(){let c=$("myCode").value.trim().toUpperCase();if(!c)return alert("Weka code");
 $("codeRes").innerHTML="⏳...";track("code-login");
-if(c[0]=="W"){$("cc").value=c;await check();$("codeRes").innerHTML=$("cr").innerHTML}
+if(c[0]=="W"){localStorage.setItem("lastWantCode",c);$("cc").value=c;await check();$("codeRes").innerHTML=$("cr").innerHTML}
 else if(c.startsWith("LB")){tab("S");$("sc").value=c;seller()}
 else if(c.startsWith("AG")||c.startsWith("MG"))agentDash(c);
 else $("codeRes").innerHTML="❌ Tumia W, LB au AG"}
-const blocked=t=>t.replace(/\D/g,"").length>=7||/whatsapp|facebook|instagram|tiktok|@|wa.me/i.test(t);
+function blocked(t){
+  var s=(t||"").toLowerCase();
+  var digits=s.replace(/\D/g,"");
+  if(digits.length>=7||/\+?254\s*\d|\b0[17]\d{1,2}[\s.-]*\d/.test(s))return true;
+  if(/(whatsapp|whats\s*app|watsap|watsup|wa\.me|facebook|f\.?b\.?\b|instagram|insta\b|ig\b|tiktok|tik\s*tok|telegram|t\.me|snapchat|twitter|x\.com|@|inbox|dm\s+me|call\s+me|text\s+me|nipigie|nitext)/i.test(s))return true;
+  var wHits=(s.match(/\b(zero|oh|one|two|three|four|five|six|seven|eight|nine|sifuri|moja|mbili|tatu|nne|tano|sita|saba|nane|tisa)\b/g)||[]).length;
+  if(wHits>=4)return true;
+  return false;
+}
 async function up(f,fo){let n=fo+"/"+Date.now()+"-"+f.name.replace(/\s/g,"_");let r=await fetch(U+"/storage/v1/object/listing-images/"+n,{method:"POST",headers:{apikey:K,"Content-Type":f.type},body:f});if(!r.ok)throw 0;return U+"/storage/v1/object/public/listing-images/"+n}
 async function verify(f,label,amt){if(!f)return alert("Weka screenshot KSh "+amt),null;
 let t=(await Tesseract.recognize(f,"eng")).data.text.toUpperCase();
@@ -167,16 +175,25 @@ let r=await fetch(U+"/rest/v1/payments",{method:"POST",headers:{...H,Prefer:"ret
 return r.ok?code:(alert("Screenshot imeshatumika"),null)}
 async function msgs(i){let d=await(await fetch(U+"/rest/v1/messages?listing_id=eq."+lands[i].id+"&buyer_code=eq."+bc,{headers:H})).json();
 $("m"+i).innerHTML=Array.isArray(d)&&d.length?d.map(m=>"<p><b>"+(m.sender=="buyer"?"Wewe":"Muuzaji")+":</b> "+m.message+"</p>").join(""):"Anza ku-negotiate"}
-async function send(i){let v=$("i"+i).value.trim();if(!v)return;if(blocked(v))return alert("⚠️ Usishare contact");
+async function send(i){let v=$("i"+i).value.trim();if(!v)return;
+var paid=window._paidChat&&window._paidChat[i];
+if(!paid&&blocked(v))return alert("Hauruhusiwi kutuma namba au social media kabla ya kulipa connection.");
 await fetch(U+"/rest/v1/messages",{method:"POST",headers:{...H,Prefer:"return=minimal"},body:JSON.stringify({listing_id:lands[i].id,buyer_code:bc,sender:"buyer",message:v})});$("i"+i).value="";msgs(i)}
 async function unlock(i){if(!$("a"+i).checked)return alert("Tiki Nakubali");
 var amt=feeOf(lands[i].size,lands[i].description);
 var msgEl=$("mp"+i),fEl=$("f"+i);
+var ok=null;
 if(msgEl&&msgEl.value.trim()){
-  if(await verifyMsg(msgEl.value.trim(),lands[i].title,amt))return alert("✅ Namba: "+lands[i].seller_phone);
-  return;
+  ok=await verifyMsg(msgEl.value.trim(),lands[i].title,amt);
+}else{
+  ok=await verify(fEl.files[0],lands[i].title,amt);
 }
-if(await verify(fEl.files[0],lands[i].title,amt))alert("✅ Namba: "+lands[i].seller_phone)}
+if(ok){
+  window._paidChat=window._paidChat||{};
+  window._paidChat[i]=true;
+  alert("✅ Namba: "+lands[i].seller_phone);
+  var cb=$("cb"+i);if(cb){cb.style.display="block";msgs(i);}
+}}
 function card(o){let x=o.x,i=o.i,f=feeOf(x.size,x.description),lcode=(x.seller_code||("L"+(x.id||i))).toUpperCase();
 return `<div class="card" id="land-${lcode}" style="cursor:pointer" onclick="if(event.target.tagName!='BUTTON'&&event.target.tagName!='INPUT'&&event.target.tagName!='LABEL')openLandDetails(${i})">${x.image_url?`<img src="${x.image_url}" alt="${x.title}">`:""}<h3>${x.title}</h3><p>📍 ${x.town||""}, ${x.county} • <span class="fee">${lcode}</span></p><p class="pr">${x.listing_type=="swap"?"🔄 "+(x.swap_wanted||""):"KSh "+Number(x.price).toLocaleString()}</p><p>${x.description||""}</p><span class="fee">🔓 Connection KSh ${f.toLocaleString()}</span>
 <div class="hid" id="det${i}">${x.image_url?`<img src="${x.image_url}" alt="${x.title}" style="max-height:420px;margin:8px 0">`:""}<p><b>Code:</b> ${lcode}<br><b>Area:</b> ${x.town||""}, ${x.county}<br><b>Details:</b> ${x.description||""}<br><b>Price:</b> ${x.listing_type=="swap"?"🔄 "+(x.swap_wanted||""):"KSh "+Number(x.price).toLocaleString()}</p></div>
@@ -204,18 +221,17 @@ for(let x of mine){let d=await(await fetch(U+"/rest/v1/messages?listing_id=eq."+
 h+="<div class='card'><h3>"+x.title+"</h3>"+(Array.isArray(d)?d.map(m=>"<p><b>"+m.sender+" "+m.buyer_code+":</b> "+m.message+"</p>").join(""):"")+"</div>"}
 $("sch").innerHTML=h}
 async function post(d,pay,btn){btn.disabled=true;try{
-if(!await verify(pay,d.title,feeOf(d.size,d.description)))throw 1;
 d.seller_code="LB"+Math.floor(1000+Math.random()*9000);d.status="approved";
 let r=await fetch(U+"/rest/v1/listings",{method:"POST",headers:{...H,Prefer:"return=minimal"},body:JSON.stringify(d)});
-if(!r.ok)throw 0;alert("✅ CODE: "+d.seller_code);location.reload()}catch(e){if(e!=1)alert("Imeshindikana")}btn.disabled=false}
+if(!r.ok)throw 0;alert("✅ CODE: "+d.seller_code);location.reload()}catch(e){alert("Imeshindikana")}btn.disabled=false}
 async function postSell(){if(!$("agS").checked)return alert("Tiki Nakubali");
 if(!$("co").value||!$("loc").value||!$("sz").value||!$("prc").value||!$("ph").value)return alert("Jaza yote");
 let t=$("sz").options[$("sz").selectedIndex].text;
-post({title:t+" "+$("tw").value,town:$("tw").value,county:$("co").value,price:+$("prc").value,size:+$("sz").value,size_unit:"acre",description:t+" • "+$("loc").value+" • "+$("deed").value,seller_phone:$("ph").value,image_url:$("photo").files[0]?await up($("photo").files[0],"lands"):null,listing_type:"sell"},$("pay").files[0],$("postB"))}
+post({title:t+" "+$("tw").value,town:$("tw").value,county:$("co").value,price:+$("prc").value,size:+$("sz").value,size_unit:"acre",description:t+" • "+$("loc").value+" • "+$("deed").value,seller_phone:$("ph").value,image_url:$("photo").files[0]?await up($("photo").files[0],"lands"):null,listing_type:"sell"},null,$("postB"))}
 async function postSwap(){if(!$("agW").checked)return alert("Tiki Nakubali");
 if(!$("swco").value||!$("swsz").value||!$("sww").value||!$("swph").value)return alert("Jaza yote");
 let t=$("swsz").options[$("swsz").selectedIndex].text;
-post({title:t+" "+$("swtw").value,town:$("swtw").value,county:$("swco").value,price:0,size:+$("swsz").value,size_unit:"acre",description:t+" • "+$("swloc").value,seller_phone:$("swph").value,image_url:$("swphoto").files[0]?await up($("swphoto").files[0],"lands"):null,listing_type:"swap",swap_wanted:$("sww").value},$("swpay").files[0],$("swB"))}
+post({title:t+" "+$("swtw").value,town:$("swtw").value,county:$("swco").value,price:0,size:+$("swsz").value,size_unit:"acre",description:t+" • "+$("swloc").value,seller_phone:$("swph").value,image_url:$("swphoto").files[0]?await up($("swphoto").files[0],"lands"):null,listing_type:"swap",swap_wanted:$("sww").value},null,$("swB"))}
 const info=x=>{try{return JSON.parse(x.description)}catch(e){return{}}};
 async function getAll(){let a=await(await fetch(U+"/rest/v1/listings?select=*&order=created_at.desc",{headers:H})).json();
 let r=await(await fetch(U+"/rest/v1/land_requests?select=*&order=created_at.desc",{headers:H})).json();
@@ -556,7 +572,7 @@ s.insertBefore(d,s.children[1]);
       var savedCode = (localStorage.getItem("lastWantCode") || "").toUpperCase();
       var myRqs = savedCode
         ? rqs.filter(function(r){ return (r.code || "").toUpperCase() === savedCode; })
-        : rqs;
+        : [];
 
       var matches = [];
       myRqs.forEach(function(r){
@@ -724,4 +740,3 @@ async function unlockBuyer(ri,phone,bCode){
 }
 </script>
 </body></html>
-

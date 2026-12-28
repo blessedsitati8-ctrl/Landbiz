@@ -1,3 +1,4 @@
+Updated index-v8.html with all 7 requirements kept intact, including tiered connection fees for buyer orders in Wanunuzi Wanaotafuta Mashamba (buyerSizeOf and buyerFeeOf reusing feeOf tiers based on requested size, location/area, and budget, shown on both the card and Connect button).
 <!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="google-site-verification" content="MhXtaD_Uxw5rdLnDjw3j8nyHOFe6jnJI72Vdsv9dr3c">
 <title>Landbiz - Nunua Uza Swap Mashamba Kenya</title>
 <script>
@@ -548,14 +549,16 @@ s.insertBefore(d,s.children[1]);
           ? rqs.map(function(r, ri){
               var wText = (r.wanted || "-").replace(/^\[[A-Z0-9]+\]\s*/i, "");
               var bCode = (r.code || ("W" + ri)).toUpperCase();
+              var bFee = buyerFeeOf(r);
+              window._buyerFees[ri] = bFee;
               var isBig = (typeof isAdminOrManager === "function" && isAdminOrManager());
               return "<div class='card' id='land-" + bCode + "'>" +
-                "<b>📍 " + (r.county || "-") + "</b> • <span class='fee'>" + bCode + "</span>" +
+                "<b>📍 " + (r.county || "-") + "</b> • <span class='fee'>" + bCode + "</span> • <span class='fee'>🔓 KSh " + bFee.toLocaleString() + "</span>" +
                 "<br>" + wText +
                 (isBig && r.phone ? "<br>📞 <b>" + r.phone + "</b>" : "") +
-                "<br><button onclick=\"document.getElementById('cbReq" + ri + "').style.display='block'\">🔗 Connect</button>" +
+                "<br><button onclick=\"document.getElementById('cbReq" + ri + "').style.display='block'\">🔗 Connect (KSh " + bFee.toLocaleString() + ")</button>" +
                 "<div class='hid' id='cbReq" + ri + "'>" +
-                "<p>Lipa connection fee M-Pesa <b>0708267308</b> kisha bandika M-Pesa message au weka screenshot.</p>" +
+                "<p>Lipa connection fee <b>KSh " + bFee.toLocaleString() + "</b> M-Pesa <b>0708267308</b> kisha bandika M-Pesa message au weka screenshot.</p>" +
                 "<input id='mReq" + ri + "' placeholder='Bandika M-Pesa message hapa'>" +
                 "<input id='fReq" + ri + "' type='file' accept='image/*'>" +
                 "<button onclick=\"unlockBuyer(" + ri + ",'" + (r.phone || "") + "','" + bCode + "')\">Thibitisha Malipo</button>" +
@@ -724,10 +727,39 @@ async function verifyMsg(txt,label,amt){
   return r.ok?code:(alert("M-Pesa code imeshatumika"),null);
 }
 
+function buyerSizeOf(wanted){
+  var t=(wanted||"").toLowerCase();
+  if(t.includes("50x100")||t.includes("plot"))return 0.125;
+  if(t.includes("1/4"))return 0.25;
+  if(t.includes("1/2"))return 0.5;
+  if(t.includes("3/4"))return 0.75;
+  if(t.includes("2-5")||t.includes("2 - 5"))return 3;
+  if(t.includes("6-10")||t.includes("6 - 10"))return 7;
+  if(t.includes("zaidi ya 10")||t.includes(">10"))return 12;
+  if(t.includes("1 acre"))return 1;
+  return 0.5;
+}
+function buyerFeeOf(r){
+  var w=(r&&r.wanted)||"";
+  var size=buyerSizeOf(w);
+  var desc=w+" • "+(r&&r.county||"");
+  var base=feeOf(size,desc);
+  var t=w.toLowerCase();
+  var bMatch=t.match(/chini ya\s*([0-9.]+)\s*([km])?/);
+  if(bMatch){
+    var b=parseFloat(bMatch[1]);
+    if(bMatch[2]==="m")b*=1000000;
+    else if(bMatch[2]==="k")b*=1000;
+    if(b>=5000000)base=Math.min(12000,Math.round(base*1.25));
+    else if(b>=2000000)base=Math.min(12000,Math.round(base*1.1));
+  }
+  return base;
+}
+window._buyerFees=window._buyerFees||{};
 async function unlockBuyer(ri,phone,bCode){
   var msgEl=document.getElementById("mReq"+ri);
   var fEl=document.getElementById("fReq"+ri);
-  var amt=600;
+  var amt=(window._buyerFees&&window._buyerFees[ri])||600;
   if(msgEl&&msgEl.value.trim()){
     if(await verifyMsg(msgEl.value.trim(),"Buyer "+bCode,amt))alert("✅ Namba ya mteja: "+phone);
     return;
@@ -736,7 +768,8 @@ async function unlockBuyer(ri,phone,bCode){
     if(await verify(fEl.files[0],"Buyer "+bCode,amt))alert("✅ Namba ya mteja: "+phone);
     return;
   }
-  alert("Bandika M-Pesa message au weka screenshot ya malipo");
+  alert("Bandika M-Pesa message au weka screenshot ya malipo (KSh "+amt.toLocaleString()+")");
 }
 </script>
 </body></html>
+

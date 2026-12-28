@@ -1,234 +1,313 @@
 <!DOCTYPE html>
 <html lang="sw">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Landbiz - Nunua Uza Swap Mashamba Kenya</title>
-  <style>
-    *{box-sizing:border-box}
-    body{font-family:system-ui,Arial,sans-serif;margin:0;background:#f4f6f2;color:#17251b}
-    button,a,[onclick]{touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer}
-    header{background:#14532d;color:#fff;padding:22px;text-align:center;position:relative;border-radius:0 0 22px 22px}
-    header h1{margin:0;font-size:30px}
-    #burger{position:absolute;left:12px;top:12px;width:44px;height:44px;background:#ffffff33;color:#fff;font-size:22px;border:0;border-radius:12px}
-    #bellBtn{position:absolute;right:12px;top:12px;width:44px;height:44px;background:#ffffff33;color:#fff;font-size:20px;border:0;border-radius:12px}
-    #menu{display:none;position:fixed;inset:0;z-index:999}
-    #menu .backdrop{position:absolute;inset:0;background:#0008}
-    #menu .box{position:relative;z-index:2;background:#fff;width:80%;max-width:300px;height:100%;padding:18px;border-radius:0 20px 20px 0}
-    #menu button{width:100%;margin:6px 0;padding:12px;text-align:left;background:#f0fdf4;color:#14532d;border:0;border-radius:12px;font-weight:700}
-    #menu .x{background:#fef2f2;color:#dc2626;text-align:center}
-    .w{max-width:700px;margin:auto;padding:14px}
-    .tabs{display:flex;gap:6px;background:#fff;padding:6px;border-radius:16px;margin:12px 0}
-    .tabs button{flex:1;padding:12px;border:0;border-radius:12px;background:transparent;font-weight:700}
-    .tabs .on{background:#14532d;color:#fff}
-    .card{background:#fff;padding:16px;margin:12px 0;border-radius:18px;box-shadow:0 2px 10px #0001}
-    .card img,.card video{width:100%;max-height:300px;object-fit:cover;border-radius:12px;margin:8px 0;background:#0f172a}
-    input,select,button{width:100%;padding:12px;margin:5px 0;border:1px solid #d5dfd5;border-radius:12px;font-size:15px}
-    button{background:#16a34a;color:#fff;border:0;font-weight:700}
-    .dark{background:#17251b}.purple{background:#7c3aed}.blue{background:#2563eb}
-    section{display:none}
-    .stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-    .stat div{background:#fff;padding:12px;border-radius:14px;text-align:center}
-    .stat b{display:block;font-size:20px;color:#14532d}
-    .lock{background:#fef2f2;color:#991b1b;padding:6px 10px;border-radius:10px;font-weight:700;display:inline-block}
-    .open{background:#dcfce7;color:#14532d;padding:6px 10px;border-radius:10px;font-weight:700;display:inline-block}
-    .row{border:1px solid #e2e8f0;background:#f8fafc;padding:10px;border-radius:12px;margin:8px 0}
-    #notifBox{display:none;position:fixed;inset:0;background:#0008;z-index:1000;padding:16px}
-    #notifBox .panel{background:#fff;max-width:480px;margin:40px auto;padding:18px;border-radius:18px}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Landbiz - Nunua Uza Swap Mashamba Kenya</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui,Arial,sans-serif;margin:0;background:#f4f6f2;color:#17251b}
+button,a{cursor:pointer}
+header{background:#14532d;color:#fff;padding:22px;text-align:center;position:relative;border-radius:0 0 22px 22px}
+header h1{margin:0;font-size:30px}
+#burger{position:absolute;left:12px;top:12px;width:44px;height:44px;background:#ffffff33;color:#fff;font-size:22px;border:0;border-radius:12px;z-index:5}
+#bellBtn{position:absolute;right:12px;top:12px;width:44px;height:44px;background:#ffffff33;color:#fff;font-size:20px;border:0;border-radius:12px;z-index:5}
+#menu{display:none;position:fixed;inset:0;z-index:999}
+#menu .backdrop{position:absolute;inset:0;background:#0008}
+#menu .box{position:relative;z-index:2;background:#fff;width:80%;max-width:300px;height:100%;padding:18px;border-radius:0 20px 20px 0}
+#menu button{width:100%;margin:6px 0;padding:12px;text-align:left;background:#f0fdf4;color:#14532d;border:0;border-radius:12px;font-weight:700}
+#menu .x{background:#fef2f2;color:#dc2626;text-align:center}
+.w{max-width:700px;margin:auto;padding:14px}
+.tabs{display:flex;gap:6px;background:#fff;padding:6px;border-radius:16px;margin:12px 0;overflow-x:auto}
+.tabs button{flex:1;padding:12px;border:0;border-radius:12px;background:transparent;font-weight:700;white-space:nowrap}
+.tabs .on{background:#14532d;color:#fff}
+.card{background:#fff;padding:16px;margin:12px 0;border-radius:18px;box-shadow:0 2px 10px #0001}
+.card img,.card video{width:100%;max-height:300px;object-fit:cover;border-radius:12px;margin:8px 0;background:#0f172a}
+input,select,button{width:100%;padding:12px;margin:5px 0;border:1px solid #d5dfd5;border-radius:12px;font-size:15px}
+button{background:#16a34a;color:#fff;border:0;font-weight:700}
+.dark{background:#17251b}.purple{background:#7c3aed}.blue{background:#2563eb}
+section{display:none}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat div{background:#fff;padding:12px;border-radius:14px;text-align:center}
+.stat b{display:block;font-size:20px;color:#14532d}
+.lock{background:#fef2f2;color:#991b1b;padding:6px 10px;border-radius:10px;font-weight:700;display:inline-block}
+.open{background:#dcfce7;color:#14532d;padding:6px 10px;border-radius:10px;font-weight:700;display:inline-block}
+.row{border:1px solid #e2e8f0;background:#f8fafc;padding:10px;border-radius:12px;margin:8px 0}
+#notifBox{display:none;position:fixed;inset:0;background:#0008;z-index:1000;padding:16px}
+#notifBox .panel{background:#fff;max-width:480px;margin:40px auto;padding:18px;border-radius:18px}
+.err{background:#fef2f2;color:#991b1b;padding:12px;border-radius:12px}
+</style>
 </head>
 <body>
 <header>
-  <button id="burger" type="button" onclick="openMenu()">☰</button>
-  <button id="bellBtn" type="button" onclick="openNotif()">🔔</button>
-  <h1>🌿 Landbiz</h1>
-  <p>Nunua • Uza • Swap Mashamba Kenya</p>
+<button id="burger" type="button">☰</button>
+<button id="bellBtn" type="button">🔔</button>
+<h1>🌿 Landbiz</h1>
+<p>Nunua • Uza • Swap Mashamba Kenya</p>
 </header>
 
 <div id="menu">
-  <div class="backdrop" onclick="closeMenu()"></div>
-  <div class="box">
-    <h3>Menu</h3>
-    <button type="button" onclick="go('Mgmt')">👥 Management</button>
-    <button type="button" onclick="go('Dash')">📊 Dashboard</button>
-    <button type="button" onclick="go('Pol')">📜 Policy</button>
-    <button type="button" class="x" onclick="closeMenu()">✖ Funga</button>
-  </div>
+<div class="backdrop" id="menuBackdrop"></div>
+<div class="box">
+<h3>Menu</h3>
+<button type="button" data-go="Mgmt">👥 Management</button>
+<button type="button" data-go="Dash">📊 Dashboard</button>
+<button type="button" data-go="Pol">📜 Policy</button>
+<button type="button" class="x" id="menuClose">✖ Funga</button>
+</div>
 </div>
 
 <div class="w">
-  <div class="tabs">
-    <button id="tB" class="on" type="button" onclick="showTab('B')">🛒 Mashamba</button>
-    <button id="tMgmt" type="button" onclick="showTab('Mgmt')">👥 Management</button>
-    <button id="tDash" type="button" onclick="showTab('Dash')">📊 Dashboard</button>
-    <button id="tPol" type="button" onclick="showTab('Pol')">📜 Policy</button>
-  </div>
+<div class="tabs">
+<button id="tB" class="on" type="button" data-tab="B">🛒 Mashamba</button>
+<button id="tMgmt" type="button" data-tab="Mgmt">👥 Management</button>
+<button id="tDash" type="button" data-tab="Dash">📊 Dashboard</button>
+<button id="tPol" type="button" data-tab="Pol">📜 Policy</button>
+</div>
 
-  <section id="sB" style="display:block">
-    <input id="q" placeholder="🔍 Tafuta town au county" oninput="renderLands()">
-    <div id="list">Inapakia mashamba...</div>
-  </section>
+<section id="sB" style="display:block">
+<input id="q" placeholder="🔍 Tafuta town au county">
+<div id="list">Inapakia mashamba...</div>
+</section>
 
-  <section id="sMgmt">
-    <h2>👥 Management</h2>
-    <div class="card">
-      <h3>🔐 Admin</h3>
-      <input id="adm" type="password" placeholder="Admin code">
-      <button class="dark" type="button" onclick="loginAdmin()">Ingia Admin</button>
-      <h3>👑 Teua Manager</h3>
-      <select id="mgrPick"></select>
-      <button class="purple" type="button" onclick="appointMgr()">Teua Manager</button>
-    </div>
-    <div class="card">
-      <h3>👑 Manager</h3>
-      <input id="mph" placeholder="Namba ya Manager">
-      <button class="purple" type="button" onclick="loginMgr()">Ingia Manager</button>
-      <div id="mgrMsg"></div>
-    </div>
-    <div class="card">
-      <h3>🙋 Wanunuzi / Prospects</h3>
-      <div id="mgmtProspects">Inapakia...</div>
-    </div>
-  </section>
+<section id="sMgmt">
+<h2>👥 Management</h2>
+<div class="card">
+<h3>🔐 Admin</h3>
+<input id="adm" type="password" placeholder="Admin code">
+<button class="dark" type="button" id="adminBtn">Ingia Admin</button>
+<h3>👑 Teua Manager</h3>
+<select id="mgrPick"></select>
+<button class="purple" type="button" id="appointBtn">Teua Manager</button>
+</div>
+<div class="card">
+<h3>👑 Manager</h3>
+<input id="mph" placeholder="Namba ya Manager">
+<button class="purple" type="button" id="mgrBtn">Ingia Manager</button>
+<div id="mgrMsg"></div>
+</div>
+<div class="card"><h3>🙋 Wanunuzi / Prospects</h3><div id="mgmtProspects">Inapakia...</div></div>
+</section>
 
-  <section id="sDash">
-    <h2>📊 Dashboard</h2>
-    <div class="stat">
-      <div><b id="stLands">0</b>Mashamba</div>
-      <div><b id="stPros">0</b>Prospects</div>
-      <div><b id="stAgents">0</b>Agents</div>
-      <div><b id="stMgrs">0</b>Managers</div>
-      <div><b id="stSales">0</b>Sales</div>
-      <div><b id="stClicks">0</b>Clicks</div>
-    </div>
-    <div class="card">
-      <h3>🙋 Wanunuzi / Prospects</h3>
-      <div id="dashProspects">Inapakia...</div>
-    </div>
-  </section>
+<section id="sDash">
+<h2>📊 Dashboard</h2>
+<div class="stat">
+<div><b id="stLands">0</b>Mashamba</div>
+<div><b id="stPros">0</b>Prospects</div>
+<div><b id="stAgents">0</b>Agents</div>
+<div><b id="stMgrs">0</b>Managers</div>
+<div><b id="stSales">0</b>Sales</div>
+<div><b id="stClicks">0</b>Clicks</div>
+</div>
+<div class="card"><h3>🙋 Wanunuzi / Prospects</h3><div id="dashProspects">Inapakia...</div></div>
+</section>
 
-  <section id="sPol">
-    <div class="card">
-      <h2>📜 Policy</h2>
-      <p>Landbiz inauza connection tu. Admin na Manager wanaona namba; Agents na wateja wanaona baada ya kulipa M-Pesa.</p>
-    </div>
-  </section>
+<section id="sPol">
+<div class="card">
+<h2>📜 Policy</h2>
+<p>Landbiz inauza connection tu. Admin na Manager wanaona namba; Agents na wateja wanaona baada ya kulipa M-Pesa.</p>
+</div>
+</section>
 </div>
 
 <div id="notifBox">
-  <div class="panel">
-    <h3>🔔 Notifications</h3>
-    <div id="notifList"></div>
-    <button type="button" onclick="closeNotif()">Funga</button>
-  </div>
+<div class="panel">
+<h3>🔔 Notifications</h3>
+<div id="notifList"></div>
+<button type="button" id="notifClose">Funga</button>
+</div>
 </div>
 
 <script>
-const U="https://rtiqcrlufxfxxrbhxtrr.supabase.co",K="sb_publishable_4wDOMw2Q4CT84pVXtXc78g_oAQv33Vz",H={apikey:K,"Content-Type":"application/json"};
+const U="https://rtiqcrlufxfxxrbhxtrr.supabase.co";
+const K="sb_publishable_4wDOMw2Q4CT84pVXtXc78g_oAQv33Vz";
+const H={apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"};
 const $=id=>document.getElementById(id);
 let lands=[],prospects=[],agents=[],managers=[],clicks=0,isAdmin=false,isMgr=false;
 
-function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[m])}
+function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(m){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]})}
 function openMenu(){$("menu").style.display="block"}
 function closeMenu(){$("menu").style.display="none"}
-function closeNotif(){$("notifBox").style.display="none"}
 function showTab(t){
-  ["B","Mgmt","Dash","Pol"].forEach(x=>{
-    if($("s"+x)) $("s"+x).style.display=(x===t?"block":"none");
-    if($("t"+x)) $("t"+x).className=(x===t?"on":"");
+  ["B","Mgmt","Dash","Pol"].forEach(function(x){
+    if($("s"+x))$("s"+x).style.display=(x===t?"block":"none");
+    if($("t"+x))$("t"+x).className=(x===t?"on":"");
   });
-  closeMenu();
-  window.scrollTo(0,0);
-}
-function go(t){closeMenu();showTab(t)}
-function openNotif(){
-  $("notifList").innerHTML = prospects.length
-    ? prospects.slice(0,5).map(p=>`<div class="row">🙋 ${esc(p.code||"-")} • ${esc(p.county||"")} — ${esc(p.wanted||"")}</div>`).join("")
-    : `<div class="row">Hakuna ujumbe kwa sasa. Chagua shamba au mnunuzi, tutakufahamisha likipatikana.</div>`;
-  $("notifBox").style.display="block";
+  closeMenu();window.scrollTo(0,0);
 }
 function paidMap(){try{return JSON.parse(localStorage.getItem("lb_paid")||"{}")}catch(e){return{}}}
 function usedMpesa(){try{return JSON.parse(localStorage.getItem("lb_mpesa")||"{}")}catch(e){return{}}}
+function canSeePhone(key){return isAdmin||isMgr||!!paidMap()[key]}
+
 function unlock(key){
   const raw=prompt("Weka M-Pesa code (mf. QK78ABC123):");
-  const code=String(raw||"").toUpperCase().match(/\b(?=[A-Z0-9]*[A-Z])(?=[A-Z0-9]*\d)[A-Z0-9]{10}\b/);
-  if(!code) return alert("Code ya M-Pesa si sahihi.");
-  const u=usedMpesa(); if(u[code[0]]) return alert("Code tayari imetumika.");
-  u[code[0]]=key; localStorage.setItem("lb_mpesa",JSON.stringify(u));
-  const p=paidMap(); p[key]=code[0]; localStorage.setItem("lb_paid",JSON.stringify(p));
-  renderLands(); renderProspects();
+  if(!raw)return;
+  const code=String(raw).toUpperCase().match(/\b(?=[A-Z0-9]*[A-Z])(?=[A-Z0-9]*\d)[A-Z0-9]{10}\b/);
+  if(!code)return alert("Code ya M-Pesa si sahihi.");
+  const u=usedMpesa();
+  if(u[code[0]])return alert("Code tayari imetumika.");
+  u[code[0]]=key;localStorage.setItem("lb_mpesa",JSON.stringify(u));
+  const p=paidMap();p[key]=code[0];localStorage.setItem("lb_paid",JSON.stringify(p));
+  renderLands();renderProspects();
 }
 function copyLink(code){
-  const link=`${location.origin}/api/share?code=${encodeURIComponent(code)}`;
-  navigator.clipboard?.writeText(link);
+  const link=location.origin+"/api/share?code="+encodeURIComponent(code);
+  if(navigator.clipboard)navigator.clipboard.writeText(link);
   alert("Link imecopyiwa:\n"+link);
 }
-function canSeePhone(key){return isAdmin||isMgr||!!paidMap()[key]}
+function getImage(x){
+  if(x.image_url)return x.image_url;
+  if(x.image)return x.image;
+  if(Array.isArray(x.images)&&x.images[0])return x.images[0];
+  const m=String(x.description||"").match(/https?:\/\/\S+\.(?:jpg|jpeg|png|webp)/i);
+  return m?m[0]:"";
+}
 function getVideo(x){
-  if(x.video_url) return x.video_url;
+  if(x.video_url)return x.video_url;
+  if(x.video)return x.video;
   const m=String(x.description||"").match(/https?:\/\/\S+\.(?:mp4|webm|mov)/i);
   return m?m[0]:"";
 }
 function renderLands(){
   const q=($("q").value||"").toLowerCase().trim();
-  const rows=lands.filter(x=>!q||`${x.title||""} ${x.county||""} ${x.town||""}`.toLowerCase().includes(q));
-  $("list").innerHTML = rows.length ? rows.map((x,i)=>{
-    const key="L_"+(x.seller_code||x.id||i), vid=getVideo(x);
-    return `<div class="card">
-      <h3>${esc(x.title||"Shamba")}</h3>
-      <p>📍 ${esc(x.town||"")}, ${esc(x.county||"")} • Code: <b>${esc(x.seller_code||"")}</b></p>
-      <p><b>KSh ${Number(x.price||0).toLocaleString()}</b></p>
-      <p>${esc(x.description||"")}</p>
-      ${x.image_url?`<img src="${esc(x.image_url)}" alt="">`:""}
-      ${vid?`<video controls src="${esc(vid)}"></video>`:""}
-      ${canSeePhone(key)?`<div class="open">📞 ${esc(x.seller_phone||"-")}</div>`:`<div class="lock">🔒 Namba imefungwa</div><button type="button" onclick="unlock('${esc(key)}')">🔓 Lipia M-Pesa Uone</button>`}
-      <button type="button" class="blue" onclick="copyLink('${esc(x.seller_code||x.id||i)}')">📋 Copy Link ya Shamba</button>
-    </div>`;
-  }).join("") : `<div class="card">Hakuna mashamba.</div>`;
+  const rows=lands.filter(function(x){
+    return !q||((x.title||"")+" "+(x.county||"")+" "+(x.town||"")).toLowerCase().includes(q);
+  });
+  if(!rows.length){$("list").innerHTML='<div class="card">Hakuna mashamba yaliyopatikana.</div>';return;}
+  $("list").innerHTML=rows.map(function(x,i){
+    const code=x.seller_code||x.id||i;
+    const key="L_"+code;
+    const img=getImage(x),vid=getVideo(x);
+    let h='<div class="card" id="land-'+esc(code)+'">';
+    h+="<h3>"+esc(x.title||"Shamba")+"</h3>";
+    h+="<p>📍 "+esc(x.town||"")+", "+esc(x.county||"")+" • Code: <b>"+esc(x.seller_code||"")+"</b></p>";
+    h+="<p><b>KSh "+Number(x.price||0).toLocaleString()+"</b></p>";
+    h+="<p>"+esc(x.description||"")+"</p>";
+    if(img)h+='<img src="'+esc(img)+'" alt="">';
+    if(vid)h+='<video controls preload="metadata" src="'+esc(vid)+'"></video>';
+    if(canSeePhone(key)){
+      h+='<div class="open">📞 '+esc(x.seller_phone||x.phone||"-")+"</div>";
+    }else{
+      h+='<div class="lock">🔒 Namba imefungwa</div>';
+      h+='<button type="button" data-unlock="'+esc(key)+'">🔓 Lipia M-Pesa Uone</button>';
+    }
+    h+='<button type="button" class="blue" data-copy="'+esc(code)+'">📋 Copy Link ya Shamba</button>';
+    h+="</div>";
+    return h;
+  }).join("");
 }
 function renderProspects(){
-  const html = prospects.length ? prospects.map((p,i)=>{
-    const key="P_"+(p.code||p.id||i);
-    return `<div class="row"><b>${esc(p.code||"-")}</b> • ${esc(p.county||"")} — ${esc(p.wanted||"")}<br>
-      ${canSeePhone(key)?`<span class="open">📞 ${esc(p.phone||"-")}</span>`:`<span class="lock">🔒 Namba imefungwa</span> <button type="button" onclick="unlock('${esc(key)}')">🔓 Fungua</button>`}
-    </div>`;
-  }).join("") : "Hakuna wanunuzi.";
-  $("mgmtProspects").innerHTML=html; $("dashProspects").innerHTML=html;
+  let html="Hakuna wanunuzi.";
+  if(prospects.length){
+    html=prospects.map(function(p,i){
+      const code=p.code||p.seller_code||p.id||i;
+      const key="P_"+code;
+      let h='<div class="row"><b>'+esc(code)+"</b> • "+esc(p.county||p.town||"")+" — "+esc(p.wanted||p.description||p.title||"")+"<br>";
+      if(canSeePhone(key)){
+        h+='<span class="open">📞 '+esc(p.phone||p.seller_phone||"-")+"</span>";
+      }else{
+        h+='<span class="lock">🔒 Namba imefungwa</span> ';
+        h+='<button type="button" data-unlock="'+esc(key)+'">🔓 Fungua</button>';
+      }
+      return h+"</div>";
+    }).join("");
+  }
+  $("mgmtProspects").innerHTML=html;
+  $("dashProspects").innerHTML=html;
+}
+async function fetchRows(path){
+  const r=await fetch(U+path,{headers:H});
+  const data=await r.json().catch(function(){return null});
+  if(!r.ok)throw new Error((data&&(data.message||data.error))||("HTTP "+r.status));
+  return Array.isArray(data)?data:[];
 }
 async function loadData(){
-  const r=await fetch(U+"/rest/v1/listings?select=*&order=created_at.desc&limit=200",{headers:H});
-  const rows=await r.json();
-  const arr=Array.isArray(rows)?rows:[];
-  lands=arr.filter(x=>!["agent","click","manager","swap"].includes(x.listing_type));
-  agents=arr.filter(x=>x.listing_type==="agent");
-  managers=arr.filter(x=>x.listing_type==="manager");
-  clicks=arr.filter(x=>x.listing_type==="click").length;
-  $("mgrPick").innerHTML=`<option value="">Chagua Agent</option>`+agents.map((a,i)=>`<option value="${i}">${esc(a.seller_name)} (${esc(a.seller_code)})</option>`).join("");
-  const pr=await fetch(U+"/rest/v1/land_requests?select=*&order=created_at.desc&limit=100",{headers:H});
-  const pd=await pr.json(); prospects=Array.isArray(pd)?pd:[];
-  $("stLands").textContent=lands.length; $("stPros").textContent=prospects.length;
-  $("stAgents").textContent=agents.length; $("stMgrs").textContent=managers.length;
-  $("stSales").textContent=Object.keys(paidMap()).length; $("stClicks").textContent=clicks;
-  renderLands(); renderProspects();
+  try{
+    const arr=await fetchRows("/rest/v1/listings?select=*&order=created_at.desc&limit=200");
+    lands=arr.filter(function(x){return ["agent","click","manager"].indexOf(x.listing_type)===-1});
+    agents=arr.filter(function(x){return x.listing_type==="agent"});
+    managers=arr.filter(function(x){return x.listing_type==="manager"});
+    clicks=arr.filter(function(x){return x.listing_type==="click"}).length;
+    $("mgrPick").innerHTML='<option value="">Chagua Agent</option>'+agents.map(function(a,i){
+      return '<option value="'+i+'">'+esc(a.seller_name)+" ("+esc(a.seller_code)+")</option>";
+    }).join("");
+  }catch(e){
+    $("list").innerHTML='<div class="err">Mashamba hayakupakia: '+esc(e.message)+'<br><button type="button" onclick="loadData()">Jaribu tena</button></div>';
+  }
+  try{
+    prospects=await fetchRows("/rest/v1/land_requests?select=*&order=created_at.desc&limit=100");
+  }catch(e){
+    prospects=[];
+    $("mgmtProspects").innerHTML='<div class="err">Prospects hawakupakia: '+esc(e.message)+"</div>";
+    $("dashProspects").innerHTML=$("mgmtProspects").innerHTML;
+  }
+  $("stLands").textContent=lands.length;
+  $("stPros").textContent=prospects.length;
+  $("stAgents").textContent=agents.length;
+  $("stMgrs").textContent=managers.length;
+  $("stSales").textContent=Object.keys(paidMap()).length;
+  $("stClicks").textContent=clicks;
+  if(lands.length)renderLands();
+  if(prospects.length)renderProspects();
+  const m=location.hash.match(/land-([A-Za-z0-9_-]+)/);
+  if(m){const el=$("land-"+m[1]);if(el)el.scrollIntoView();}
 }
 function loginAdmin(){
-  if($("adm").value.trim()!=="Admin27") return alert("Admin code si sahihi");
-  isAdmin=true; renderLands(); renderProspects(); showTab("Dash");
+  if($("adm").value.trim()!=="Admin27")return alert("Admin code si sahihi");
+  isAdmin=true;renderLands();renderProspects();showTab("Dash");
 }
 function loginMgr(){
   const ph=$("mph").value.replace(/\D/g,"");
-  const ok=managers.some(m=>String(m.seller_phone||"").replace(/\D/g,"").endsWith(ph.slice(-9)));
-  if(!ok) return alert("Namba ya Manager haijapatikana");
-  isMgr=true; $("mgrMsg").innerHTML="✅ Manager amethibitishwa — namba zote zimefunguliwa.";
-  renderLands(); renderProspects();
+  if(ph.length<9)return alert("Weka namba kamili ya Manager");
+  const ok=managers.some(function(m){
+    return String(m.seller_phone||"").replace(/\D/g,"").endsWith(ph.slice(-9));
+  });
+  if(!ok)return alert("Namba ya Manager haijapatikana");
+  isMgr=true;
+  $("mgrMsg").innerHTML="✅ Manager amethibitishwa — namba zote zimefunguliwa.";
+  renderLands();renderProspects();
 }
 async function appointMgr(){
-  if(!isAdmin && $("adm").value.trim()!=="Admin27") return alert("Ingia Admin kwanza");
-  const a=agents[$("mgrPick").value]; if(!a) return alert("Chagua agent");
+  if(!isAdmin&&$("adm").value.trim()!=="Admin27")return alert("Ingia Admin kwanza");
+  const a=agents[$("mgrPick").value];
+  if(!a)return alert("Chagua agent");
   const code="MG"+String(a.seller_phone||"").replace(/\D/g,"").slice(-4);
-  const r=await fetch(U+"/rest/v1/listings",{method:"POST",headers:{...H,Prefer:"return=minimal"},body:JSON.stringify({title:"MANAGER "+code,county:a.county,town:"-",size:0,price:0,description:"{}",seller_name:a.seller_name,seller_phone:a.seller_phone,seller_code:code,listing_type:"manager",status:"approved"})});
-  alert(r.ok?"✅ Manager: "+a.seller_name:"Imeshindikana"); loadData();
+  const r=await fetch(U+"/rest/v1/listings",{
+    method:"POST",
+    headers:Object.assign({},H,{Prefer:"return=minimal"}),
+    body:JSON.stringify({title:"MANAGER "+code,county:a.county,town:"-",size:0,price:0,description:"{}",seller_name:a.seller_name,seller_phone:a.seller_phone,seller_code:code,listing_type:"manager",status:"approved"})
+  });
+  alert(r.ok?"✅ Manager: "+a.seller_name:"Imeshindikana");
+  loadData();
 }
+function openNotif(){
+  $("notifList").innerHTML=prospects.length
+    ? prospects.slice(0,5).map(function(p){
+        return '<div class="row">🙋 '+esc(p.code||"-")+" • "+esc(p.county||"")+" — "+esc(p.wanted||"")+"</div>";
+      }).join("")
+    : '<div class="row">Hakuna ujumbe kwa sasa.</div>';
+  $("notifBox").style.display="block";
+}
+
+$("burger").addEventListener("click",openMenu);
+$("menuClose").addEventListener("click",closeMenu);
+$("menuBackdrop").addEventListener("click",closeMenu);
+$("bellBtn").addEventListener("click",openNotif);
+$("notifClose").addEventListener("click",function(){$("notifBox").style.display="none"});
+$("q").addEventListener("input",renderLands);
+$("adminBtn").addEventListener("click",loginAdmin);
+$("mgrBtn").addEventListener("click",loginMgr);
+$("appointBtn").addEventListener("click",appointMgr);
+document.addEventListener("click",function(e){
+  const tab=e.target.closest("[data-tab]");
+  if(tab)return showTab(tab.dataset.tab);
+  const go=e.target.closest("[data-go]");
+  if(go)return showTab(go.dataset.go);
+  const un=e.target.closest("[data-unlock]");
+  if(un)return unlock(un.dataset.unlock);
+  const cp=e.target.closest("[data-copy]");
+  if(cp)return copyLink(cp.dataset.copy);
+});
 loadData();
 </script>
 </body>

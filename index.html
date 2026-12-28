@@ -1,5 +1,4 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="google-site-verification" content="MhXtaD_Uxw5rdLnDjw3j8nyHOFe6jnJI72Vdsv9dr3c">
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="google-site-verification" content="MhXtaD_Uxw5rdLnDjw3j8nyHOFe6jnJI72Vdsv9dr3c">
 <title>Landbiz - Nunua Uza Swap Mashamba Kenya</title>
 <script>
 function tab(t){["B","S","W","Mgmt","Dash","Pol"].forEach(function(x){
@@ -42,9 +41,7 @@ section{display:none}.want{background:#fff7ed;border:1px solid #fed7aa;padding:1
 <div class="tabs"><button id="tB" class="on" onclick="tab('B')">🛒 Nunua</button><button id="tS" onclick="tab('S')">🏷️ Uza</button><button id="tW" onclick="tab('W')">🔄 Swap</button></div>
 <button class="agentBtn" onclick="openAgent()">💼 KUWA AGENT - Anza Kula 50% 🔥</button>
 <div class="card"><h3>🔑 Ingia na Code Yako</h3><input id="myCode" placeholder="W1234 / LB1234 / AG1234">
-<button onclick="codeLogin()">Ingia / Check Shamba</button><div id="codeRes"></div></div>
-
-<section id="sMgmt"><button class="back" onclick="tab('B')">⬅ Rudi Nyuma</button><h2>👥 Management</h2>
+<button onclick="codeLogin()">Ingia / Check Shamba</button><div id="codeRes"></div></div><section id="sMgmt"><button class="back" onclick="tab('B')">⬅ Rudi Nyuma</button><h2>👥 Management</h2>
 <div class="card"><h3>🔐 Admin</h3><input id="adm" type="password" placeholder="Admin code">
 <button class="dark" onclick="adminDash()">📊 Dashboard ya Admin</button>
 <h3>👑 Teua Manager kwa Agents</h3>
@@ -59,20 +56,14 @@ section{display:none}.want{background:#fff7ed;border:1px solid #fed7aa;padding:1
 <input id="arec" placeholder="Code ya aliyekurecruit"><button onclick="reg()">✅ Jiandikishe</button><div id="ares"></div>
 <p>Tayari ni Agent?</p><input id="alogin" placeholder="Code AG1234 au namba">
 <button onclick="agentDash(document.getElementById('alogin').value)">📊 Ingia</button></div>
-</section>
-
-<section id="sDash"><button class="back" onclick="tab('B')">⬅ Rudi Nyuma</button><h2>📊 Dashboard</h2>
+</section><section id="sDash"><button class="back" onclick="tab('B')">⬅ Rudi Nyuma</button><h2>📊 Dashboard</h2>
 <div class="card"><h3>🔐 Ingia kama Admin</h3><input id="adm2" type="password" placeholder="Admin code">
 <button class="dark" onclick="document.getElementById('adm').value=document.getElementById('adm2').value;adminDash()">📊 Fungua Dashboard</button></div>
-<div id="dashBox"></div></section>
-
-<section id="sPol"><button class="back" onclick="tab('B')">⬅ Rudi Nyuma</button><div class="card"><h2>📜 Policy</h2>
+<div id="dashBox"></div></section><section id="sPol"><button class="back" onclick="tab('B')">⬅ Rudi Nyuma</button><div class="card"><h2>📜 Policy</h2>
 <p><b>Landbiz inauza connection tu</b>, KSh 600 hadi 12,000. Pesa ya shamba ni kati ya mnunuzi na muuzaji.</p>
 <p>Plot: 600/800/1,000 • 1/4: 800/1,000/1,500 • 1/2: 1,000/1,500/2,000 • 3/4: 1,200/1,800/2,500 • 1 acre: 1,500/2,000/3,000 • 2-5: 2,500/3,500/5,000 • 6-10: 4,000/6,000/8,000 • Zaidi ya 10: 6,000/9,000/12,000 (Mashambani/Karibu/Town)</p>
 <p>Fanya land search, title, agreement na wakili. Screenshot moja haitumiki mara mbili. Usishare contact kwa chat mpaka ulipe.</p>
-<p>Aliyeleta mteja anakula 50%. Clients 20 = ⭐ Leader. Manager 1, Admin 1. Broker binafsi haihusiki na Landbiz. Agent haoni namba ya prospect mpaka alipe.</p></div></section>
-
-<section id="sB" style="display:block">
+<p>Aliyeleta mteja anakula 50%. Clients 20 = ⭐ Leader. Manager 1, Admin 1. Broker binafsi haihusiki na Landbiz. Agent haoni namba ya prospect mpaka alipe.</p></div></section><section id="sB" style="display:block">
 <input id="q" placeholder="🔍 Search town au county"><select id="cf"><option value="">All Counties</option></select>
 <select id="fSize"><option value="">Size Yoyote</option><option value="0.125">Plot 50x100</option><option value="0.25">1/4 Acre</option><option value="0.5">1/2 Acre</option><option value="0.75">3/4 Acre</option><option value="1">1 Acre</option><option value="3">2-5 Acres</option><option value="7">6-10 Acres</option><option value="12">Zaidi ya 10</option></select>
 <select id="fLoc"><option value="">Sehemu Yoyote</option><option>Town</option><option>Karibu na Town</option><option>Mashambani</option></select>
@@ -83,9 +74,7 @@ section{display:none}.want{background:#fff7ed;border:1px solid #fed7aa;padding:1
 <select id="wloc"><option>Sehemu Yoyote</option><option>Town</option><option>Karibu na Town</option><option>Mashambani</option></select>
 <select id="wbudget"><option>Budget Yoyote</option><option>Chini ya 500K</option><option>Chini ya 1M</option><option>Chini ya 2M</option><option>Chini ya 5M</option></select>
 <input id="wp" placeholder="Namba yako"><button onclick="want()">Jiandikishe</button>
-<input id="cc" placeholder="Code W1234"><button onclick="check()">🔍 Check Shamba</button><div id="cr"></div></div></section>
-
-<section id="sS"><button class="back" onclick="tab('B')">⬅ Rudi Nyuma</button>
+<input id="cc" placeholder="Code W1234"><button onclick="check()">🔍 Check Shamba</button><div id="cr"></div></div></section><section id="sS"><button class="back" onclick="tab('B')">⬅ Rudi Nyuma</button>
 <h2>Muuzaji Ingia</h2><input id="sc" placeholder="Code LB1234"><button onclick="seller()">Ona Chats</button><div id="sch"></div>
 <h2>Uza Shamba</h2><select id="co"></select><input id="tw" placeholder="Town">
 <input id="mapSearch" placeholder="🔍 Search area"><button onclick="searchLoc()">🔍 Search Location</button><button onclick="myLoc()">📍 Location Yangu</button>
@@ -95,9 +84,7 @@ section{display:none}.want{background:#fff7ed;border:1px solid #fed7aa;padding:1
 <input id="ph" placeholder="Namba yako">Picha:<input id="photo" type="file" accept="image/*">
 Screenshot malipo 0708267308:<input id="pay" type="file" accept="image/*">
 <div class="tm">⚖️ Connection tu, fanya land search. <label><input class="ag" type="checkbox" id="agS"><b>Nakubali</b></label></div>
-<button id="postB" onclick="postSell()">Post Shamba</button></section>
-
-<section id="sW"><button class="back" onclick="tab('B')">⬅ Rudi Nyuma</button><h2>🔄 Swap</h2><div id="slist"></div>
+<button id="postB" onclick="postSell()">Post Shamba</button></section><section id="sW"><button class="back" onclick="tab('B')">⬅ Rudi Nyuma</button><h2>🔄 Swap</h2><div id="slist"></div>
 <select id="swco"></select><input id="swtw" placeholder="Town">
 <select id="swloc"><option>Mashambani</option><option>Karibu na Town</option><option>Town</option></select>
 <select id="swsz"></select>
@@ -109,6 +96,7 @@ Screenshot malipo:<input id="swpay" type="file" accept="image/*">
 </div>
 <script>
 const U="https://rtiqcrlufxfxxrbhxtrr.supabase.co",K="sb_publishable_4wDOMw2Q4CT84pVXtXc78g_oAQv33Vz",H={apikey:K,"Content-Type":"application/json"},$=id=>document.getElementById(id);
+
 let AG=(new URLSearchParams(location.search).get("agent")||localStorage.getItem("agent")||"").toUpperCase();
 if(AG)localStorage.setItem("agent",AG);
 const C="Mombasa,Kwale,Kilifi,Tana River,Lamu,Taita-Taveta,Garissa,Wajir,Mandera,Marsabit,Isiolo,Meru,Tharaka-Nithi,Embu,Kitui,Machakos,Makueni,Nyandarua,Nyeri,Kirinyaga,Murang'a,Kiambu,Turkana,West Pokot,Samburu,Trans Nzoia,Uasin Gishu,Elgeyo-Marakwet,Nandi,Baringo,Laikipia,Nakuru,Narok,Kajiado,Kericho,Bomet,Kakamega,Vihiga,Bungoma,Busia,Siaya,Kisumu,Homa Bay,Migori,Kisii,Nyamira,Nairobi".split(",");
@@ -133,16 +121,16 @@ let d=await(await fetch("https://nominatim.openstreetmap.org/search?format=json&
 if(!d.length)return alert("Haikupatikana");map.setView([+d[0].lat,+d[0].lon],13);pin(+d[0].lat,+d[0].lon);$("tw").value=v}
 let lands=[],agentsList=[],bc=localStorage.getItem("bc")||"B"+Math.floor(1000+Math.random()*9000);localStorage.setItem("bc",bc);
 const myLink=c=>"https://landbizke.vercel.app/?agent="+c;
-const linkBox=c=>"<div class=card>🔗 <b>Link yako:</b><br>"+myLink(c)+"<br><button onclick=\"navigator.clipboard.writeText('"+myLink(c)+"');alert('Ime-copy ✅')\">📋 Copy Link</button></div>";
+const linkBox=c=>`<div class="card">🔗 Link yako: ${myLink(c)}<button onclick="navigator.clipboard.writeText('${myLink(c)}');alert('Ime-copy ✅')">📋 Copy Link</button></div>`;
 async function loadAgents(){try{let d=await(await fetch(U+"/rest/v1/listings?select=*&listing_type=eq.agent&order=created_at.desc",{headers:H})).json();
 agentsList=Array.isArray(d)?d:[];
-$("mgrPick").innerHTML="<option value=''>Chagua Agent wa kuwa Manager</option>"+agentsList.map((x,i)=>"<option value='"+i+"'>"+x.seller_name+" ("+x.seller_code+") - "+x.county+"</option>").join("")}catch(e){}}
+$("mgrPick").innerHTML=`<option value="">Chagua Agent wa kuwa Manager</option>`+agentsList.map((x,i)=>`<option value="${i}">${x.seller_name} (${x.seller_code}) - ${x.county}</option>`).join("")}catch(e){}}
 loadAgents();
 async function reg(){track("kuwa-agent");if(!$("an").value||!$("ap").value||!$("acounty").value)return alert("Jaza jina, namba, county");
 $("ares").innerHTML="⏳...";
 for(let code of["AG"+$("ap").value.replace(/\D/g,"").slice(-4),"AG"+Math.floor(1000+Math.random()*9000)]){
 let r=await fetch(U+"/rest/v1/listings",{method:"POST",headers:{...H,Prefer:"return=minimal"},body:JSON.stringify({title:"AGENT "+code,county:$("acounty").value,town:"-",size:0,price:0,description:JSON.stringify({social:$("asocial").value,recruiter:$("arec").value.trim().toUpperCase()}),seller_name:$("an").value,seller_phone:$("ap").value,seller_code:code,listing_type:"agent",status:"approved"})});
-if(r.ok){loadAgents();return $("ares").innerHTML="<div class=card>✅ Karibu <b>"+$("an").value+"</b><br>Code: <b>"+code+"</b></div>"+linkBox(code)}}
+if(r.ok){loadAgents();return $("ares").innerHTML="✅ Karibu "+$("an").value+"<br>Code: <b>"+code+"</b>"+linkBox(code)}}
 $("ares").innerHTML="❌ Imekataa"}
 async function appointManager(){if($("adm").value.trim()!="Admin27"&&dashCode!="ADMIN")return alert("Weka Admin code juu kwanza");
 let a=agentsList[$("mgrPick").value];if(!a)return alert("Chagua agent kwa list");
@@ -159,17 +147,17 @@ let r=await fetch(U+"/rest/v1/land_requests",{method:"POST",headers:{...H,Prefer
 alert(r.ok?"✅ Code: "+code:"Imeshindikana")}
 async function check(){$("cr").innerHTML="⏳ Inatafuta...";
 let d=await(await fetch(U+"/rest/v1/land_requests?code=eq."+$("cc").value.trim().toUpperCase(),{headers:H})).json();
-if(!Array.isArray(d)||!d.length)return $("cr").innerHTML="<div class=card>❌ Code haikupatikana</div>";
+if(!Array.isArray(d)||!d.length)return $("cr").innerHTML="❌ Code haikupatikana";
 let m=lands.map((x,i)=>({x,i})).filter(o=>o.x.listing_type=="sell"&&o.x.county==d[0].county);
-$("cr").innerHTML=m.length?"<div class=card>🎉 <b>Shamba limepatikana!</b> "+m.length+" ya "+d[0].county+"</div>"+m.map(card).join("")
-:"<div class=card>⏳ <b>Bado halijapatikana.</b><br>"+d[0].county+": "+d[0].wanted+"</div>"}
+$("cr").innerHTML=m.length?"🎉 Shamba limepatikana! "+m.length+" ya "+d[0].county+m.map(card).join("")
+:"⏳ Bado halijapatikana. "+d[0].county+": "+d[0].wanted}
 async function codeLogin(){let c=$("myCode").value.trim().toUpperCase();if(!c)return alert("Weka code");
 $("codeRes").innerHTML="⏳...";track("code-login");
 if(c[0]=="W"){$("cc").value=c;await check();$("codeRes").innerHTML=$("cr").innerHTML}
 else if(c.startsWith("LB")){tab("S");$("sc").value=c;seller()}
 else if(c.startsWith("AG")||c.startsWith("MG"))agentDash(c);
 else $("codeRes").innerHTML="❌ Tumia W, LB au AG"}
-const blocked=t=>t.replace(/\D/g,"").length>=7||/whatsapp|facebook|instagram|tiktok|@|wa\.me/i.test(t);
+const blocked=t=>t.replace(/\D/g,"").length>=7||/whatsapp|facebook|instagram|tiktok|@|wa.me/i.test(t);
 async function up(f,fo){let n=fo+"/"+Date.now()+"-"+f.name.replace(/\s/g,"_");let r=await fetch(U+"/storage/v1/object/listing-images/"+n,{method:"POST",headers:{apikey:K,"Content-Type":f.type},body:f});if(!r.ok)throw 0;return U+"/storage/v1/object/public/listing-images/"+n}
 async function verify(f,label,amt){if(!f)return alert("Weka screenshot KSh "+amt),null;
 let t=(await Tesseract.recognize(f,"eng")).data.text.toUpperCase();
@@ -184,9 +172,8 @@ await fetch(U+"/rest/v1/messages",{method:"POST",headers:{...H,Prefer:"return=mi
 async function unlock(i){if(!$("a"+i).checked)return alert("Tiki Nakubali");
 if(await verify($("f"+i).files[0],lands[i].title,feeOf(lands[i].size,lands[i].description)))alert("✅ Namba: "+lands[i].seller_phone)}
 function card(o){let x=o.x,i=o.i,f=feeOf(x.size,x.description);
-return `<div class="card">${x.image_url?`<img src="${x.image_url}">`:""}<h3>${x.title}</h3><p>📍 ${x.town||""}, ${x.county}</p><p class="pr">${x.listing_type=="swap"?"🔄 "+(x.swap_wanted||""):"KSh "+Number(x.price).toLocaleString()}</p><p>${x.description||""}</p><span class="fee">🔓 Connection KSh ${f.toLocaleString()}</span>
-<button onclick="prospect(${i})">🙋 Nalitaka</button><button onclick="track('chat');document.getElementById('cb${i}').style.display='block';msgs(${i})">💬 Chat Bure</button>
-<div class="hid" id="cb${i}"><div id="m${i}"></div><input id="i${i}" placeholder="Ujumbe"><button onclick="send(${i})">Tuma</button><button onclick="msgs(${i})">🔄 Refresh</button></div>
+return `<div class="card">${x.image_url?`<img src="${x.image_url}" alt="${x.title}">`:""}<h3>${x.title}</h3><p>📍 ${x.town||""}, ${x.county}</p><p class="pr">${x.listing_type=="swap"?"🔄 "+(x.swap_wanted||""):"KSh "+Number(x.price).toLocaleString()}</p><p>${x.description||""}</p><span class="fee">🔓 Connection KSh ${f.toLocaleString()}</span>
+<button onclick="prospect(${i})">🙋 Nalitaka</button><button onclick="document.getElementById('cb${i}').style.display='block';msgs(${i})">💬 Chat Bure</button><div class="hid" id="cb${i}"><div id="m${i}"></div><input id="i${i}" placeholder="Ujumbe"><button onclick="send(${i})">Tuma</button><button onclick="msgs(${i})">🔄 Refresh</button></div>
 <button onclick="track('unlock');document.getElementById('u${i}').style.display='block'">🔓 Fungua Namba KSh ${f.toLocaleString()}</button>
 <div class="hid" id="u${i}"><div class="tm">⚖️ Connection tu. <label><input class="ag" type="checkbox" id="a${i}"><b>Nakubali</b></label></div>
 <p>Lipa <b>KSh ${f.toLocaleString()}</b> M-Pesa <b>0708267308</b></p><input id="f${i}" type="file" accept="image/*"><button onclick="unlock(${i})">Thibitisha</button></div></div>`}
@@ -199,13 +186,13 @@ return(!$("cf").value||x.county==$("cf").value)&&(!s||(x.title+x.town+x.county).
 &&(!$("fBudget").value||x.price<=+$("fBudget").value)}
 function show(){let all=lands.map((x,i)=>({x,i})),f=all.filter(o=>o.x.listing_type=="sell"&&match(o.x)),d=demo.filter(match);
 $("list").innerHTML=f.map(card).join("")+d.map(demoCard).join("");
-let w=all.filter(o=>o.x.listing_type=="swap");$("slist").innerHTML=w.length?w.map(card).join(""):"<div class=card>Hakuna swap bado</div>"}
+let w=all.filter(o=>o.x.listing_type=="swap");$("slist").innerHTML=w.length?w.map(card).join(""):"<div class='card'>Hakuna swap bado</div>"}
 ["q","cf","fSize","fLoc","fBudget"].forEach(id=>$(id).oninput=show);show();
 fetch(U+"/rest/v1/listings?select=*&status=eq.approved&order=created_at.desc",{headers:H}).then(r=>r.json()).then(d=>{lands=Array.isArray(d)?d:[];show()}).catch(()=>{});
 async function seller(){let mine=lands.filter(x=>x.seller_code==$("sc").value.trim().toUpperCase());
 if(!mine.length)return $("sch").innerHTML="Code haikupatikana";let h="";
 for(let x of mine){let d=await(await fetch(U+"/rest/v1/messages?listing_id=eq."+x.id,{headers:H})).json();
-h+="<div class=card><h3>"+x.title+"</h3>"+(Array.isArray(d)?d.map(m=>"<p><b>"+m.sender+" "+m.buyer_code+":</b> "+m.message+"</p>").join(""):"")+"</div>"}
+h+="<div class='card'><h3>"+x.title+"</h3>"+(Array.isArray(d)?d.map(m=>"<p><b>"+m.sender+" "+m.buyer_code+":</b> "+m.message+"</p>").join(""):"")+"</div>"}
 $("sch").innerHTML=h}
 async function post(d,pay,btn){btn.disabled=true;try{
 if(!await verify(pay,d.title,feeOf(d.size,d.description)))throw 1;
@@ -231,13 +218,13 @@ return{agents,sales,clicks,rec,pros,sal,clients:c=>rec(c).length+pros(c).length}
 async function agentDash(v){v=(v||"").trim();tab("Dash");$("dashBox").innerHTML="Inapakia...";
 let{all,rq}=await getAll(),s=stats(all,rq);
 let me=all.find(x=>(x.listing_type=="agent"||x.listing_type=="manager")&&(x.seller_code==v.toUpperCase()||x.seller_phone==v));
-if(!me)return $("dashBox").innerHTML="<div class=card>❌ Code haikupatikana</div>";
+if(!me)return $("dashBox").innerHTML="<div class='card'>❌ Code haikupatikana</div>";
 let k=s.clients(me.seller_code),sl=s.sal(me.seller_code),tot=sl.reduce((a,y)=>a+Number(y.price),0);
-$("dashBox").innerHTML=linkBox(me.seller_code)+"<div class=card><h3>"+(k>=20?"⭐ TEAM LEADER ":"💼 ")+me.seller_name+" ("+me.seller_code+")</h3>"+
-"<div class=bar><div style='width:"+Math.min(k/20*100,100)+"%'>"+k+"/20</div></div>"+
+$("dashBox").innerHTML=linkBox(me.seller_code)+"<div class='card'><h3>"+(k>=20?"⭐ TEAM LEADER ":"💼 ")+me.seller_name+" ("+me.seller_code+")</h3>"+
+"<div class='bar'><div style='width:"+Math.min(k/20*100,100)+"%'>"+k+"/20</div></div>"+
 "<p>👆 Clicks: "+s.clicks.filter(x=>x.seller_code==me.seller_code).length+"<br>👥 Agents: "+s.rec(me.seller_code).length+"<br>🙋 Prospects: "+s.pros(me.seller_code).length+
 "<br>🔓 Connections: "+sl.length+"<br>💰 Unakula: <b>KSh "+(tot/2).toLocaleString()+"</b></p></div>"+
-"<h3>🙋 Prospects Wangu</h3>"+s.pros(me.seller_code).map(r=>"<div class=card>"+r.wanted+"<br>"+(sl.some(x=>x.seller_phone==r.phone)?"📞 "+r.phone:"🔒 Namba mpaka alipe")+"</div>").join("")}
+"<h3>🙋 Prospects Wangu</h3>"+s.pros(me.seller_code).map(r=>"<div class='card'>"+r.wanted+"<br>"+(sl.some(x=>x.seller_phone==r.phone)?"📞 "+r.phone:"🔒 Namba mpaka alipe")+"</div>").join("")}
 let dashCode="";
 async function closeSale(){let a=$("saleAgent").value.trim().toUpperCase(),amt=+$("saleAmt").value;
 if(!$("saleTitle").value||!amt)return alert("Jaza shamba na connection");
@@ -246,17 +233,17 @@ alert(r.ok?"✅ "+a+" anakula KSh "+(amt/2).toLocaleString():"Imekataa");if(r.ok
 async function renderDash(myCode){dashCode=myCode;tab("Dash");$("dashBox").innerHTML="Inapakia...";
 let{all,rq,pay}=await getAll(),s=stats(all,rq);
 let lands2=all.filter(x=>x.listing_type=="sell"||x.listing_type=="swap"),mgr=all.filter(x=>x.listing_type=="manager");
-let person=x=>"<div class=card><b>"+(s.clients(x.seller_code)>=20?"⭐ ":"")+x.seller_name+"</b> ("+x.seller_code+")<br>📞 "+x.seller_phone+" | 📍 "+x.county+"<br>👥 "+s.clients(x.seller_code)+"/20 • 🔓 "+s.sal(x.seller_code).length+"</div>";
-$("dashBox").innerHTML=linkBox(myCode)+"<div class=stat><div><b>"+s.clicks.length+"</b>Clicks</div><div><b>"+lands2.length+"</b>Mashamba</div><div><b>"+s.agents.length+"</b>Agents</div><div><b>"+rq.length+"</b>Prospects</div><div><b>"+s.sales.length+"</b>Connections</div><div><b>"+pay.length+"</b>Malipo</div></div>"+
+let person=x=>"<div class='card'><b>"+(s.clients(x.seller_code)>=20?"⭐ ":"")+x.seller_name+"</b> ("+x.seller_code+")<br>📞 "+x.seller_phone+" | 📍 "+x.county+"<br>👥 "+s.clients(x.seller_code)+"/20 • 🔓 "+s.sal(x.seller_code).length+"</div>";
+$("dashBox").innerHTML=linkBox(myCode)+"<div class='stat'><div><b>"+s.clicks.length+"</b>Clicks</div><div><b>"+lands2.length+"</b>Mashamba</div><div><b>"+s.agents.length+"</b>Agents</div><div><b>"+rq.length+"</b>Prospects</div><div><b>"+s.sales.length+"</b>Connections</div><div><b>"+pay.length+"</b>Malipo</div></div>"+
 "<h3>👑 Manager ("+mgr.length+")</h3>"+mgr.map(person).join("")+
-"<h3>🔓 Funga Connection</h3><input id=saleAgent value='"+myCode+"'><input id=saleTitle placeholder='Shamba'><input id=saleAmt type=number placeholder='Connection KSh'><input id=saleClient placeholder='Mteja'><input id=salePhone placeholder='Namba mteja'><button onclick='closeSale()'>✅ Funga</button>"+
+"<h3>🔓 Funga Connection</h3><input id='saleAgent' value='"+myCode+"'><input id='saleTitle' placeholder='Shamba'><input id='saleAmt' type='number' placeholder='Connection KSh'><input id='saleClient' placeholder='Mteja'><input id='salePhone' placeholder='Namba mteja'><button onclick='closeSale()'>✅ Funga</button>"+
 "<h3>💼 Agents Wote ("+s.agents.length+")</h3>"+s.agents.map(person).join("")+
-"<h3>🙋 Prospects Wote ("+rq.length+")</h3>"+rq.map(r=>"<div class=card>"+(r.code||"")+" 📍 "+(r.county||"")+"<br>"+r.wanted+"<br>📞 <b>"+r.phone+"</b></div>").join("")+
-"<h3>🏷️ Mashamba ("+lands2.length+")</h3>"+lands2.map(x=>"<div class=card><b>"+x.title+"</b> "+x.county+"<br>📞 "+x.seller_phone+" | "+x.seller_code+"</div>").join("")}
+"<h3>🙋 Prospects Wote ("+rq.length+")</h3>"+rq.map(r=>"<div class='card'>"+(r.code||"")+" 📍 "+(r.county||"")+"<br>"+r.wanted+"<br>📞 <b>"+r.phone+"</b></div>").join("")+
+"<h3>🏷️ Mashamba ("+lands2.length+")</h3>"+lands2.map(x=>"<div class='card'><b>"+x.title+"</b> "+x.county+"<br>📞 "+x.seller_phone+" | "+x.seller_code+"</div>").join("")}
 async function managerDash(){let{all}=await getAll();let m=all.find(x=>x.listing_type=="manager");
 if(!m||m.seller_phone!=$("mph").value.trim())return $("mdash").innerHTML="❌";renderDash(m.seller_code)}
 function adminDash(){if($("adm").value.trim()!="Admin27")return alert("❌ Admin code siyo");renderDash("ADMIN")}
-</script></body></html>
+</script>
 <script>
 (function(){
 var cards=document.querySelectorAll("#sMgmt .card, #sDash .card");
@@ -334,31 +321,31 @@ var d=await getAll(),s=stats(d.all,d.rq);
 var me=d.all.find(function(x){
 return (x.listing_type=="agent"||x.listing_type=="manager")&&
 (x.seller_code==v.toUpperCase()||x.seller_phone==v)});
-if(!me)return box.innerHTML="<div class=card>❌ Code haikupatikana</div>";
+if(!me)return box.innerHTML="<div class='card'>❌ Code haikupatikana</div>";
 var k=s.clients(me.seller_code),sl=s.sal(me.seller_code);
 var tot=sl.reduce(function(a,y){return a+Number(y.price)},0);
 var myAgents=s.rec(me.seller_code);
 var myClicks=s.clicks.filter(function(x){return x.seller_code==me.seller_code});
 box.innerHTML=linkBox(me.seller_code)+
-"<div class=card><h3>"+(k>=20?"⭐ TEAM LEADER ":"💼 ")+me.seller_name+" ("+me.seller_code+")</h3>"+
-"<div class=bar><div style='width:"+Math.min(k/20*100,100)+"%'>"+k+"/20</div></div>"+
+"<div class='card'><h3>"+(k>=20?"⭐ TEAM LEADER ":"💼 ")+me.seller_name+" ("+me.seller_code+")</h3>"+
+"<div class='bar'><div style='width:"+Math.min(k/20*100,100)+"%'>"+k+"/20</div></div>"+
 "<p>👆 Clicks: "+myClicks.length+"<br>👥 Agents wangu: "+myAgents.length+
 "<br>🙋 Prospects: "+s.pros(me.seller_code).length+
 "<br>🔓 Connections: "+sl.length+"<br>💰 Unakula: <b>KSh "+(tot/2).toLocaleString()+"</b></p></div>"+
 "<h3>👥 Agents Wangu na Maendeleo Yao ("+myAgents.length+")</h3>"+
 (myAgents.length?myAgents.map(function(x){
 var kk=s.clients(x.seller_code),ss=s.sal(x.seller_code);
-return "<div class=card><b>"+(kk>=20?"⭐ ":"")+x.seller_name+"</b> ("+x.seller_code+") 📍 "+x.county+
+return "<div class='card'><b>"+(kk>=20?"⭐ ":"")+x.seller_name+"</b> ("+x.seller_code+") 📍 "+x.county+
 "<br>👥 Clients: "+kk+"/20 • 👆 Clicks: "+s.clicks.filter(function(c){return c.seller_code==x.seller_code}).length+
-" • 🔓 Connections: "+ss.length+"</div>"}).join(""):"<div class=card>Bado hakuna agent chini yako. Share link yako.</div>")+
+" • 🔓 Connections: "+ss.length+"</div>"}).join(""):"<div class='card'>Bado hakuna agent chini yako. Share link yako.</div>")+
 "<h3>👆 Walioingia Link Yangu ("+myClicks.length+")</h3>"+
 (myClicks.length?myClicks.map(function(x){
-return "<div class=card>👆 "+x.title.replace("CLICK ","")+"<br>"+new Date(x.created_at).toLocaleString()+"</div>"}).join(""):"<div class=card>Bado hakuna click. Share link yako.</div>")+
+return "<div class='card'>👆 "+x.title.replace("CLICK ","")+"<br>"+new Date(x.created_at).toLocaleString()+"</div>"}).join(""):"<div class='card'>Bado hakuna click. Share link yako.</div>")+
 "<h3>🙋 Prospects Wangu</h3>"+
 s.pros(me.seller_code).map(function(r){
-return "<div class=card>"+r.wanted+"<br>"+(sl.some(function(x){return x.seller_phone==r.phone})?"📞 "+r.phone:"🔒 Namba mpaka alipe")+"</div>"}).join("");
+return "<div class='card'>"+r.wanted+"<br>"+(sl.some(function(x){return x.seller_phone==r.phone})?"📞 "+r.phone:"🔒 Namba mpaka alipe")+"</div>"}).join("");
 };
-                                             </script>
+</script>
 <script>
 // 👑 Manager aingie na code MG6343
 managerDash=async function(){
@@ -462,34 +449,11 @@ c.appendChild(d);
 })();
 </script>
 <script>
-// 👆 Click mtu aonyeshe more details
-(function(){
-setInterval(function(){
-document.querySelectorAll("#dashBox .card").forEach(function(c){
-if(c.dataset.more)return;c.dataset.more=1;
-c.style.cursor="pointer";
-c.onclick=function(e){
-if(e.target.tagName=="A"||e.target.tagName=="BUTTON"||e.target.tagName=="INPUT")return;
-var d=c.querySelector(".more");
-if(d)return d.style.display=d.style.display=="none"?"block":"none";
-d=document.createElement("div");d.className="more";
-d.style.cssText="background:#f0fdf4;padding:12px;border-radius:12px;margin-top:10px";
-var t=c.textContent,p=(t.match(/0\d{9}/)||[])[0];
-d.innerHTML="<b>📋 More Details</b><br>"+c.innerHTML+
-(p?"<br><a href='tel:"+p+"' style='display:block;background:#14532d;color:#fff;text-align:center;padding:12px;border-radius:12px;font-weight:700;text-decoration:none;margin:6px 0'>📞 Mpigie "+p+"</a>"+
-"<a href='https://wa.me/254"+p.slice(1)+"' style='display:block;background:#25D366;color:#fff;text-align:center;padding:12px;border-radius:12px;font-weight:700;text-decoration:none'>💬 WhatsApp</a>":"");
-c.appendChild(d);
-};
-});
-},800);
-})();
- </script>
-<script>
 // 🔗 Agent acopy link ya shamba, prospect aje kwake
 (function(){
-var myCode=localStorage.getItem("myCode")||ref||"";
+var myCode=localStorage.getItem("myCode")||AG||"";
 setInterval(function(){
-document.querySelectorAll("#sBuy .card").forEach(function(c){
+document.querySelectorAll("#sB .card").forEach(function(c){
 if(c.dataset.link||!c.textContent.includes("KSh"))return;
 c.dataset.link=1;
 var title=c.querySelector("h3,b")?c.querySelector("h3,b").textContent.trim():"";
@@ -501,7 +465,7 @@ var code=myCode||prompt("Weka code yako ya Agent, mfano AG1234");
 if(!code)return;
 code=code.trim().toUpperCase();
 localStorage.setItem("myCode",code);myCode=code;
-var link=location.origin+"/?a="+code+"&shamba="+encodeURIComponent(title);
+var link=location.origin+"/?agent="+code+"&shamba="+encodeURIComponent(title);
 try{await navigator.clipboard.writeText(link);alert("✅ Link imecopyiwa:\n"+link)}
 catch(e){prompt("Copy link hii:",link)}
 };
@@ -511,7 +475,7 @@ c.appendChild(b);
 // Mtu akifungua link ya shamba, lionyeshe kwanza
 var shamba=new URLSearchParams(location.search).get("shamba");
 if(shamba)setTimeout(function(){
-document.querySelectorAll("#sBuy .card").forEach(function(c){
+document.querySelectorAll("#sB .card").forEach(function(c){
 if(c.textContent.includes(shamba)){
 c.style.border="3px solid #f59e0b";
 c.scrollIntoView({behavior:"smooth"});
@@ -523,26 +487,27 @@ c.scrollIntoView({behavior:"smooth"});
 <script>
 // 💰 Muuzaji alipe connection kama mnunuzi
 (function(){
+var s=document.getElementById("sS");
+if(!s)return;
 var d=document.createElement("div");
 d.style.cssText="background:#dcfce7;border:2px solid #16a34a;padding:14px;border-radius:14px;margin:10px 0;font-weight:600";
 d.innerHTML="🆓 <b>Kuandikisha shamba ni BURE.</b><br>"+
 "Mteja akipatikana na kutaka kuunganishwa nawe, "+
 "utalipa connection <b>kama vile mnunuzi analipa</b>, ndiyo upewe namba yake.";
-var s=document.getElementById("sSell");
 s.insertBefore(d,s.children[1]);
 })();
 </script>
 <script>
 // 🔄 Swap: kuandikisha bure, kuconnect ndiyo pesa
 (function(){
+var s=document.getElementById("sW");
+if(!s)return;
 var d=document.createElement("div");
 d.style.cssText="background:#dcfce7;border:2px solid #16a34a;padding:14px;border-radius:14px;margin:10px 0;font-weight:600";
 d.innerHTML="🆓 <b>Kuandikisha shamba la kuswap ni BURE.</b><br>"+
-"Mtu wa kuswap naye akipatikana, kuconnect ndiyo unalipa, "+
-"<b>kama vile mnunuzi analipa connection.</b>";
-document.querySelectorAll("section,div").forEach(function(s){
-if(s.id&&s.id.toLowerCase().includes("swap")&&!s.dataset.swapNote){
-s.dataset.swapNote=1;s.insertBefore(d,s.children[1]);
-}});
+"Mtu wa kuswap naye akipatikana na kutaka kuunganishwa nawe, "+
+"utalipa connection <b>kama vile mnunuzi analipa</b>, ndiyo upewe namba yake.";
+s.insertBefore(d,s.children[1]);
 })();
 </script>
+</body></html>

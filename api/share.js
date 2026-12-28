@@ -10,17 +10,21 @@ export default async function handler(req, res) {
   const baseUrl = `${proto}://${host}`;
   const targetUrl = `${baseUrl}/#land-${encodeURIComponent(safeCode)}`;
 
+  const esc = (s) => String(s || "")
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+
   let title = `🔥 SHAMBA LINAUZWA - ${safeCode}`;
   let desc = "Gusa uone picha na maelezo yote.";
   let image = `${baseUrl}/og-default.jpg`;
 
   try {
-    // 1) Try listings by seller_code
     let r = await fetch(`${U}/rest/v1/listings?select=*&seller_code=eq.${encodeURIComponent(safeCode)}&limit=1`, { headers });
     let rows = await r.json();
     let row = Array.isArray(rows) && rows[0] ? rows[0] : null;
 
-    // 2) Try buyer orders (land_requests) by code
     if (!row) {
       r = await fetch(`${U}/rest/v1/land_requests?select=*&code=eq.${encodeURIComponent(safeCode)}&limit=1`, { headers });
       rows = await r.json();
@@ -41,12 +45,6 @@ export default async function handler(req, res) {
       if (row.image_url) image = row.image_url;
     }
   } catch (e) {}
-
-  const esc = (s) => String(s || "")
-    .replace(/&/g, "&amp;")
-    .replace(/"/g, "&quot;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
 
   res.setHeader("Content-Type", "text/html; charset=utf-8");
   res.setHeader("Cache-Control", "public, max-age=120, s-maxage=300");

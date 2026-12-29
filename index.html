@@ -79,7 +79,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 6px;b
 <button id="bellBtn" type="button" onclick="openNotif()">🔔<span id="bellBadge">0</span></button>
 <button id="soundBtn" type="button" onclick="toggleSound()">🔊</button>
 <h1>🌿 Landbiz</h1><p>Nunua • Uza • Wateja Mashamba Kenya</p></header>
-<div class="strip"><span>🌿 Mashamba mapya kila siku • 🔥 Offer za wiki hii • ✅ Title deed tayari • 🌿 Mashamba mapya kila siku • 🔥 Offer za wiki hii • ✅ Title deed tayari</span></div>
+<div class="strip"><span>🌿 Mashamba mapya kila siku • 🔥 Offer za wiki hii • ✅ Title deed tayari • 🌿 Kuandikisha ni bure • 🔥 Offer za wiki hii • ✅ Title deed tayari</span></div>
 <div id="menu" onclick="if(event.target===this)this.style.display='none'"><div class="box"><h3>🌿 Landbiz</h3>
 <button type="button" onclick="go('Mgmt')">👥 Management</button>
 <button type="button" onclick="go('Dash')">📊 Dashboard</button>
@@ -134,7 +134,8 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 6px;b
 <section id="sDash"><h2>📊 Dashboard</h2><div id="dashBox"><div class="card seen">☰ Management, ingia kama Admin kuona watu wote</div></div></section>
 
 <section id="sPol"><div class="card seen"><h2>📜 Policy ya Landbiz</h2>
-<p><b>1. Landbiz inauza connection tu.</b> Pesa ya shamba ni kati ya mnunuzi na muuzaji, hatuhusiki. Connection inategemea size na sehemu, chini kabisa KSh 600.</p>
+<p><b>1. Kuandikisha ni bure.</b> Kuandikisha shamba kuuza ni bure, kujiandikisha unataka kununua ni bure. Malipo ni <b>connection tu</b> wakati wa kufungua namba.</p>
+<p><b>2. Landbiz inauza connection tu.</b> Pesa ya shamba ni kati ya mnunuzi na muuzaji, hatuhusiki. Connection inategemea size na sehemu, chini kabisa KSh 600.</p>
 <table><tr><th>Size</th><th>Mashambani</th><th>Karibu</th><th>Town</th></tr>
 <tr><td>Plot 50x100</td><td>600</td><td>800</td><td>1,000</td></tr>
 <tr><td>1/4 acre</td><td>800</td><td>1,000</td><td>1,500</td></tr>
@@ -144,14 +145,13 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 6px;b
 <tr><td>Zaidi ya 1 - 5 acres</td><td>2,500</td><td>3,500</td><td>5,000</td></tr>
 <tr><td>Zaidi ya 5 - 10 acres</td><td>4,000</td><td>6,000</td><td>8,000</td></tr>
 <tr><td>Zaidi ya 10 acres</td><td>6,000</td><td>9,000</td><td>12,000</td></tr></table>
-<p><b>2. Uchunguzi ni wajibu wako.</b> Land search, title deed, tembelea shamba, wakili na agreement.</p>
-<p><b>3. Screenshot moja</b> haitumiki mara mbili.</p>
-<p><b>4. Usishare contact kwenye chat</b> mpaka ulipe connection.</p>
-<p><b>5. Aliyeleta mteja anakula 50%.</b> Clients 20 = ⭐ Team Leader.</p>
-<p><b>6. Manager ni 1, Admin ni 1.</b></p>
-<p><b>7. Udanganyifu</b> unaweza kusababisha kufungiwa.</p>
-<p><b>8. Agent kama Broker</b> ni makubaliano binafsi, Landbiz haihusiki.</p>
-<p><b>9.</b> Agent haruhusiwi kutumia jina la Landbiz kwa broker binafsi.</p>
+<p><b>3. Uchunguzi ni wajibu wako.</b> Land search, title deed, tembelea shamba, wakili na agreement.</p>
+<p><b>4. Screenshot moja</b> haitumiki mara mbili.</p>
+<p><b>5. Usishare contact kwenye chat</b> mpaka ulipe connection.</p>
+<p><b>6. Aliyeleta mteja anakula 50%.</b> Clients 20 = ⭐ Team Leader.</p>
+<p><b>7. Manager ni 1, Admin ni 1.</b></p>
+<p><b>8. Udanganyifu</b> unaweza kusababisha kufungiwa.</p>
+<p><b>9. Agent kama Broker</b> ni makubaliano binafsi, Landbiz haihusiki.</p>
 <p><b>10.</b> Agent anaona namba <b>tu baada ya mteja kulipia connection</b>.</p>
 </div></section>
 
@@ -164,17 +164,17 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 6px;b
 <select id="fBudget"><option value="">Budget Yoyote</option><option value="500000">Chini ya 500K</option><option value="1000000">Chini ya 1M</option><option value="2000000">Chini ya 2M</option><option value="5000000">Chini ya 5M</option><option value="999999999">Zaidi ya 5M</option></select>
 <h2>Mashamba ya Kuuza - Kenya</h2>
 <div id="list"><div class="skel"></div><div class="skel"></div></div>
-<div class="want" id="wantBox"><h2>🙋 Hujapata unalotaka?</h2><p>Jiandikishe hapa, tutakutafutia shamba. Utawekwa kwa tab ya Wateja.</p>
+<div class="want" id="wantBox"><h2>🙋 Hujapata unalotaka?</h2><p>Jiandikishe <b>bure</b> hapa, tutakutafutia shamba. Utawekwa kwa tab ya Wateja.</p>
 <select id="wc"></select>
 <select id="wt"><option value="">Chagua Size Unayotaka</option><option>Plot 50x100</option><option>1/4 Acre</option><option>1/2 Acre</option><option>3/4 Acre</option><option>1 Acre</option><option>2 - 5 Acres</option><option>6 - 10 Acres</option><option>Zaidi ya 10 Acres</option></select>
 <select id="wloc"><option>Sehemu Yoyote</option><option>Town</option><option>Karibu na Town</option><option>Mashambani</option></select>
 <select id="wbudget"><option>Budget Yoyote</option><option>Chini ya 500K</option><option>Chini ya 1M</option><option>Chini ya 2M</option><option>Chini ya 5M</option><option>Zaidi ya 5M</option></select>
 <input id="wp" placeholder="Namba yako">
-<button type="button" onclick="want()">Jiandikishe Ntafutiwe Shamba</button><hr><input id="cc" placeholder="Code yako W1234">
+<button type="button" onclick="want()">Jiandikishe Bure Ntafutiwe Shamba</button><hr><input id="cc" placeholder="Code yako W1234">
 <button type="button" onclick="check()">🔍 Check Shamba</button><div id="cr"></div></div></section>
 
 <section id="sS">
-<h2>🏷️ Uza Shamba - Andikisha Hapa Juu</h2>
+<h2>🏷️ Uza Shamba - Andikisha Bure Hapa Juu</h2>
 <select id="co"></select><input id="tw" placeholder="Town (itajijaza kwa map)">
 <input id="mapSearch" placeholder="🔍 Search area: Webuye, Kitale, Nakuru...">
 <button type="button" onclick="searchLoc()">🔍 Search Location</button>
@@ -194,9 +194,8 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 6px;b
 <input id="treesDesc" style="display:none" placeholder="Eleza miti: aina, ya matunda/mbao, mingapi">
 <input id="ph" placeholder="Namba yako"><label>Picha ya shamba:</label><input id="photo" type="file" accept="image/*">
 <input id="vid" placeholder="Video link ya shamba (kama ipo, .mp4)">
-<label>Screenshot ya malipo kwa 0708267308:</label><input id="pay" type="file" accept="image/*">
-<div class="tm">⚖️ Landbiz ni connection tu. <label><input class="ag" type="checkbox" id="agS"><b>Nakubali</b></label></div>
-<button id="postB" type="button" onclick="postSell()">Post Shamba</button>
+<div class="tm">✅ Kuandikisha ni <b>bure</b>. Malipo ni connection tu wakati mnunuzi anafungua namba. ⚖️ Landbiz ni connection tu. <label><input class="ag" type="checkbox" id="agS"><b>Nakubali</b></label></div>
+<button id="postB" type="button" onclick="postSell()">Post Shamba Bure</button>
 <hr>
 <h2>🏷️ Mashamba Yaliyoandikishwa Kuuza</h2>
 <input id="uq" placeholder="🔍 Search shamba, town au county" oninput="renderUza()">
@@ -207,7 +206,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 6px;b
 <div id="ulist"></div>
 <hr>
 <h2>Muuzaji Ingia</h2><input id="sc" placeholder="Code LB1234"><button type="button" onclick="seller()">Ona Chats na Wanunuzi</button><div id="sch"></div>
-<hr><h2>🔄 Swap</h2><div id="slist"></div><h2>Weka Swap</h2>
+<hr><h2>🔄 Swap - Andikisha Bure</h2><div id="slist"></div><h2>Weka Swap</h2>
 <select id="swco"></select><input id="swtw" placeholder="Town">
 <select id="swloc"><option>Mashambani</option><option>Karibu na Town</option><option>Town</option></select>
 <select id="swsz"><option value="">Chagua Size ya Shamba Langu</option><option value="0.125">Plot 50x100</option><option value="0.25">1/4 Acre</option><option value="0.5">1/2 Acre</option><option value="0.75">3/4 Acre</option><option value="1">1 Acre</option><option value="2">2 Acres</option><option value="3">3 Acres</option><option value="4">4 Acres</option><option value="5">5 Acres</option><option value="7">6 - 10 Acres</option><option value="12">Zaidi ya 10 Acres</option></select>
@@ -215,9 +214,8 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 6px;b
 <input id="swph" placeholder="Namba yako">
 <label>Picha ya shamba:</label><input id="swphoto" type="file" accept="image/*">
 <input id="swvid" placeholder="Video link ya shamba (kama ipo, .mp4)">
-<label>Screenshot ya malipo kwa 0708267308:</label><input id="swpay" type="file" accept="image/*">
-<div class="tm">⚖️ Landbiz ni connection tu. <label><input class="ag" type="checkbox" id="agW"><b>Nakubali</b></label></div>
-<button id="swB" type="button" onclick="postSwap()">Post Swap</button></section>
+<div class="tm">✅ Kuandikisha ni <b>bure</b>. ⚖️ Landbiz ni connection tu. <label><input class="ag" type="checkbox" id="agW"><b>Nakubali</b></label></div>
+<button id="swB" type="button" onclick="postSwap()">Post Swap Bure</button></section>
 
 <section id="sC">
 <h2>🙋 Wateja Wanataka Shamba</h2>
@@ -230,7 +228,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 6px;b
 </section>
 </div>
 
-<button id="helpBtn" type="button" onclick="alert('Karibu Landbiz 🌿\nNunua: filter, usipopata jiandikishe\nUza: andikisha shamba juu\nWateja: wanaotaka shamba')">💬</button>
+<button id="helpBtn" type="button" onclick="alert('Karibu Landbiz 🌿\nKuandikisha ni bure\nMalipo ni connection tu')">💬</button>
 <div id="toast"></div>
 <div class="modal" id="welcomeBox"><div class="panel">
 <h2>Karibu Landbiz 🌿</h2><p>Hapa utapata shamba unalotaka, au mnunuzi wa shamba lako.</p>
@@ -377,11 +375,11 @@ let r=await fetch(U+"/rest/v1/land_requests",{method:"POST",headers:{...H,Prefer
 if(r.ok){
 addNotif("Mteja mpya: "+wanted);
 congrats("✅ CODE YAKO: "+code);
-alert("✅ Umewekwa kwa Wateja! CODE YAKO: "+code);
+alert("✅ Umejiandikisha bure, umewekwa kwa Wateja! CODE YAKO: "+code);
 tab('C');
 }else alert("Imeshindikana");
 }
-async function prospect(i){track("nalitaka");let p=prompt("Namba yako, tutakupigia kuhusu: "+lands[i].title);if(!p)return;let code="W"+Math.floor(1000+Math.random()*9000);let r=await fetch(U+"/rest/v1/land_requests",{method:"POST",headers:{...H,Prefer:"return=minimal"},body:JSON.stringify({wanted:(AG?"["+AG+"] ":"")+"Anataka: "+lands[i].title,phone:p,county:lands[i].county,code})});if(r.ok)addNotif("Mteja mpya anataka: "+lands[i].title);alert(r.ok?"✅ Umejiandikisha! Code: "+code:"Imeshindikana")}
+async function prospect(i){track("nalitaka");let p=prompt("Namba yako, tutakupigia kuhusu: "+lands[i].title);if(!p)return;let code="W"+Math.floor(1000+Math.random()*9000);let r=await fetch(U+"/rest/v1/land_requests",{method:"POST",headers:{...H,Prefer:"return=minimal"},body:JSON.stringify({wanted:(AG?"["+AG+"] ":"")+"Anataka: "+lands[i].title,phone:p,county:lands[i].county,code})});if(r.ok)addNotif("Mteja mpya anataka: "+lands[i].title);alert(r.ok?"✅ Umejiandikisha bure! Code: "+code:"Imeshindikana")}
 async function check(){
 $("cr").innerHTML="<div class=card seen>⏳ Inatafuta...</div>";
 try{
@@ -404,7 +402,7 @@ show();
 const blocked=t=>t.replace(/\D/g,"").length>=7||/whatsapp|facebook|instagram|tiktok|gmail|@|wa\.me/i.test(t);
 async function up(f,fo){let n=fo+"/"+Date.now()+"-"+f.name.replace(/\s/g,"_");let r=await fetch(U+"/storage/v1/object/listing-images/"+n,{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":f.type},body:f});if(!r.ok)throw 0;return U+"/storage/v1/object/public/listing-images/"+n}
 async function verify(f,label,amt){
-amt=amt||600;if(!f)return alert("Weka screenshot ya KSh "+amt),null;
+amt=amt||600;if(!f)return alert("Weka screenshot ya connection KSh "+amt),null;
 let t=(await Tesseract.recognize(f,"eng")).data.text.toUpperCase();
 if(!t.replace(/,/g,"").includes(String(amt))||!t.replace(/\D/g,"").includes("708267308"))return alert("Haijaonyesha KSh "+amt+" kwa 0708267308"),null;
 let code=(t.match(/\b[A-Z0-9]{10}\b/)||["PAY"+Date.now()])[0];
@@ -435,12 +433,12 @@ if(e.stima=="Ndio")badges+='<span class="badge titleb">⚡ Stima</span>';
 if(e.house)badges+='<span class="badge newb">🏠 Nyumba</span>';
 if(e.trees)badges+='<span class="badge titleb">🌳 Miti</span>';
 let cleanDesc=String(x.description||"").replace(/\s*\|\s*(Stima|Title|Nyumba|Miti):[^|]*/g,"");
-return `<div class="card" id="land-${esc(x.seller_code||x.id)}">${x.image_url?`<img src="${esc(x.image_url)}">`:""}${vid?`<video controls preload="metadata" src="${esc(vid)}"></video>`:""}<div>${badges}</div><h3>${esc(x.title)}</h3><p>📍 ${esc(x.town||"")}, ${esc(x.county)}</p><p class="pr">${x.listing_type=="swap"?"🔄 Anataka: "+esc(x.swap_wanted||""):"KSh "+Number(x.price).toLocaleString()}</p><p>${esc(cleanDesc)}</p>${e.house?`<p>🏠 <b>Nyumba:</b> ${esc(e.house)}</p>`:""}${e.trees?`<p>🌳 <b>Miti:</b> ${esc(e.trees)}</p>`:""}<p><span class="masked" id="phone${i}">07** *** **** 🔒</span></p><span class="fee">🔓 Connection: KSh ${f.toLocaleString()}</span><button type="button" class="blue" onclick="copyShare(${i})">📋 Copy Link</button><button type="button" onclick="prospect(${i})">🙋 Nalitaka Hili</button><button type="button" onclick="track('chat');document.getElementById('cb${i}').style.display='block';msgs(${i})">💬 Chat Bure</button><div class="hid" id="cb${i}"><div id="m${i}"></div><input id="i${i}" placeholder="Ujumbe"><button type="button" onclick="send(${i})">Tuma</button><button type="button" onclick="msgs(${i})">🔄 Refresh</button></div><button type="button" onclick="track('unlock');document.getElementById('u${i}').style.display='block'">🔓 Fungua Namba KSh ${f.toLocaleString()}</button><div class="hid" id="u${i}"><div class="tm">⚖️ Landbiz ni connection tu. <label><input class="ag" type="checkbox" id="a${i}"><b>Nakubali</b></label></div><p>Lipa <b>KSh ${f.toLocaleString()}</b> M-Pesa <b>0708267308</b></p><input id="f${i}" type="file" accept="image/*"><button type="button" onclick="unlock(${i})">Thibitisha</button></div>${canEdit(x)?`<button type="button" class="gold" onclick="editPost(${i})">✏️ Edit</button><button type="button" class="red" onclick="deletePost(${i})">🗑️ Delete</button>`:""}</div>`;
+return `<div class="card" id="land-${esc(x.seller_code||x.id)}">${x.image_url?`<img src="${esc(x.image_url)}">`:""}${vid?`<video controls preload="metadata" src="${esc(vid)}"></video>`:""}<div>${badges}</div><h3>${esc(x.title)}</h3><p>📍 ${esc(x.town||"")}, ${esc(x.county)}</p><p class="pr">${x.listing_type=="swap"?"🔄 Anataka: "+esc(x.swap_wanted||""):"KSh "+Number(x.price).toLocaleString()}</p><p>${esc(cleanDesc)}</p>${e.house?`<p>🏠 <b>Nyumba:</b> ${esc(e.house)}</p>`:""}${e.trees?`<p>🌳 <b>Miti:</b> ${esc(e.trees)}</p>`:""}<p><span class="masked" id="phone${i}">07** *** **** 🔒</span></p><span class="fee">🔓 Connection: KSh ${f.toLocaleString()}</span><button type="button" class="blue" onclick="copyShare(${i})">📋 Copy Link</button><button type="button" onclick="prospect(${i})">🙋 Nalitaka Hili</button><button type="button" onclick="track('chat');document.getElementById('cb${i}').style.display='block';msgs(${i})">💬 Chat Bure</button><div class="hid" id="cb${i}"><div id="m${i}"></div><input id="i${i}" placeholder="Ujumbe"><button type="button" onclick="send(${i})">Tuma</button><button type="button" onclick="msgs(${i})">🔄 Refresh</button></div><button type="button" onclick="track('unlock');document.getElementById('u${i}').style.display='block'">🔓 Fungua Namba - Lipa Connection KSh ${f.toLocaleString()}</button><div class="hid" id="u${i}"><div class="tm">⚖️ Landbiz ni connection tu. <label><input class="ag" type="checkbox" id="a${i}"><b>Nakubali</b></label></div><p>Lipa connection <b>KSh ${f.toLocaleString()}</b> M-Pesa <b>0708267308</b></p><input id="f${i}" type="file" accept="image/*"><button type="button" onclick="unlock(${i})">Thibitisha Connection</button></div>${canEdit(x)?`<button type="button" class="gold" onclick="editPost(${i})">✏️ Edit</button><button type="button" class="red" onclick="deletePost(${i})">🗑️ Delete</button>`:""}</div>`;
 }
 const demoSizes=[[0.125,"Plot 50x100",650000],[0.25,"1/4 Acre",950000],[0.5,"1/2 Acre",1400000],[0.75,"3/4 Acre",1600000],[1,"1 Acre",2000000],[3,"3 Acres",4500000],[7,"7 Acres",8400000],[12,"12 Acres",12000000]];
 const demoLoc=["Town","Karibu na Town","Mashambani"];
 const demo=counties.map((c,i)=>{let z=demoSizes[i%8],l=demoLoc[i%3];return{title:"Mfano: "+z[1]+" "+c[1],town:c[1],county:c[0],price:z[2],size:z[0],description:(z[0]==0.125?"50x100":z[0]+" acre")+" • "+l+" • Title Deed Ready",listing_type:"sell"}});
-function demoCard(x){return `<div class="card"><span class="badge newb">📌 MFANO</span><h3>${esc(x.title)}</h3><p>📍 ${esc(x.town)}, ${esc(x.county)}</p><p class="pr">KSh ${Number(x.price).toLocaleString()}</p><p>${esc(x.description)}</p><span class="fee">🔓 Connection: KSh ${feeOf(x.size,x.description).toLocaleString()}</span><button type="button" onclick="track('post-mfano');tab('S')">🏷️ Post Shamba Lako Hapa</button></div>`}
+function demoCard(x){return `<div class="card"><span class="badge newb">📌 MFANO</span><h3>${esc(x.title)}</h3><p>📍 ${esc(x.town)}, ${esc(x.county)}</p><p class="pr">KSh ${Number(x.price).toLocaleString()}</p><p>${esc(x.description)}</p><span class="fee">🔓 Connection: KSh ${feeOf(x.size,x.description).toLocaleString()}</span><button type="button" onclick="track('post-mfano');tab('S')">🏷️ Post Shamba Lako Bure Hapa</button></div>`}
 function match(x){
 let s=$("q").value.toLowerCase();
 return (!$("cf").value||x.county==$("cf").value)
@@ -459,7 +457,7 @@ let seeMore=hash&&f.length?'<button type="button">👇 See more lands available<
 if(f.length||d.length){
 $("list").innerHTML=(f.length?card(f[0])+seeMore+f.slice(1).map(card).join(""):"")+d.map(demoCard).join("");
 }else{
-$("list").innerHTML='<div class="card seen">😞 Hakuna shamba la filter hiyo.<br><br><button type="button" onclick="document.getElementById(\'wantBox\').scrollIntoView()">🙋 Jiandikishe Utafutiwe Shamba</button></div>';
+$("list").innerHTML='<div class="card seen">😞 Hakuna shamba la filter hiyo.<br><br><button type="button" onclick="document.getElementById(\'wantBox\').scrollIntoView()">🙋 Jiandikishe Bure Utafutiwe Shamba</button></div>';
 }
 let w=all.filter(o=>o.x.listing_type=="swap");
 $("slist").innerHTML=w.length?w.map(card).join(""):"<div class=card>Hakuna swap bado</div>";
@@ -484,8 +482,6 @@ async function reply(id,b){let v=$("r"+id+b).value.trim();if(!v||blocked(v))retu
 async function post(d,pay,btn){
 btn.disabled=true;
 try{
-let f=feeOf(d.size,d.description);
-if(!await verify(pay,d.title,f))throw 1;
 d.seller_code="LB"+Math.floor(1000+Math.random()*9000);
 d.status="approved";
 let r=await fetch(U+"/rest/v1/listings",{method:"POST",headers:{...H,Prefer:"return=minimal"},body:JSON.stringify(d)});
@@ -493,9 +489,9 @@ if(!r.ok)throw new Error(await r.text());
 rememberPost(d.seller_code);myCodeLogin=d.seller_code;
 addNotif("Post mpya: "+d.title);
 congrats("✅ Imefanikiwa! CODE YAKO: "+d.seller_code);
-alert("✅ CODE YAKO: "+d.seller_code);
+alert("✅ Shamba limeandikishwa bure! CODE YAKO: "+d.seller_code);
 location.reload();
-}catch(e){if(e!=1)alert("Imeshindikana: "+(e.message||e))}
+}catch(e){alert("Imeshindikana: "+(e.message||e))}
 btn.disabled=false;
 }
 async function postSell(){
@@ -509,13 +505,13 @@ let desc=sizeText+" • "+$("loc").value+" | Stima: "+$("stima").value+" | Title
 if($("houseYesNo").value=="Ndio")desc+=" | Nyumba: "+($("houseDesc").value.trim()||"Iko");
 if($("treesYesNo").value=="Ndio")desc+=" | Miti: "+($("treesDesc").value.trim()||"Iko");
 if($("vid").value.trim())desc+=" "+$("vid").value.trim();
-post({title:sizeText+" "+$("tw").value,town:$("tw").value,county:$("co").value,price:+$("prc").value,size:parseFloat($("sz").value),size_unit:"acre",description:desc,seller_phone:$("ph").value,image_url:$("photo").files[0]?await up($("photo").files[0],"lands"):null,listing_type:"sell"},$("pay").files[0],$("postB"));
+post({title:sizeText+" "+$("tw").value,town:$("tw").value,county:$("co").value,price:+$("prc").value,size:parseFloat($("sz").value),size_unit:"acre",description:desc,seller_phone:$("ph").value,image_url:$("photo").files[0]?await up($("photo").files[0],"lands"):null,listing_type:"sell"},null,$("postB"));
 }
 async function postSwap(){
 if(!$("agW").checked)return alert("Tiki Nakubali");
 if(!$("swco").value||!$("swsz").value||!$("sww").value||!$("swph").value)return alert("Jaza yote");
 let sizeText=$("swsz").options[$("swsz").selectedIndex].text;
-post({title:sizeText+" "+$("swtw").value,town:$("swtw").value,county:$("swco").value,price:0,size:parseFloat($("swsz").value),size_unit:"acre",description:sizeText+" • "+$("swloc").value+($("swvid").value.trim()?" "+$("swvid").value.trim():""),seller_phone:$("swph").value,image_url:$("swphoto").files[0]?await up($("swphoto").files[0],"lands"):null,listing_type:"swap",swap_wanted:$("sww").value},$("swpay").files[0],$("swB"));
+post({title:sizeText+" "+$("swtw").value,town:$("swtw").value,county:$("swco").value,price:0,size:parseFloat($("swsz").value),size_unit:"acre",description:sizeText+" • "+$("swloc").value+($("swvid").value.trim()?" "+$("swvid").value.trim():""),seller_phone:$("swph").value,image_url:$("swphoto").files[0]?await up($("swphoto").files[0],"lands"):null,listing_type:"swap",swap_wanted:$("sww").value},null,$("swB"));
 }
 const info=x=>{try{return JSON.parse(x.description)}catch(e){return{social:x.description||"",recruiter:""}}};
 async function getAll(){
@@ -558,14 +554,14 @@ let approved=all.filter(x=>x.status=="approved"),leaders=s.agents.filter(x=>s.cl
 let totalConn=s.sales.reduce((a,x)=>a+Number(x.price||0),0);
 let person=x=>{let k=s.clients(x.seller_code),sl=s.salesOf(x.seller_code);return "<div class=card seen><b>"+(k>=20?"⭐ TEAM LEADER ":"")+esc(x.seller_name)+"</b> ("+esc(x.seller_code)+")<br>📞 "+esc(x.seller_phone)+" | 📍 "+esc(x.county)+"<br>👥 <b>"+k+"/20</b><br>🔓 Connections: <b>"+sl.length+"</b> | Anakula KSh "+(sl.reduce((a,y)=>a+Number(y.price),0)/2).toLocaleString()+"</div>"};
 $("dashBox").innerHTML=linkBox(myCode)+
-"<div class=stat><div><b>"+s.clicks.length+"</b>👆 Clicks</div><div><b>"+approved.length+"</b>Mashamba</div><div><b>"+managers.length+"</b>👑 Manager</div><div><b>"+s.agents.length+"</b>Agents</div><div><b>"+leaders.length+"</b>⭐ Leaders</div><div><b>"+rq.length+"</b>Wateja</div><div><b>"+s.sales.length+"</b>Connections</div><div><b>KSh "+totalConn.toLocaleString()+"</b>Jumla</div><div><b>"+pay.length+"</b>Malipo</div></div>"+
+"<div class=stat><div><b>"+s.clicks.length+"</b>👆 Clicks</div><div><b>"+approved.length+"</b>Mashamba</div><div><b>"+managers.length+"</b>👑 Manager</div><div><b>"+s.agents.length+"</b>Agents</div><div><b>"+leaders.length+"</b>⭐ Leaders</div><div><b>"+rq.length+"</b>Wateja</div><div><b>"+s.sales.length+"</b>Connections</div><div><b>KSh "+totalConn.toLocaleString()+"</b>Jumla Connection</div><div><b>"+pay.length+"</b>Malipo Connection</div></div>"+
 "<h3>👑 Manager ("+managers.length+")</h3>"+(managers.map(x=>"<div class=card seen><b>"+esc(x.seller_name)+"</b> ("+esc(x.seller_code)+")<br>📞 "+esc(x.seller_phone)+"</div>").join("")||"<p>Hakuna</p>")+
 "<h3>🔓 Funga Connection</h3><input id=saleAgent value='"+esc(myCode)+"'><input id=saleTitle placeholder='Shamba'><select id=saleAmt><option value=''>Chagua Connection</option><option value='600'>KSh 600</option><option value='800'>KSh 800</option><option value='1000'>KSh 1,000</option><option value='1500'>KSh 1,500</option><option value='2000'>KSh 2,000</option><option value='3000'>KSh 3,000</option><option value='5000'>KSh 5,000</option><option value='12000'>KSh 12,000</option></select><input id=saleClient placeholder='Jina la mteja'><input id=salePhone placeholder='Namba ya mteja'><button type=button onclick='closeSale()'>✅ Funga Connection</button>"+
 "<h3>⭐ Team Leaders ("+leaders.length+")</h3>"+(leaders.map(person).join("")||"<p>-</p>")+
 "<h3>💼 Agents Wote ("+s.agents.length+")</h3>"+(s.agents.map(person).join("")||"<p>-</p>")+
 "<h3>🙋 Wateja Wote ("+rq.length+")</h3>"+(rq.map(r=>"<div class=card seen>"+esc(r.code||"")+" | 📍 "+esc(r.county||"")+"<br>"+esc(r.wanted)+"<br>📞 <b>"+esc(r.phone)+"</b></div>").join("")||"<p>-</p>")+
 "<h3>🔓 Connections ("+s.sales.length+")</h3>"+(s.sales.map(x=>"<div class=card seen><b>"+esc(x.title)+"</b><br>KSh "+Number(x.price).toLocaleString()+" | "+esc(x.seller_code||"-")+"</div>").join("")||"<p>-</p>")+
-"<h3>💰 Malipo ("+pay.length+")</h3>"+pay.map(p=>"<div class=card seen>"+esc(p.mpesa_code)+"<br>"+esc(p.listing_title||"")+"</div>").join("")+
+"<h3>💰 Malipo ya Connection ("+pay.length+")</h3>"+pay.map(p=>"<div class=card seen>"+esc(p.mpesa_code)+"<br>"+esc(p.listing_title||"")+"</div>").join("")+
 "<h3>🏷️ Mashamba ("+approved.length+")</h3>"+approved.map(x=>"<div class=card seen>"+esc(x.listing_type)+" | <b>"+esc(x.title)+"</b> | "+esc(x.county)+"<br>📞 "+esc(x.seller_phone)+" | "+esc(x.seller_code||"-")+"</div>").join("");
 show();
 }
